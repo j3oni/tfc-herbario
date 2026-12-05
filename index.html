@@ -24,9 +24,9 @@ a{color:inherit}
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:18px;color:#fff;transition:background .3s,color .3s}
 .nav.solid{background:rgba(244,243,240,.94);color:var(--ink);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:12px;border-bottom:1px solid var(--rule)}
-.logo{font-weight:800;font-size:15px;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo{font-weight:700;font-size:15px;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
 .logo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:currentColor}
-.logo b span{color:var(--dark);font-size:10px;font-weight:800}
+.logo b span{color:var(--dark);font-size:10px;font-weight:700}
 .nav.solid .logo b span{color:var(--bg)}
 .links{display:flex;gap:22px;font-size:15px;font-weight:500}
 .links a{text-decoration:none;opacity:.85}
@@ -38,9 +38,9 @@ a{color:inherit}
 @keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0) 48%),linear-gradient(to bottom,rgba(0,0,0,.35),rgba(0,0,0,0) 22%)}
 .hcap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:calc(clamp(28px,5vw,64px) + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.hcap h1{margin:0;font-weight:800;font-size:clamp(40px,7.4vw,124px);line-height:.92;letter-spacing:-.045em}
+.hcap h1{margin:0;font-weight:500;font-size:clamp(40px,7.4vw,124px);line-height:.94;letter-spacing:-.035em}
 .hcap p{margin:0;font-size:15px;line-height:1.45;text-align:right;opacity:.92}
-.hcap p strong{display:block;font-size:clamp(34px,4vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.hcap p strong{display:block;font-size:clamp(34px,4vw,56px);font-weight:500;letter-spacing:-.04em;line-height:1}
 .down{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2;transform:translateX(-50%);width:1px;height:42px;background:rgba(255,255,255,.7);animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:translateX(-50%) scaleY(.4);transform-origin:top}50%{transform:translateX(-50%) scaleY(1);transform-origin:top}}
 @media(prefers-reduced-motion:reduce){.hero img,.down{animation:none}}
@@ -53,7 +53,7 @@ a{color:inherit}
 .cols p{margin:0 0 12px;color:#33322f;font-size:15.5px}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;align-content:start}
 .facts div{border-top:1px solid var(--rule);padding-top:8px}
-.facts b{display:block;font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.facts b{display:block;font-size:clamp(28px,3vw,40px);font-weight:500;letter-spacing:-.04em;line-height:1.05}
 .facts span{font-size:13px;color:var(--mut)}
 
 /* galería */
@@ -69,7 +69,7 @@ figcaption{position:absolute;left:0;bottom:0;right:0;padding:40px 18px 14px;font
 .row.three figure{aspect-ratio:3390/4000}
 .wide{aspect-ratio:16/8}
 .gtitle{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-block:clamp(48px,7vw,96px) clamp(20px,3vw,36px)}
-.gtitle h2{margin:0;font-size:clamp(34px,5vw,72px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.gtitle h2{margin:0;font-size:clamp(34px,5vw,72px);font-weight:500;letter-spacing:-.045em;line-height:1}
 .gtitle p{margin:0;color:inherit;opacity:.65;font-size:15px;max-width:30em}
 
 /* láminas */
@@ -84,13 +84,13 @@ figcaption{position:absolute;left:0;bottom:0;right:0;padding:40px 18px 14px;font
 .refs{background:#fff;border-top:1px solid var(--rule);padding-block:clamp(56px,8vw,120px)}
 .refs .in{max-width:1440px;margin:0 auto}
 .rhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:end;margin-bottom:clamp(28px,4vw,56px)}
-.rhead h2{margin:0;font-size:clamp(40px,6vw,92px);font-weight:800;letter-spacing:-.05em;line-height:.95}
+.rhead h2{margin:0;font-size:clamp(40px,6vw,92px);font-weight:500;letter-spacing:-.05em;line-height:.95}
 .rhead p{margin:0;color:var(--mut);max-width:34em}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
 .tabs a{font-size:15px;font-weight:500;padding:8px 14px;border:1px solid var(--ink);border-radius:99px;text-decoration:none;white-space:nowrap}
 .tabs a:hover{background:var(--ink);color:#fff}
 .set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,48px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--ink);scroll-margin-top:70px}
-.set h3{margin:0 0 6px;font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.set h3{margin:0 0 6px;font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.03em;line-height:1.05}
 .set .sub{color:var(--mut);font-size:14px;margin:0 0 14px}
 .set .img{border:1px solid var(--rule);cursor:zoom-in;background:#fff}
 .zl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
@@ -103,12 +103,16 @@ ol.r .n{width:24px;height:24px;border:1.3px solid var(--ink);border-radius:50%;d
 
 footer{background:var(--dark);color:#bbb;padding-block:48px calc(48px + env(safe-area-inset-bottom,0px));font-size:14px}
 footer .in{max-width:1440px;margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer strong{color:#fff;font-size:28px;letter-spacing:-.04em;display:block;font-weight:800}
+footer strong{color:#fff;font-size:28px;letter-spacing:-.04em;display:block;font-weight:500}
 
 /* cursor */
 #cur{position:fixed;left:0;top:0;z-index:100;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;transition:width .25s,height .25s,margin .25s,opacity .2s;opacity:0}
 #cur.on{opacity:1}
 #cur.big{width:54px;height:54px;margin:-27px 0 0 -27px}
+#cur.zin,#cur.zout{width:58px;height:58px;margin:-29px 0 0 -29px;mix-blend-mode:normal;background:#141414;box-shadow:0 0 0 1.5px #fff}
+#cur::before,#cur::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:1.5px;margin:-.75px 0 0 -9px;background:#fff;opacity:0;transition:opacity .2s}
+#cur.zin::before,#cur.zin::after,#cur.zout::before{opacity:1}
+#cur::after{transform:rotate(90deg)}
 @media(hover:hover) and (pointer:fine){body,a,button,figure,[data-big],#v img{cursor:none!important}}
 @media not ((hover:hover) and (pointer:fine)){#cur{display:none}}
 
@@ -129,6 +133,7 @@ footer strong{color:#fff;font-size:28px;letter-spacing:-.04em;display:block;font
  .row.three figure:last-child{grid-column:1/-1;aspect-ratio:4/3}
 }
 @media(max-width:600px){
+ .hero img{object-position:14% 60%}
  .links a:not(.k){display:none}
  .hcap p{text-align:left}
  .row.two{grid-template-columns:minmax(0,1fr)}
@@ -212,7 +217,7 @@ footer strong{color:#fff;font-size:28px;letter-spacing:-.04em;display:block;font
     </article>
 
     <article class="set" id="co46">
-      <div><h3>Corte de fachada axonométrico</h3><p class="sub">CO46 · tramo de la fachada oeste sobre Garzón, x 29,50–33,75</p><img class="img" loading="lazy" src="img/CO46.jpg" data-big="img/CO46.jpg" alt="Corte de fachada axonométrico"></div>
+      <div><h3>Corte de fachada axonométrico</h3><p class="sub">CO46 · tramo de la fachada oeste sobre Garzón</p><img class="img" loading="lazy" src="img/CO46.jpg" data-big="img/CO46.jpg" alt="Corte de fachada axonométrico"></div>
       <ol class="r" id="co46l"></ol>
     </article>
   </div>
@@ -243,9 +248,9 @@ const v=document.getElementById('v'),vi=document.getElementById('vi');
 document.addEventListener('click',e=>{const im=e.target.closest('[data-big]');if(!im)return;vi.src=im.dataset.big;vi.alt=im.alt;v.className='on';document.body.style.overflow='hidden'});
 const sc=v.querySelector('.sc');let moved=false;
 vi.addEventListener('click',e=>{if(moved){moved=false;return}
- if(v.classList.contains('z')){v.classList.remove('z');return}
+ if(v.classList.contains('z')){v.classList.remove('z');cur.className='on zin';return}
  const r=vi.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
- v.classList.add('z');requestAnimationFrame(()=>{sc.scrollLeft=fx*vi.offsetWidth-innerWidth/2;sc.scrollTop=fy*vi.offsetHeight-innerHeight/2})});
+ cur.className='on zout';v.classList.add('z');requestAnimationFrame(()=>{sc.scrollLeft=fx*vi.offsetWidth-innerWidth/2;sc.scrollTop=fy*vi.offsetHeight-innerHeight/2})});
 let dr=null;
 sc.addEventListener('pointerdown',e=>{if(!v.classList.contains('z')||e.pointerType!=='mouse')return;dr={x:e.clientX,y:e.clientY,l:sc.scrollLeft,t:sc.scrollTop};moved=false;v.classList.add('drag');e.preventDefault()});
 addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;sc.scrollLeft=dr.l-dx;sc.scrollTop=dr.t-dy});
@@ -254,7 +259,7 @@ const close=()=>{v.className='';document.body.style.overflow='';vi.removeAttribu
 document.getElementById('vx').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 
 const cur=document.getElementById('cur');
-addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;cur.classList.add('on');cur.classList.toggle('big',!!e.target.closest('a,button,[data-big],#v img'))},{passive:true});
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;cur.classList.add('on');const onV=e.target===vi,z=v.classList.contains('z');cur.classList.toggle('zin',onV&&!z);cur.classList.toggle('zout',onV&&z);cur.classList.toggle('big',!onV&&!!e.target.closest('a,button,[data-big]'))},{passive:true});
 document.addEventListener('mouseleave',()=>cur.classList.remove('on'));
 const nav=document.getElementById('nav'),hero=document.getElementById('top');
 const onS=()=>nav.classList.toggle('solid',scrollY>hero.offsetHeight-80);addEventListener('scroll',onS,{passive:true});onS();
