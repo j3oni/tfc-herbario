@@ -3,18 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Herbario Universitario · TFC SUR 2026</title>
-<meta name="description" content="Herbario Universitario en la Facultad de Agronomía, Sayago. TFC Taller SUR 2026, Joaquín Bonifacino y Matías Corbo.">
-<meta property="og:title" content="Herbario Universitario · TFC SUR 2026">
+<title>Herbario Bernardo Rosengurtt · TFC SUR 2026</title>
+<meta name="description" content="Herbario Bernardo Rosengurtt en la Facultad de Agronomía, Sayago. TFC Taller SUR 2026, Joaquín Bonifacino y Matías Corbo.">
+<meta property="og:title" content="Herbario Bernardo Rosengurtt · TFC SUR 2026">
 <meta property="og:image" content="img/r/EXT_01_m.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f3f0;--ink:#141414;--mut:#6d6b66;--rule:#d6d3cc;--dark:#121211;--g:max(5vw,16px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
 .pad{padding-left:max(var(--g),env(safe-area-inset-left,0px));padding-right:max(var(--g),env(safe-area-inset-right,0px))}
@@ -36,7 +33,7 @@ a{color:inherit}
 @keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0) 48%),linear-gradient(to bottom,rgba(0,0,0,.35),rgba(0,0,0,0) 22%)}
 .hcap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:calc(clamp(28px,5vw,64px) + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.hcap h1{margin:0;font-weight:800;font-size:clamp(44px,8.4vw,136px);line-height:.92;letter-spacing:-.045em}
+.hcap h1{margin:0;font-weight:800;font-size:clamp(40px,7.4vw,124px);line-height:.92;letter-spacing:-.045em}
 .hcap p{margin:0;font-size:15px;line-height:1.45;text-align:right;opacity:.92}
 .hcap p strong{display:block;font-size:clamp(34px,4vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1}
 .down{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2;transform:translateX(-50%);width:1px;height:42px;background:rgba(255,255,255,.7);animation:pulse 2s ease-in-out infinite}
@@ -103,13 +100,21 @@ footer{background:var(--dark);color:#bbb;padding-block:48px calc(48px + env(safe
 footer .in{max-width:1440px;margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer strong{color:#fff;font-size:28px;letter-spacing:-.04em;display:block;font-weight:800}
 
+/* cursor */
+#cur{position:fixed;left:0;top:0;z-index:100;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;transition:width .25s,height .25s,margin .25s,opacity .2s;opacity:0}
+#cur.on{opacity:1}
+#cur.big{width:54px;height:54px;margin:-27px 0 0 -27px}
+@media(hover:hover) and (pointer:fine){body,a,button,figure,[data-big],#v img{cursor:none!important}}
+@media not ((hover:hover) and (pointer:fine)){#cur{display:none}}
+
 /* visor */
 #v{position:fixed;inset:0;z-index:50;background:#0c0c0c;display:none}
 #v.on{display:block}
-#v .sc{position:absolute;inset:0;overflow:auto;display:grid;place-items:center}
-#v img{max-width:none;width:auto;max-height:100svh;cursor:zoom-in}
-#v.z img{max-height:none;width:220%;cursor:zoom-out}
-#v button{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;font:600 15px "Inter Tight",sans-serif;background:#fff;color:#111;border:0;border-radius:99px;padding:10px 18px;cursor:pointer}
+#v .sc{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+#v img{display:block;margin:auto;max-width:100vw;max-height:100svh;width:auto;height:auto;position:relative;top:50%;transform:translateY(-50%);cursor:zoom-in}
+#v.z img{max-width:none;max-height:none;width:auto;height:auto;top:0;transform:none;margin:0;cursor:grab}
+#v.z.drag img{cursor:grabbing}
+#v button{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;font:600 15px "Helvetica Neue",Helvetica,Arial,sans-serif;background:#fff;color:#111;border:0;border-radius:99px;padding:10px 18px;cursor:pointer}
 
 @media(max-width:900px){
  .cols{grid-template-columns:minmax(0,1fr)}
@@ -131,17 +136,16 @@ footer strong{color:#fff;font-size:28px;letter-spacing:-.04em;display:block;font
 <body>
 
 <header class="nav pad" id="nav">
-  <a class="logo" href="#top"><b><span>TFC</span></b>Herbario Universitario</a>
+  <a class="logo" href="#top"><b><span>TFC</span></b>Herbario Bernardo Rosengurtt</a>
   <nav class="links"><a href="#proyecto">Proyecto</a><a href="#imagenes">Imágenes</a><a href="#laminas">Láminas</a><a class="k" href="#referencias">Referencias</a></nav>
 </header>
 
 <section class="hero" id="top">
-  <img src="img/r/EXT_01.jpg" srcset="img/r/EXT_01_m.jpg 1200w, img/r/EXT_01.jpg 2600w" sizes="100vw" alt="Fachada del Herbario sobre la avenida Garzón, con la escalera exterior y la arboleda del predio">
+  <img src="img/r/EXT_01.jpg" srcset="img/r/EXT_01_m.jpg 1200w, img/r/EXT_01.jpg 2200w, img/r/EXT_01_xl.jpg 4000w" sizes="100vw" alt="Fachada del Herbario sobre la avenida Garzón, con la escalera exterior y la arboleda del predio">
   <div class="hcap pad">
-    <h1>Herbario<br>Universitario</h1>
+    <h1>Herbario<br>Bernardo Rosengurtt</h1>
     <p><strong>SUR</strong>Taller de proyectos · TFC S2 2026<br>Joaquín Bonifacino · Matías Corbo</p>
   </div>
-  <a class="down" href="#proyecto" aria-label="Bajar"></a>
 </section>
 
 <section class="intro pad" id="proyecto">
@@ -161,7 +165,7 @@ footer strong{color:#fff;font-size:28px;letter-spacing:-.04em;display:block;font
       <div><b>54 × 15</b><span>metros de planta</span></div>
       <div><b>4</b><span>niveles + azotea</span></div>
       <div><b>6,00</b><span>m entre ejes estructurales</span></div>
-      <div><b>1,50</b><span>m módulo de fachada</span></div>
+      <div><b>3,00</b><span>m módulo de fachada</span></div>
       <div><b>+17,30</b><span>m nivel de azotea</span></div>
       <div><b>Sayago</b><span>Montevideo, Uruguay</span></div>
     </div>
@@ -171,14 +175,14 @@ footer strong{color:#fff;font-size:28px;letter-spacing:-.04em;display:block;font
 <section class="gal pad" id="imagenes">
   <div class="gtitle"><h2>Imágenes</h2><p>De la exposición en planta baja a la azotea, pasando por las pasarelas de fachada y la colección.</p></div>
   <div class="row two">
-    <figure><img loading="lazy" src="img/r/PB_02_m.jpg" data-big="img/r/PB_02.jpg" alt="Exposición en planta baja"><figcaption>Planta baja · exposición de la colección</figcaption></figure>
-    <figure><img loading="lazy" src="img/r/INT_01_m.jpg" data-big="img/r/INT_01.jpg" alt="Espacio de estudio en doble altura" style="object-position:50% 70%"><figcaption>N1 · estudio en doble altura junto a la fachada</figcaption></figure>
+    <figure><img loading="lazy" src="img/r/PB_02.jpg" srcset="img/r/PB_02_m.jpg 1200w, img/r/PB_02.jpg 2200w, img/r/PB_02_xl.jpg 4000w" sizes="(max-width:600px) 100vw, 50vw" data-big="img/r/PB_02_xl.jpg" alt="Exposición en planta baja"><figcaption>Planta baja · exposición de la colección</figcaption></figure>
+    <figure><img loading="lazy" src="img/r/INT_01.jpg" srcset="img/r/INT_01_m.jpg 1200w, img/r/INT_01.jpg 2200w, img/r/INT_01_xl.jpg 4000w" sizes="(max-width:600px) 100vw, 50vw" data-big="img/r/INT_01_xl.jpg" alt="Espacio de estudio en doble altura" style="object-position:50% 70%"><figcaption>N1 · estudio en doble altura junto a la fachada</figcaption></figure>
   </div>
-  <figure class="wide" style="margin-bottom:clamp(8px,1vw,16px)"><img loading="lazy" src="img/r/EXT_01_m.jpg" data-big="img/r/EXT_01.jpg" alt="Fachada sobre Garzón" style="object-position:50% 55%"><figcaption>Fachada sobre la avenida Garzón</figcaption></figure>
+  <figure class="wide" style="margin-bottom:clamp(8px,1vw,16px)"><img loading="lazy" src="img/r/EXT_01.jpg" srcset="img/r/EXT_01_m.jpg 1200w, img/r/EXT_01.jpg 2200w, img/r/EXT_01_xl.jpg 4000w" sizes="100vw" data-big="img/r/EXT_01_xl.jpg" alt="Fachada sobre Garzón" style="object-position:50% 55%"><figcaption>Fachada sobre la avenida Garzón</figcaption></figure>
   <div class="row three">
-    <figure><img loading="lazy" src="img/r/INT_02_m.jpg" data-big="img/r/INT_02.jpg" alt="Pasarela de orsogrill entre la fachada y el herbario"><figcaption>Pasarela de orsogrill · N2</figcaption></figure>
-    <figure><img loading="lazy" src="img/r/INT_03_m.jpg" data-big="img/r/INT_03.jpg" alt="Colección del herbario"><figcaption>Herbario · colección</figcaption></figure>
-    <figure><img loading="lazy" src="img/r/AZ_01_m.jpg" data-big="img/r/AZ_01.jpg" alt="Azotea con el recinto del chiller"><figcaption>Azotea · +17,30</figcaption></figure>
+    <figure><img loading="lazy" src="img/r/INT_02.jpg" srcset="img/r/INT_02_m.jpg 1200w, img/r/INT_02.jpg 2200w, img/r/INT_02_xl.jpg 4000w" sizes="(max-width:600px) 100vw, 50vw" data-big="img/r/INT_02_xl.jpg" alt="Pasarela de orsogrill entre la fachada y el herbario"><figcaption>Pasarela de orsogrill · N2</figcaption></figure>
+    <figure><img loading="lazy" src="img/r/INT_03.jpg" srcset="img/r/INT_03_m.jpg 1200w, img/r/INT_03.jpg 2200w, img/r/INT_03_xl.jpg 4000w" sizes="(max-width:600px) 100vw, 50vw" data-big="img/r/INT_03_xl.jpg" alt="Colección del herbario"><figcaption>Herbario · colección</figcaption></figure>
+    <figure><img loading="lazy" src="img/r/AZ_01.jpg" srcset="img/r/AZ_01_m.jpg 1200w, img/r/AZ_01.jpg 2200w, img/r/AZ_01_xl.jpg 4000w" sizes="(max-width:600px) 100vw, 50vw" data-big="img/r/AZ_01_xl.jpg" alt="Azotea con el recinto del chiller"><figcaption>Azotea · +17,30</figcaption></figure>
   </div>
 </section>
 
@@ -209,8 +213,9 @@ footer strong{color:#fff;font-size:28px;letter-spacing:-.04em;display:block;font
   </div>
 </section>
 
-<footer class="pad"><div class="in"><div><strong>SUR</strong>Taller de proyectos · TFC S2 2026 · FADU, Udelar</div><div>Joaquín Bonifacino · Matías Corbo<br>Herbario Universitario · Facultad de Agronomía, Sayago</div></div></footer>
+<footer class="pad"><div class="in"><div><strong>SUR</strong>Taller de proyectos · TFC S2 2026 · FADU, Udelar</div><div>Joaquín Bonifacino · Matías Corbo<br>Herbario Bernardo Rosengurtt · Facultad de Agronomía, Sayago</div></div></footer>
 
+<div id="cur"></div>
 <div id="v" role="dialog" aria-modal="true"><div class="sc"><img id="vi" alt=""></div><button id="vx">Cerrar</button></div>
 
 <script>
@@ -231,10 +236,21 @@ document.getElementById('co46l').innerHTML=CO46.map((t,i)=>li(i+1,t)).join('');
 
 const v=document.getElementById('v'),vi=document.getElementById('vi');
 document.addEventListener('click',e=>{const im=e.target.closest('[data-big]');if(!im)return;vi.src=im.dataset.big;vi.alt=im.alt;v.className='on';document.body.style.overflow='hidden'});
-vi.addEventListener('click',()=>v.classList.toggle('z'));
+const sc=v.querySelector('.sc');let moved=false;
+vi.addEventListener('click',e=>{if(moved){moved=false;return}
+ if(v.classList.contains('z')){v.classList.remove('z');return}
+ const r=vi.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+ v.classList.add('z');requestAnimationFrame(()=>{sc.scrollLeft=fx*vi.offsetWidth-innerWidth/2;sc.scrollTop=fy*vi.offsetHeight-innerHeight/2})});
+let dr=null;
+sc.addEventListener('pointerdown',e=>{if(!v.classList.contains('z')||e.pointerType!=='mouse')return;dr={x:e.clientX,y:e.clientY,l:sc.scrollLeft,t:sc.scrollTop};moved=false;v.classList.add('drag');e.preventDefault()});
+addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;sc.scrollLeft=dr.l-dx;sc.scrollTop=dr.t-dy});
+addEventListener('pointerup',()=>{dr=null;v.classList.remove('drag')});
 const close=()=>{v.className='';document.body.style.overflow='';vi.removeAttribute('src')};
 document.getElementById('vx').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 
+const cur=document.getElementById('cur');
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;cur.classList.add('on');cur.classList.toggle('big',!!e.target.closest('a,button,[data-big],#v img'))},{passive:true});
+document.addEventListener('mouseleave',()=>cur.classList.remove('on'));
 const nav=document.getElementById('nav'),hero=document.getElementById('top');
 const onS=()=>nav.classList.toggle('solid',scrollY>hero.offsetHeight-80);addEventListener('scroll',onS,{passive:true});onS();
 }
