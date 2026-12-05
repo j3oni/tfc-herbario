@@ -3,120 +3,241 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Referencias TFC Herbario</title>
-
+<title>Herbario Universitario · TFC SUR 2026</title>
+<meta name="description" content="Herbario Universitario en la Facultad de Agronomía, Sayago. TFC Taller SUR 2026, Joaquín Bonifacino y Matías Corbo.">
+<meta property="og:title" content="Herbario Universitario · TFC SUR 2026">
+<meta property="og:image" content="img/r/EXT_01_m.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: la banda de referencias de una lámina A3 de FADU, leída en el celular
-   IDEA el rótulo y la banda de referencias de la propia lámina: Inter, negro sobre blanco, círculos numerados
-   PICTURE la lámina misma en miniatura, con sus círculos; tocarla la abre grande
-   COLOUR blanco, tinta #111, gris de dibujo #6b6b6b, recuadro negro del rótulo TFC
-   TYPE Inter 800 para títulos, Inter 400/500 para texto
-   LAYOUT laptop: lámina a la izquierda, referencias a la derecha; teléfono: título, lámina, lista */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#ededed);--mut:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#d9d9d9,#2e2e2e);--box:light-dark(#111111,#ededed);--boxink:light-dark(#ffffff,#111111);--hi:light-dark(#fff3b0,#4a4210)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#f4f3f0;--ink:#141414;--mut:#6d6b66;--rule:#d6d3cc;--dark:#121211;--g:max(5vw,16px)}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
-.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-header{border-bottom:1.5px solid var(--ink)}
-.rot{display:flex;gap:16px;align-items:stretch;justify-content:space-between;flex-wrap:wrap}
-.rot h1{font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0}
-.rot p{margin:6px 0 0;color:var(--mut);font-size:15px}
-.tfc{background:var(--box);color:var(--boxink);font-weight:800;font-size:24px;display:grid;place-items:center;padding:10px 16px;align-self:flex-start}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
-.chip{font:500 15px Inter,sans-serif;padding:9px 14px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);text-decoration:none;white-space:nowrap}
-.chip[aria-current=true]{background:var(--ink);color:var(--bg)}
-#q{font:16px Inter,sans-serif;padding:9px 12px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);flex:1 1 220px;max-width:360px;border-radius:0}
-.lam{border-bottom:1px solid var(--rule)}
-.lhead{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:18px}
-.code{background:var(--box);color:var(--boxink);font-weight:800;font-size:20px;padding:4px 10px}
-.lhead h2{font-size:clamp(24px,3.4vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:800}
-.lhead .as{color:var(--mut);font-size:15px;width:100%}
-.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
-.thumb{position:sticky;top:12px}
-.thumb button{all:unset;cursor:zoom-in;display:block;border:1px solid var(--rule)}
-.thumb img{display:block;width:100%;height:auto;background:#fff}
-.thumb small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
-.desc{margin:0 0 16px;color:var(--ink);max-width:60ch}
-ol.refs{list-style:none;margin:0;padding:0;columns:1}
-ol.refs li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--rule);break-inside:avoid;scroll-margin-top:12px}
-ol.refs li.hit{background:var(--hi)}
-.n{width:28px;height:28px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;margin-top:-2px}
-.none{color:var(--mut);padding:20px 0}
-dialog{border:0;padding:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;background:#fff}
-dialog::backdrop{background:#000}
-dialog .sc{width:100%;height:100%;overflow:auto}
-dialog img{width:200%;max-width:none;display:block}
-dialog .x{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;font:700 16px Inter,sans-serif;background:#111;color:#fff;border:0;padding:12px 16px;cursor:pointer}
-footer{color:var(--mut);font-size:13px}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.thumb{position:static}}
-@media(min-width:1100px){ol.refs.two{columns:2;column-gap:28px}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.pad{padding-left:max(var(--g),env(safe-area-inset-left,0px));padding-right:max(var(--g),env(safe-area-inset-right,0px))}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:18px;color:#fff;transition:background .3s,color .3s}
+.nav.solid{background:rgba(244,243,240,.94);color:var(--ink);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.logo{font-weight:800;font-size:15px;letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:currentColor}
+.logo b span{color:var(--dark);font-size:10px;font-weight:800}
+.nav.solid .logo b span{color:var(--bg)}
+.links{display:flex;gap:22px;font-size:15px;font-weight:500}
+.links a{text-decoration:none;opacity:.85}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;background:#2b2b28;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;animation:zoom 14s ease-out both}
+@keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0) 48%),linear-gradient(to bottom,rgba(0,0,0,.35),rgba(0,0,0,0) 22%)}
+.hcap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:calc(clamp(28px,5vw,64px) + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.hcap h1{margin:0;font-weight:800;font-size:clamp(44px,8.4vw,136px);line-height:.92;letter-spacing:-.045em}
+.hcap p{margin:0;font-size:15px;line-height:1.45;text-align:right;opacity:.92}
+.hcap p strong{display:block;font-size:clamp(34px,4vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.down{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2;transform:translateX(-50%);width:1px;height:42px;background:rgba(255,255,255,.7);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:translateX(-50%) scaleY(.4);transform-origin:top}50%{transform:translateX(-50%) scaleY(1);transform-origin:top}}
+@media(prefers-reduced-motion:reduce){.hero img,.down{animation:none}}
+
+/* intro */
+.intro{padding-block:clamp(56px,9vw,140px);max-width:1440px;margin:0 auto}
+.lead{font-size:clamp(26px,3.4vw,48px);line-height:1.12;letter-spacing:-.03em;font-weight:500;margin:0 0 clamp(36px,5vw,72px);max-width:22em}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);border-top:1px solid var(--ink);padding-top:22px}
+.cols h3{margin:0 0 10px;font-size:15px;font-weight:600}
+.cols p{margin:0 0 12px;color:#33322f;font-size:15.5px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;align-content:start}
+.facts div{border-top:1px solid var(--rule);padding-top:8px}
+.facts b{display:block;font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.facts span{font-size:13px;color:var(--mut)}
+
+/* galería */
+.gal{background:var(--dark);color:#eee;padding-block:clamp(8px,1vw,16px)}
+.row{display:grid;gap:clamp(8px,1vw,16px);margin-bottom:clamp(8px,1vw,16px)}
+.row.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0;position:relative;overflow:hidden;background:#222;cursor:zoom-in}
+figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+figure:hover img{transform:scale(1.02)}
+figcaption{position:absolute;left:0;bottom:0;right:0;padding:40px 18px 14px;font-size:14px;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.55),transparent)}
+.row.two figure{aspect-ratio:3390/4000}
+.row.three figure{aspect-ratio:3390/4000}
+.wide{aspect-ratio:16/8}
+.gtitle{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-block:clamp(48px,7vw,96px) clamp(20px,3vw,36px)}
+.gtitle h2{margin:0;font-size:clamp(34px,5vw,72px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.gtitle p{margin:0;color:inherit;opacity:.65;font-size:15px;max-width:30em}
+
+/* láminas */
+.lams{padding-bottom:clamp(56px,8vw,120px);max-width:1440px;margin:0 auto}
+.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.lgrid figure{background:#fff;border:1px solid var(--rule);aspect-ratio:1190/842}
+.lgrid figure img{object-fit:contain}
+.lgrid .t{display:flex;justify-content:space-between;font-size:14px;margin-top:8px;color:var(--mut)}
+.lgrid .t b{color:var(--ink);font-weight:600}
+
+/* referencias */
+.refs{background:#fff;border-top:1px solid var(--rule);padding-block:clamp(56px,8vw,120px)}
+.refs .in{max-width:1440px;margin:0 auto}
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+.rhead h2{margin:0;font-size:clamp(40px,6vw,92px);font-weight:800;letter-spacing:-.05em;line-height:.95}
+.rhead p{margin:0;color:var(--mut);max-width:34em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tabs a{font-size:15px;font-weight:500;padding:8px 14px;border:1px solid var(--ink);border-radius:99px;text-decoration:none;white-space:nowrap}
+.tabs a:hover{background:var(--ink);color:#fff}
+.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,48px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--ink);scroll-margin-top:70px}
+.set h3{margin:0 0 6px;font-size:clamp(24px,2.6vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.set .sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.set .img{border:1px solid var(--rule);cursor:zoom-in;background:#fff}
+.zl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+.zl h4{grid-column:1/-1;margin:16px 0 4px;font-size:15px;font-weight:600}
+.zl h4:first-child{margin-top:0}
+ol.r{list-style:none;margin:0;padding:0}
+ol.r li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid #ecebe7;font-size:15px;line-height:1.4}
+ol.r .n{width:24px;height:24px;border:1.3px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.pend{background:var(--bg);border:1px dashed #b9b5ac;padding:16px 18px;color:#55524c;font-size:15px}
+
+footer{background:var(--dark);color:#bbb;padding-block:48px calc(48px + env(safe-area-inset-bottom,0px));font-size:14px}
+footer .in{max-width:1440px;margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer strong{color:#fff;font-size:28px;letter-spacing:-.04em;display:block;font-weight:800}
+
+/* visor */
+#v{position:fixed;inset:0;z-index:50;background:#0c0c0c;display:none}
+#v.on{display:block}
+#v .sc{position:absolute;inset:0;overflow:auto;display:grid;place-items:center}
+#v img{max-width:none;width:auto;max-height:100svh;cursor:zoom-in}
+#v.z img{max-height:none;width:220%;cursor:zoom-out}
+#v button{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;font:600 15px "Inter Tight",sans-serif;background:#fff;color:#111;border:0;border-radius:99px;padding:10px 18px;cursor:pointer}
+
+@media(max-width:900px){
+ .cols{grid-template-columns:minmax(0,1fr)}
+ .rhead,.set{grid-template-columns:minmax(0,1fr)}
+ .lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .row.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .row.three figure:last-child{grid-column:1/-1;aspect-ratio:4/3}
+}
+@media(max-width:600px){
+ .links a:not(.k){display:none}
+ .hcap p{text-align:left}
+ .row.two{grid-template-columns:minmax(0,1fr)}
+ .wide{aspect-ratio:4/3}
+ .lgrid{grid-template-columns:minmax(0,1fr)}
+ .zl{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
 
+<header class="nav pad" id="nav">
+  <a class="logo" href="#top"><b><span>TFC</span></b>Herbario Universitario</a>
+  <nav class="links"><a href="#proyecto">Proyecto</a><a href="#imagenes">Imágenes</a><a href="#laminas">Láminas</a><a class="k" href="#referencias">Referencias</a></nav>
+</header>
 
-<header class="band"><div class="wrap">
-  <div class="rot">
-    <div><h1>Herbario Universitario<br>Referencias de láminas</h1>
-    <p>TFC 2S 2026 · Facultad de Agronomía, Sayago · Bonifacino, Corbo</p></div>
-    <div class="tfc">TFC</div>
+<section class="hero" id="top">
+  <img src="img/r/EXT_01.jpg" srcset="img/r/EXT_01_m.jpg 1200w, img/r/EXT_01.jpg 2600w" sizes="100vw" alt="Fachada del Herbario sobre la avenida Garzón, con la escalera exterior y la arboleda del predio">
+  <div class="hcap pad">
+    <h1>Herbario<br>Universitario</h1>
+    <p><strong>SUR</strong>Taller de proyectos · TFC S2 2026<br>Joaquín Bonifacino · Matías Corbo</p>
   </div>
-  <div class="tools">
-    <nav id="nav" style="display:flex;gap:8px;flex-wrap:wrap"></nav>
-    <input id="q" type="search" placeholder="Buscar: IPN, baranda, vidrio…" aria-label="Buscar en las referencias">
+  <a class="down" href="#proyecto" aria-label="Bajar"></a>
+</section>
+
+<section class="intro pad" id="proyecto">
+  <p class="lead">Un edificio para resguardar el Herbario Bernardo Rosengurtt y abrirlo a la Facultad de Agronomía, entre la arboleda de Sayago y la avenida Garzón.</p>
+  <div class="cols">
+    <div>
+      <h3>Sitio</h3>
+      <p>El proyecto se ubica en la Facultad de Agronomía de la Udelar, sobre la avenida General Eugenio Garzón. Busca preservar el Herbario Bernardo Rosengurtt, hoy comprometido por la falta de espacio y las dificultades de conservación de su colección.</p>
+      <p>El prisma de 54 × 15 m se dispone en paralelo a Garzón y se retira para conformar un espacio público de acceso, respetando la arboleda existente. La escalera exterior, adosada a la fachada de la avenida, es el elemento singular hacia la ciudad.</p>
+    </div>
+    <div>
+      <h3>Programa</h3>
+      <p>Cuatro niveles en gradación de lo público a la investigación. En planta baja, el hall, la sala principal y la exposición. En el primer nivel, el programa académico: auditorio, aula, sala docente, oficinas y estudio en doble altura.</p>
+      <p>En el segundo nivel, el corazón del proyecto: la colección del herbario con sus espacios de preparado, en condiciones controladas. En el tercero, el banco de germoplasma, los laboratorios y las terrazas jardín para cultivo.</p>
+    </div>
+    <div class="facts">
+      <div><b>54 × 15</b><span>metros de planta</span></div>
+      <div><b>4</b><span>niveles + azotea</span></div>
+      <div><b>6,00</b><span>m entre ejes estructurales</span></div>
+      <div><b>1,50</b><span>m módulo de fachada</span></div>
+      <div><b>+17,30</b><span>m nivel de azotea</span></div>
+      <div><b>Sayago</b><span>Montevideo, Uruguay</span></div>
+    </div>
   </div>
-</div></header>
+</section>
 
-<main id="main"></main>
-<footer class="band"><div class="wrap">Escaneaste el QR de una lámina: sus referencias están arriba. El número de cada círculo coincide con el de la lámina impresa.</div></footer>
+<section class="gal pad" id="imagenes">
+  <div class="gtitle"><h2>Imágenes</h2><p>De la exposición en planta baja a la azotea, pasando por las pasarelas de fachada y la colección.</p></div>
+  <div class="row two">
+    <figure><img loading="lazy" src="img/r/PB_02_m.jpg" data-big="img/r/PB_02.jpg" alt="Exposición en planta baja"><figcaption>Planta baja · exposición de la colección</figcaption></figure>
+    <figure><img loading="lazy" src="img/r/INT_01_m.jpg" data-big="img/r/INT_01.jpg" alt="Espacio de estudio en doble altura" style="object-position:50% 70%"><figcaption>N1 · estudio en doble altura junto a la fachada</figcaption></figure>
+  </div>
+  <figure class="wide" style="margin-bottom:clamp(8px,1vw,16px)"><img loading="lazy" src="img/r/EXT_01_m.jpg" data-big="img/r/EXT_01.jpg" alt="Fachada sobre Garzón" style="object-position:50% 55%"><figcaption>Fachada sobre la avenida Garzón</figcaption></figure>
+  <div class="row three">
+    <figure><img loading="lazy" src="img/r/INT_02_m.jpg" data-big="img/r/INT_02.jpg" alt="Pasarela de orsogrill entre la fachada y el herbario"><figcaption>Pasarela de orsogrill · N2</figcaption></figure>
+    <figure><img loading="lazy" src="img/r/INT_03_m.jpg" data-big="img/r/INT_03.jpg" alt="Colección del herbario"><figcaption>Herbario · colección</figcaption></figure>
+    <figure><img loading="lazy" src="img/r/AZ_01_m.jpg" data-big="img/r/AZ_01.jpg" alt="Azotea con el recinto del chiller"><figcaption>Azotea · +17,30</figcaption></figure>
+  </div>
+</section>
 
-<dialog id="dlg"><div class="sc"><img id="big" alt=""></div><button class="x" id="cerrar">Cerrar</button></dialog>
+<section class="lams pad" id="laminas">
+  <div class="gtitle"><h2>Láminas</h2><p>Entrega final A3. Tocá una lámina para verla grande y hacer zoom.</p></div>
+  <div class="lgrid" id="lgrid"></div>
+</section>
+
+<section class="refs pad" id="referencias">
+  <div class="in">
+    <div class="rhead"><h2>Referencias</h2><p>Los números de cada círculo coinciden con los de la lámina impresa.</p></div>
+    <nav class="tabs"><a href="#plantas">Plantas y ampliaciones</a><a href="#detalles">Corte integral y detalles</a><a href="#co46">Corte de fachada axo</a></nav>
+
+    <article class="set" id="plantas">
+      <div><h3>Plantas y ampliaciones</h3><p class="sub">Lámina 4 · plantas 1:300, ampliaciones Z1–Z4 1:100</p><img class="img" loading="lazy" src="img/l/A3_4_m.jpg" data-big="img/l/A3_4.jpg" alt="Lámina de plantas"></div>
+      <div class="zl" id="zl"></div>
+    </article>
+
+    <article class="set" id="detalles">
+      <div><h3>Corte integral y detalles</h3><p class="sub">Lámina 6 · corte integral 1:50, detalles 1:25, fachada, nudos estructurales y escalera</p><img class="img" loading="lazy" src="img/l/A3_6_m.jpg" data-big="img/l/A3_6.jpg" alt="Lámina de corte integral y detalles"></div>
+      <div id="det"><p class="pend">Las referencias de esta lámina se están cargando.</p></div>
+    </article>
+
+    <article class="set" id="co46">
+      <div><h3>Corte de fachada axonométrico</h3><p class="sub">CO46 · tramo de la fachada oeste sobre Garzón, x 29,50–33,75</p><img class="img" loading="lazy" src="img/CO46.jpg" data-big="img/CO46.jpg" alt="Corte de fachada axonométrico"></div>
+      <ol class="r" id="co46l"></ol>
+    </article>
+  </div>
+</section>
+
+<footer class="pad"><div class="in"><div><strong>SUR</strong>Taller de proyectos · TFC S2 2026 · FADU, Udelar</div><div>Joaquín Bonifacino · Matías Corbo<br>Herbario Universitario · Facultad de Agronomía, Sayago</div></div></footer>
+
+<div id="v" role="dialog" aria-modal="true"><div class="sc"><img id="vi" alt=""></div><button id="vx">Cerrar</button></div>
 
 <script>
 {
-const LAMINAS = [{"codigo": "CO46", "titulo": "Corte de fachada axonométrico", "asesoria": "Construcción · Detalle · Esc. s/e", "desc": "Tramo de la fachada oeste sobre Garzón, entre x 29,50 y 33,75: casi tres módulos de 1,50 m, con el montante escalera del eje 30. Vistas: 1 corte de fachada, 2 coronamiento y azotea, 3 pasarela N2 y herbario, 4 nudo losa · pasarela · fachada (N1).", "img": "img/CO46.jpg", "refs": [[1, "Pilar IPN 600 sobre placa base e 40 mm y bulones M24; pilar de H.A. 80 × 80 en la fundación."], [2, "Losa de planta baja de H.A. e 13 cm, NPT ±0,00."], [3, "Viga de borde IPN 600, acero S275JR (doble soldada en N1), antióxido y esmalte gris grafito."], [4, "Viga longitudinal IPN 600 en el eje y +3,00."], [5, "Losa steel deck: chapa colaborante, hormigón y terminación monolítica (+0,225 sobre la viga)."], [6, "Perfil C180 de espalda en el canto del deck: recibe la pasarela."], [7, "Pasarela de rejilla electrosoldada galvanizada, portante 40/3, enrasada con el piso terminado."], [8, "UPN 100 doble de apoyo intermedio de la pasarela."], [9, "Cajón de dos UPN 100 ala contra ala sobre la viga de borde, RPT Armatherm e 20 mm y faja de EPDM."], [10, "Montantes: escalera c/6,00 (dos tubos 100 × 40 × 3) e intermedio (tubo 100 × 50 × 4)."], [11, "Paño fijo Gala Comfort RPT (marco 93200), DVH 3+3 / 12 / 4, anodizado natural."], [12, "Proyectante de apertura exterior (hoja 93201), banda central del módulo."], [13, "Cajón de roller en chapa plegada e 3 mm y roller blackout (tubo ø53), recogido."], [14, "Abertura interior A09 / A12 al módulo 1,50: smart glass 4+4 y panel ciego a la altura de vigas."], [15, "Ladrillo de vidrio SEVES 1919, doble hoja 80 + 50 + 80 mm (herbario N2)."], [16, "CPN 600 armado soldado a la IPN 600, alas a plomo con el ladrillo."], [17, "Baranda tubo ø33,7, h 1,00, con tubo bajo a 0,15 y perfil C180 de borde."], [18, "Pretil IPN 1000 con relleno de H.A. 130 mm y chapa de coronamiento a +17,61."], [19, "Losetas de H.A. 60 × 60 sobre soportes regulables, +17,30; poliurea que sube por el pretil."], [20, "Baranda de azotea ø33,7, h 1,00, con parantes anclados a la losa."], [21, "Steel deck de azotea con EPS 50 mm y alisado con media caña."], [22, "Soportes regulables de las losetas."]]}];
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const main = document.getElementById('main'), nav = document.getElementById('nav'), q = document.getElementById('q');
-nav.innerHTML = LAMINAS.map(l => `<a class="chip" href="#${esc(l.codigo)}">${esc(l.codigo)}</a>`).join('');
-main.innerHTML = LAMINAS.map((l, i) => `
-<section class="lam band" id="${esc(l.codigo)}"><div class="wrap">
-  <div class="lhead"><span class="code">${esc(l.codigo)}</span><h2>${esc(l.titulo)}</h2><span class="as">${esc(l.asesoria)}</span></div>
-  <div class="grid">
-    <div class="thumb">${l.img ? `<button data-i="${i}" aria-label="Ver la lámina grande"><img src="${l.img}" alt="Lámina ${esc(l.codigo)}" loading="lazy"></button><small>Tocá la lámina para verla grande.</small>` : ''}</div>
-    <div>${l.desc ? `<p class="desc">${esc(l.desc)}</p>` : ''}
-      <ol class="refs${l.refs.length > 14 && !l.img ? ' two' : ''}">${l.refs.map(([n, t]) => `<li id="${esc(l.codigo)}-${esc(n)}"><span class="n">${esc(n)}</span><span class="t">${esc(t)}</span></li>`).join('')}</ol>
-      <p class="none" hidden>Ninguna referencia coincide con la búsqueda.</p>
-    </div>
-  </div>
-</div></section>`).join('');
+const LAM=[['Portada','1'],['Imágenes interiores','2'],['Sitio y programa','3'],['Plantas y ampliaciones','4'],['Cortes y fachadas','5'],['Corte integral y detalles','6']];
+document.getElementById('lgrid').innerHTML=LAM.map(([t,n])=>`<div><figure><img loading="lazy" src="img/l/A3_${n}_m.jpg" data-big="img/l/A3_${n}.jpg" alt="Lámina ${n}: ${t}"></figure><div class="t"><b>${t}</b><span>${n} / 6</span></div></div>`).join('');
 
-const dlg = document.getElementById('dlg'), big = document.getElementById('big');
-main.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; big.src = LAMINAS[+b.dataset.i].img; try { dlg.showModal(); } catch (_) { dlg.setAttribute('open', ''); } });
-document.getElementById('cerrar').onclick = () => { try { dlg.close(); } catch (_) { dlg.removeAttribute('open'); } };
+const Z=[
+ ['Z1 · Hall y sector 4 · PB',['Fachada aluminio SUPREMA','Núcleo de H.A. revestido en GRC','Pilar metálico','Tabique de vidrio del sector 4','Puerta doble de vidrio','Mesa de trabajo','Hormigón pulido antideslizante']],
+ ['Z2 · Oficinas · N1 (NPT +4,85)',['Pasarela de orsogrill','Fachada aluminio SUPREMA','Pilar metálico','Tabique smart glass 4+4 (A09)','Puerta doble GALA','Mesa de reuniones','Puesto de trabajo (ESC)','Mueble de guardado (MUE)','Ducto de instalaciones','Steel deck + terminación de piso']],
+ ['Z3 · Herbario · N2 (NPT +8,85)',['Pasarela de orsogrill','Fachada aluminio SUPREMA','Pilar metálico','Ladrillo de vidrio doble hoja 80+50+80','Estanterías compactas (compactus)','Pasillo de consulta','Steel deck + terminación de piso']],
+ ['Z4 · Laboratorio · N3 (NPT +12,85)',['Pasarela de orsogrill','Fachada aluminio SUPREMA','Pilar metálico','Tabique smart glass 4+4 (A12)','Puerta doble GALA','Mesada con piletas','Isla de laboratorio (ISLA)','Ducto de instalaciones','Steel deck + terminación de piso']]];
+const li=(n,t)=>`<li><span class="n">${n}</span><span>${t}</span></li>`;
+document.getElementById('zl').innerHTML=Z.map(([h,a])=>`<h4>${h}</h4><ol class="r" style="grid-column:1/-1">${a.map((t,i)=>li(i+1,t)).join('')}</ol>`).join('');
 
-const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-q.addEventListener('input', () => {
-  const v = norm(q.value.trim());
-  document.querySelectorAll('section.lam').forEach(sec => {
-    let any = 0;
-    sec.querySelectorAll('ol.refs li').forEach(li => { const ok = !v || norm(li.textContent).includes(v); li.hidden = !ok; li.classList.toggle('hit', !!v && ok); any += ok; });
-    sec.querySelector('.none').hidden = any > 0;
-  });
-});
+const CO46=['Pilar IPN 600 sobre placa base e 40 mm y bulones M24; pilar de H.A. 80 × 80 en la fundación.','Losa de planta baja de H.A. e 13 cm, NPT ±0,00.','Viga de borde IPN 600, acero S275JR (doble soldada en N1), antióxido y esmalte gris grafito.','Viga longitudinal IPN 600 en el eje y +3,00.','Losa steel deck: chapa colaborante, hormigón y terminación monolítica (+0,225 sobre la viga).','Perfil C180 de espalda en el canto del deck: recibe la pasarela.','Pasarela de rejilla electrosoldada galvanizada, portante 40/3, enrasada con el piso terminado.','UPN 100 doble de apoyo intermedio de la pasarela.','Cajón de dos UPN 100 ala contra ala sobre la viga de borde, RPT Armatherm e 20 mm y faja de EPDM.','Montantes: escalera c/6,00 (dos tubos 100 × 40 × 3) e intermedio (tubo 100 × 50 × 4).','Paño fijo Gala Comfort RPT (marco 93200), DVH 3+3 / 12 / 4, anodizado natural.','Proyectante de apertura exterior (hoja 93201), banda central del módulo.','Cajón de roller en chapa plegada e 3 mm y roller blackout (tubo ø53), recogido.','Abertura interior A09 / A12 al módulo 1,50: smart glass 4+4 y panel ciego a la altura de vigas.','Ladrillo de vidrio SEVES 1919, doble hoja 80 + 50 + 80 mm (herbario N2).','CPN 600 armado soldado a la IPN 600, alas a plomo con el ladrillo.','Baranda tubo ø33,7, h 1,00, con tubo bajo a 0,15 y perfil C180 de borde.','Pretil IPN 1000 con relleno de H.A. 130 mm y chapa de coronamiento a +17,61.','Losetas de H.A. 60 × 60 sobre soportes regulables, +17,30; poliurea que sube por el pretil.','Baranda de azotea ø33,7, h 1,00, con parantes anclados a la losa.','Steel deck de azotea con EPS 50 mm y alisado con media caña.','Soportes regulables de las losetas.'];
+document.getElementById('co46l').innerHTML=CO46.map((t,i)=>li(i+1,t)).join('');
 
-function route() {
-  const h = decodeURIComponent(location.hash.slice(1)).toUpperCase();
-  nav.querySelectorAll('a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href').slice(1) === h.split('-')[0]));
-  const el = h && document.getElementById(h);
-  if (el) el.scrollIntoView({block: 'start'});
-}
-addEventListener('hashchange', route); route();
+const v=document.getElementById('v'),vi=document.getElementById('vi');
+document.addEventListener('click',e=>{const im=e.target.closest('[data-big]');if(!im)return;vi.src=im.dataset.big;vi.alt=im.alt;v.className='on';document.body.style.overflow='hidden'});
+vi.addEventListener('click',()=>v.classList.toggle('z'));
+const close=()=>{v.className='';document.body.style.overflow='';vi.removeAttribute('src')};
+document.getElementById('vx').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+const nav=document.getElementById('nav'),hero=document.getElementById('top');
+const onS=()=>nav.classList.toggle('solid',scrollY>hero.offsetHeight-80);addEventListener('scroll',onS,{passive:true});onS();
 }
 </script>
-
 </body>
 </html>
