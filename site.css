@@ -473,3 +473,9 @@ sup.tm{font-size:.3em;position:relative;top:-1.75em;vertical-align:baseline;marg
 .stage{cursor:pointer}
 .bk-hint{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);transition:opacity .4s}
 @media(max-width:760px){.book.open{transform:translateX(calc(var(--w)*.38)) rotateX(5deg) scale(.76)!important}}
+/* láminas en el celu: sin pantalla completa; el corte arriba (recortado sobre el edificio) y el título abajo, sin pisarse */
+@media(max-width:760px){
+ .ph-hero.cut{height:auto;min-height:0;padding-top:calc(96px + env(safe-area-inset-top,0px));overflow:hidden}
+ .ph-hero.cut .dw{position:relative;inset:auto;display:block;transform:none;width:128%;max-width:none;height:auto;margin:0}
+ .ph-hero.cut .ph-in{position:relative;inset:auto;padding-top:26px;padding-bottom:40px}
+}

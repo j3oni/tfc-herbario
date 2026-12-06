@@ -21,7 +21,7 @@ def head(title, desc, home=False):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hn-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=19">
+<link rel="stylesheet" href="site.css?v=20">
 {imp}</head>
 '''
 
@@ -53,7 +53,7 @@ def phead(crumb, title, sub):
     <p>{sub}</p>
   </div>'''
     if crumb == 'Láminas':   # algo vectorial: el corte longitudinal
-        return f'''<section class="phead ph-hero light">
+        return f'''<section class="phead ph-hero light cut">
   <img class="dw" src="img/r/H_CORTE.jpg" srcset="img/r/H_CORTE_m.jpg 1500w, img/r/H_CORTE.jpg 3000w" sizes="100vw" alt="Corte longitudinal 1:300">
 {txt}
 </section>
