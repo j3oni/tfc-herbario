@@ -17,7 +17,7 @@ def head(title, desc, home=False):
 <meta property="og:image" content="img/r/EXT_01_m.jpg">
 <link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hn-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=14">
+<link rel="stylesheet" href="site.css?v=15">
 {imp}</head>
 '''
 
@@ -262,8 +262,19 @@ DET = [
  ('esc_nudo', 'Escalera', 'Nudo de descanso visto desde abajo', 'Columna CHS 273 con collares soldados en taller; brazos radiales, tornapuntas y tensores Macalloy sostienen cada descanso.', 'esc'),
  ('esc_expl', 'Escalera', 'Axonometría explotada del módulo de descanso', 'El módulo de descanso desarmado: estructura, chapa con caucho, zancas y peldaños, barandas de cable y el cerramiento de vidrio curvo sobre anillos de aluminio.', 'esc'),
 ]
+D2 = [
+ ('d2_1', 'Detalle 1 · 1:25', 'Borde de azotea', 'El pretil de la azotea: viga perimetral IPN 1000 con relleno de hormigón, impermeabilización que sube por el pretil y losetas sobre soportes. Cara superior +17,30.'),
+ ('d2_2', 'Detalle 2 · 1:25', 'Borde de losa · +12,60', 'Encuentro del entrepiso con la viga de borde en el nivel +12,60.'),
+ ('d2_3', 'Detalle 3 · 1:25', 'Borde de losa · +8,60', 'Encuentro del entrepiso con la viga de borde en el nivel +8,60.'),
+]
 dets = ''
-for i, (f, k, t, sub, ref) in enumerate(DET):
+for i, (f, k, t, sub) in enumerate(D2):
+    dets += f'''    <article class="det d2{' rev' if i % 2 else ''}" id="{f}">
+      <div class="fl"><img src="img/det/{f}.webp" alt="{k} · {t}" loading="lazy"></div>
+      <div class="tx rv"><p class="k">{k}</p><h3>{t}</h3><p class="sub">{sub}</p><p class="pend">Referencias A–M: se suman en breve.</p></div>
+    </article>
+'''
+for i, (f, k, t, sub, ref) in enumerate(DET, start=len(D2)):
     dets += f'''    <article class="det{' rev' if i % 2 else ''}" id="{f}">
       <div class="fl"><img src="img/det/{f}.webp" alt="{k} · {t}" loading="lazy"></div>
       <div class="tx rv"><p class="k">{k}</p><h3>{t}</h3><p class="sub">{sub}</p><ol class="r" data-refs="{ref}"></ol></div>

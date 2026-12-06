@@ -444,3 +444,10 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
 .ph-hero .flo{position:absolute;right:4vw;top:calc(90px + env(safe-area-inset-top,0px));width:min(58vw,1000px);height:calc(100% - 100px - clamp(300px,42vh,430px));display:flex;align-items:center;justify-content:center;pointer-events:none}
 .ph-hero .flo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 40px 40px rgba(0,0,0,.16));animation:floaty 6s ease-in-out infinite}
 @media(max-width:760px){.ph-hero .flo{left:4vw;right:4vw;width:auto}.ph-hero .dw{height:calc(100% - 70px - 300px)}}
+.det.d2 .fl img{filter:drop-shadow(0 30px 34px rgba(0,0,0,.12));border-radius:18px}
+.det .tx .pend{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+/* lomo: nombres arriba, escudo del tamaño del logo de FADU de la tapa */
+.spine .a{bottom:calc(var(--h)*.27)}
+.spine .u{width:auto;height:calc(var(--h)*.046)}
+/* láminas: el corte de lado a lado, con la línea de tierra sobre el texto */
+.ph-hero .dw{top:auto;height:auto;bottom:calc(clamp(28px,4.4vw,64px) + clamp(70px,7vw,96px));object-fit:fill}
