@@ -10,7 +10,7 @@
 <meta property="og:image" content="img/r/EXT_01_m.jpg">
 <link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hn-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=8">
+<link rel="stylesheet" href="site.css?v=9">
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body data-page="home">
@@ -18,8 +18,8 @@
 <div id="grid" class="g" aria-hidden="true"></div>
 <header class="top g" id="top">
   <a class="brand" href="./"><span class="tfc">TFC</span><span>Herbario Bernardo Rosengurtt</span></a>
-  <div class="led" aria-hidden="true"><div class="led-track" id="ledTrack"></div></div>
   <nav class="nav">
+    <a href="herbario.html" data-p="herbario">Herbario</a>
     <a href="proyecto.html" data-p="proyecto">Proyecto</a>
     <a href="imagenes.html" data-p="imagenes">Imágenes</a>
     <a href="laminas.html" data-p="laminas">Láminas</a>
@@ -38,6 +38,7 @@
       <b>SUR</b>
       Joaquín Bonifacino · Matías Corbo<br>
       FADU · Universidad de la República
+      <a class="big-cta hero-cta" href="#carpeta">VER LA CARPETA<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
@@ -49,58 +50,18 @@
   </div>
 </section>
 
-<section class="why">
-  <div class="wrap g story">
-    <div class="shead g full" style="padding:0">
-      <span class="folio rv">.01</span>
-      <h2 class="rv d1">El herbario</h2>
-      <p class="rv d2">Por qué un edificio nuevo para la colección del Herbario Bernardo Rosengurtt.</p>
-    </div>
-    <article class="blk rv">
-      <span class="n">01</span>
-      <h3>El archivo de la biodiversidad</h3>
-      <div class="tx">
-        <p>Los herbarios permiten reconocer qué especies existen, describirlas, mapear su distribución y entender sus parentescos. Sobre ellos se apoyan la agronomía, la genética, la ecología, la química, la arqueología y la conservación.</p>
-        <p>Son también una herramienta de todos los días: identificar plantas tóxicas para el ganado, controlar malezas, evaluar impactos ambientales o certificar bosques.</p>
-      </div>
-    </article>
-    <article class="blk rv">
-      <span class="n">02</span>
-      <h3>Una flora poco contada</h3>
-      <div class="tx">
-        <p>Uruguay tiene cerca de 3.000 especies de plantas vasculares, y el 80 % vive en los pastizales que cubren la mayor parte del territorio. Gran parte de esa diversidad todavía no está documentada en detalle.</p>
-        <p>El país está en la transición entre las regiones cálidas y húmedas del norte y las frías y secas del sur: muchas especies llegan acá al límite de su distribución, y por eso su información genética es especialmente valiosa.</p>
-      </div>
-    </article>
-    <article class="blk rv">
-      <span class="n">03</span>
-      <h3>Un patrimonio en riesgo</h3>
-      <div class="tx">
-        <p>La colección de la Facultad de Agronomía es una de las dos más importantes del Uruguay, y hoy vive en armarios en los pasillos: unos 70 m², sin control de humedad ni de plagas, con miles de ejemplares que ya no entran en la colección.</p>
-        <p>Ninguno de los herbarios nacionales está en condiciones óptimas de conservación, y todos se están quedando sin lugar para crecer.</p>
-      </div>
-    </article>
-    <article class="blk rv">
-      <span class="n">04</span>
-      <h3>Lo que pide la colección</h3>
-      <div class="tx">
-        <p>Una sala cerrada, sin aberturas al exterior, a temperatura constante y con humedad por debajo del 60 %. Se entra por una doble puerta con burletes; los ejemplares nuevos pasan antes por freezers a −18 °C para eliminar insectos.</p>
-        <p>Estanterías móviles para multiplicar la capacidad, y alrededor el secado, el montaje, los laboratorios, el banco de germoplasma y una sala abierta al público.</p>
-      </div>
-    </article>
-    <div class="big">
-      <div class="fig rv"><div class="v"><span data-count="3000">3.000</span></div><div class="k">Especies de plantas vasculares en Uruguay</div></div>
-      <div class="fig rv d1"><div class="v"><span data-count="80">80</span><small>%</small></div><div class="k">De la flora vive en los pastizales</div></div>
-      <div class="fig rv d2"><div class="v"><span data-count="250000">250.000</span></div><div class="k">Ejemplares en los herbarios nacionales</div></div>
-      <div class="fig rv d3"><div class="v"><span data-count="-18">−18</span><small>°C</small></div><div class="k">Ciclo de descontaminación de cada ejemplar nuevo</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="rose">
+<section class="peek">
   <div class="wrap g">
-    <p class="q rv">El herbario lleva el nombre de <b>Bernardo Rosengurtt</b>, ingeniero agrónomo y botánico que dedicó su vida a las gramíneas y a los campos naturales del Uruguay. El proyecto le da a su colección, por primera vez, un edificio propio.</p>
-    <span class="by rv d1">Herbario Bernardo Rosengurtt · MVFA · Facultad de Agronomía, Udelar</span>
+    <span class="folio rv">.01</span>
+    <p class="lead rv d1">Hoy la colección vive en armarios en los pasillos de la Facultad: <b>70 m² sin control de humedad ni de plagas</b>, y 20.000 ejemplares que ya no entran. El proyecto le da, por primera vez, un edificio propio.</p>
+    <div class="peek-figs">
+      <div class="fig rv"><div class="v">70<small>m²</small><i>→</i>150<small>m²</small></div><div class="k">De superficie para la colección</div></div>
+      <div class="fig rv d1"><div class="v">80.000<i>→</i>250.000</div><div class="k">Ejemplares de capacidad</div></div>
+    </div>
+    <div class="peek-cta rv d2">
+      <a class="big-cta dark" href="herbario.html">POR QUÉ UN HERBARIO<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      <a class="big-cta line" href="#carpeta">VER LA CARPETA<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
   </div>
 </section>
 <section class="geo" id="ubicacion">
@@ -145,11 +106,11 @@
 
 <section class="idx">
   <div class="wrap g">
-    <div class="shead g full" style="padding:0">
-      <span class="folio rv">.02</span>
-      <h2 class="rv d1">Recorrer</h2>
-      <p class="rv d2">El proyecto completo, en páginas aparte.</p>
+    <div class="ihead">
+      <span class="folio rv">.02 · Índice</span>
+      <p class="rv d1">El proyecto completo, en páginas aparte.</p>
     </div>
+    <a class="row rv" href="herbario.html"><span class="n">00</span><span class="t">Herbario</span><span class="d">Qué es un herbario y por qué la colección necesita un edificio.</span><svg class="ar" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg><img class="th" src="img/r/INT_03_m.jpg" alt="" loading="lazy"></a>
     <a class="row rv" href="proyecto.html"><span class="n">01</span><span class="t">Proyecto</span><span class="d">Sitio, implantación, programa por nivel y números.</span><svg class="ar" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg><img class="th" src="img/r/EXT_01_m.jpg" alt="" loading="lazy"></a>
     <a class="row rv" href="imagenes.html"><span class="n">02</span><span class="t">Imágenes</span><span class="d">De la exposición en planta baja a la azotea.</span><svg class="ar" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg><img class="th" src="img/r/INT_03_m.jpg" alt="" loading="lazy"></a>
     <a class="row rv" href="laminas.html"><span class="n">03</span><span class="t">Láminas</span><span class="d">Las seis láminas A3 de la entrega, para ver de cerca.</span><svg class="ar" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg><img class="th" src="img/l/A3_1_m.jpg" alt="" loading="lazy"></a>
@@ -162,8 +123,8 @@
       <span class="folio rv">.03</span>
       <h2 class="rv d1">Carpeta</h2>
       <p class="rv d2">La entrega completa del Trabajo Final de Carrera: del sitio y el programa al proyecto ejecutivo, la estructura y las instalaciones.</p>
-      <a class="big-cta rv d3" href="referencias.html">VER REFERENCIAS<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-      <div class="chips rv d3"><a href="proyecto.html"><b>01</b>Proyecto</a><a href="imagenes.html"><b>02</b>Imágenes</a><a href="laminas.html"><b>03</b>Láminas</a><a href="proyecto.html#programa"><b>04</b>Programa</a><a href="referencias.html"><b>05</b>Referencias</a></div>
+      <a class="big-cta rv d3" href="#carpeta" data-carpeta>ABRIR LA CARPETA<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      <div class="chips rv d3"><a href="herbario.html"><b>00</b>Herbario</a><a href="proyecto.html"><b>01</b>Proyecto</a><a href="imagenes.html"><b>02</b>Imágenes</a><a href="laminas.html"><b>03</b>Láminas</a><a href="proyecto.html#programa"><b>04</b>Programa</a><a href="referencias.html"><b>05</b>Referencias</a></div>
     </div>
     <div class="stage rv d2" aria-label="Carpeta Herbario Bernardo Rosengurtt">
       <div class="book" id="book">
@@ -199,6 +160,6 @@
       <button id="lbNx" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 </div>
 <div id="cur"></div>
-<script src="site.js?v=8"></script>
+<script src="site.js?v=9"></script>
 </body>
 </html>

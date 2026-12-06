@@ -10,15 +10,15 @@
 <meta property="og:image" content="img/r/EXT_01_m.jpg">
 <link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hn-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=8">
+<link rel="stylesheet" href="site.css?v=9">
 </head>
 <body data-page="proyecto">
 <div class="readbar" id="readbar"></div>
 <div id="grid" class="g" aria-hidden="true"></div>
 <header class="top g" id="top">
   <a class="brand" href="./"><span class="tfc">TFC</span><span>Herbario Bernardo Rosengurtt</span></a>
-  <div class="led" aria-hidden="true"><div class="led-track" id="ledTrack"></div></div>
   <nav class="nav">
+    <a href="herbario.html" data-p="herbario">Herbario</a>
     <a href="proyecto.html" data-p="proyecto">Proyecto</a>
     <a href="imagenes.html" data-p="imagenes">Imágenes</a>
     <a href="laminas.html" data-p="laminas">Láminas</a>
@@ -73,7 +73,10 @@
     </div>
   </div>
 </section>
-<a class="next g" href="imagenes.html"><span class="k">Siguiente</span><span class="t">Imágenes<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
+<div class="next2 g">
+  <a class="next" href="imagenes.html"><span class="k">Siguiente</span><span class="t">Imágenes<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
+  <a class="next carp" href="./#carpeta"><span class="k">Lo importante</span><span class="t">Carpeta<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
+</div>
 <footer class="foot">
   <div class="wrap g">
     <div class="credits g full" style="padding:0">
@@ -95,6 +98,6 @@
       <button id="lbNx" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 </div>
 <div id="cur"></div>
-<script src="site.js?v=8"></script>
+<script src="site.js?v=9"></script>
 </body>
 </html>

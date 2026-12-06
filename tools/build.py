@@ -17,7 +17,7 @@ def head(title, desc, home=False):
 <meta property="og:image" content="img/r/EXT_01_m.jpg">
 <link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hn-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=8">
+<link rel="stylesheet" href="site.css?v=9">
 {imp}</head>
 '''
 
@@ -26,8 +26,8 @@ def header():
 <div id="grid" class="g" aria-hidden="true"></div>
 <header class="top g" id="top">
   <a class="brand" href="./"><span class="tfc">TFC</span><span>Herbario Bernardo Rosengurtt</span></a>
-  <div class="led" aria-hidden="true"><div class="led-track" id="ledTrack"></div></div>
   <nav class="nav">
+    <a href="herbario.html" data-p="herbario">Herbario</a>
     <a href="proyecto.html" data-p="proyecto">Proyecto</a>
     <a href="imagenes.html" data-p="imagenes">Imágenes</a>
     <a href="laminas.html" data-p="laminas">Láminas</a>
@@ -38,7 +38,7 @@ def header():
 '''
 
 def tail(extra=''):
-    return P['foot'].replace('href="#inicio"', 'href="#top"') + '\n' + P['lb'] + '\n' + extra + '<script src="site.js?v=8"></script>\n</body>\n</html>\n'
+    return P['foot'].replace('href="#inicio"', 'href="#top"') + '\n' + P['lb'] + '\n' + extra + '<script src="site.js?v=9"></script>\n</body>\n</html>\n'
 
 def phead(crumb, title, sub):
     return f'''<section class="phead g">
@@ -50,7 +50,11 @@ def phead(crumb, title, sub):
 
 ARROW = '<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'
 def nextp(href, label, k='Siguiente'):
-    return f'<a class="next g" href="{href}"><span class="k">{k}</span><span class="t">{label}{ARROW}</span></a>\n'
+    return f'''<div class="next2 g">
+  <a class="next" href="{href}"><span class="k">{k}</span><span class="t">{label}{ARROW}</span></a>
+  <a class="next carp" href="./#carpeta"><span class="k">Lo importante</span><span class="t">Carpeta{ARROW}</span></a>
+</div>
+'''
 
 def strip_folio(html):  # en las páginas interiores no hace falta el encabezado de sección repetido
     return re.sub(r'\s*<div class="shead g full"[^>]*>.*?</div>', '', html, count=1, flags=re.S)
@@ -64,51 +68,108 @@ HERBARIO = '''
   </div>
 </section>
 
+<section class="peek">
+  <div class="wrap g">
+    <span class="folio rv">.01</span>
+    <p class="lead rv d1">Hoy la colección vive en armarios en los pasillos de la Facultad: <b>70 m² sin control de humedad ni de plagas</b>, y 20.000 ejemplares que ya no entran. El proyecto le da, por primera vez, un edificio propio.</p>
+    <div class="peek-figs">
+      <div class="fig rv"><div class="v">70<small>m²</small><i>→</i>150<small>m²</small></div><div class="k">De superficie para la colección</div></div>
+      <div class="fig rv d1"><div class="v">80.000<i>→</i>250.000</div><div class="k">Ejemplares de capacidad</div></div>
+    </div>
+    <div class="peek-cta rv d2">
+      <a class="big-cta dark" href="herbario.html">POR QUÉ UN HERBARIO<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      <a class="big-cta line" href="#carpeta">VER LA CARPETA<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+'''
+
+HERB_PAGE = '''
+<section class="manif">
+  <div class="mpin g">
+    <p>Un herbario es el archivo de la flora de un país: cada ejemplar prensado guarda dónde, cuándo y cómo crecía una planta. Este edificio existe para que ese archivo no se pierda.</p>
+    <span class="src">Flora del Uruguay 2025 · Herbario Bernardo Rosengurtt</span>
+  </div>
+</section>
+
 <section class="why">
   <div class="wrap g story">
-    <div class="shead g full" style="padding:0">
-      <span class="folio rv">.01</span>
-      <h2 class="rv d1">El herbario</h2>
-      <p class="rv d2">Por qué un edificio nuevo para la colección del Herbario Bernardo Rosengurtt.</p>
-    </div>
     <article class="blk rv">
       <span class="n">01</span>
       <h3>El archivo de la biodiversidad</h3>
       <div class="tx">
-        <p>Los herbarios permiten reconocer qué especies existen, describirlas, mapear su distribución y entender sus parentescos. Sobre ellos se apoyan la agronomía, la genética, la ecología, la química, la arqueología y la conservación.</p>
-        <p>Son también una herramienta de todos los días: identificar plantas tóxicas para el ganado, controlar malezas, evaluar impactos ambientales o certificar bosques.</p>
+        <p>Los herbarios son colecciones que permiten saber qué especies vegetales existen en un país. A partir de ellas se describen las especies para poder reconocerlas, se mapea su distribución y se estudian sus parentescos.</p>
+        <p>Además son una herramienta para muchas otras disciplinas: anatomía, genética, ecología, mejoramiento vegetal, química, paleobotánica, arqueología, conservación y etnobotánica.</p>
       </div>
     </article>
     <article class="blk rv">
       <span class="n">02</span>
-      <h3>Una flora poco contada</h3>
+      <h3>Lo que sale de un herbario</h3>
       <div class="tx">
-        <p>Uruguay tiene cerca de 3.000 especies de plantas vasculares, y el 80 % vive en los pastizales que cubren la mayor parte del territorio. Gran parte de esa diversidad todavía no está documentada en detalle.</p>
-        <p>El país está en la transición entre las regiones cálidas y húmedas del norte y las frías y secas del sur: muchas especies llegan acá al límite de su distribución, y por eso su información genética es especialmente valiosa.</p>
+        <p>De los ejemplares salen las floras y revisiones taxonómicas, los análisis filogenéticos, las guías de campo y la información que usan los mejoradores para trabajar con especies nativas.</p>
+        <p>También sirven todos los días fuera de la academia: identificar plantas tóxicas para las personas o el ganado, controlar malezas, apoyar estudios de impacto ambiental o certificaciones forestales. La Lista de Especies Prioritarias para la Conservación, base del sistema de áreas protegidas, se armó sobre estas colecciones.</p>
       </div>
     </article>
     <article class="blk rv">
       <span class="n">03</span>
-      <h3>Un patrimonio en riesgo</h3>
+      <h3>Una flora en el límite</h3>
       <div class="tx">
-        <p>La colección de la Facultad de Agronomía es una de las dos más importantes del Uruguay, y hoy vive en armarios en los pasillos: unos 70 m², sin control de humedad ni de plagas, con miles de ejemplares que ya no entran en la colección.</p>
-        <p>Ninguno de los herbarios nacionales está en condiciones óptimas de conservación, y todos se están quedando sin lugar para crecer.</p>
+        <p>La mayor parte del Uruguay es campo natural, y ahí vive casi toda su diversidad vegetal: cerca de 3.000 especies de plantas vasculares. Además de sostener la ganadería, ese campo guarda germoplasma, uno de los recursos más valiosos del país a largo plazo.</p>
+        <p>El país está en la transición entre las regiones cálidas y húmedas del norte y las frías y secas del sur, así que muchas especies llegan acá al límite de su distribución. Esas poblaciones son las que guardan la información genética más valiosa.</p>
       </div>
     </article>
     <article class="blk rv">
       <span class="n">04</span>
-      <h3>Lo que pide la colección</h3>
+      <h3>Un patrimonio sin lugar</h3>
       <div class="tx">
-        <p>Una sala cerrada, sin aberturas al exterior, a temperatura constante y con humedad por debajo del 60 %. Se entra por una doble puerta con burletes; los ejemplares nuevos pasan antes por freezers a −18 °C para eliminar insectos.</p>
-        <p>Estanterías móviles para multiplicar la capacidad, y alrededor el secado, el montaje, los laboratorios, el banco de germoplasma y una sala abierta al público.</p>
+        <p>Los herbarios nacionales reúnen cerca de 250.000 ejemplares, y ninguno está en condiciones óptimas de conservación. Todos se están quedando sin lugar para guardar especímenes nuevos.</p>
+        <p>El Herbario Bernardo Rosengurtt ocupa hoy unos 70 m². Hay control de temperatura, pero no de humedad, y no hay ningún control de plagas. El secado, la descontaminación y el montaje se hacen como se puede, en oficinas y laboratorios, y 20.000 ejemplares esperan fuera de la colección.</p>
       </div>
     </article>
-    <div class="big">
-      <div class="fig rv"><div class="v"><span data-count="3000">3.000</span></div><div class="k">Especies de plantas vasculares en Uruguay</div></div>
-      <div class="fig rv d1"><div class="v"><span data-count="80">80</span><small>%</small></div><div class="k">De la flora vive en los pastizales</div></div>
-      <div class="fig rv d2"><div class="v"><span data-count="250000">250.000</span></div><div class="k">Ejemplares en los herbarios nacionales</div></div>
-      <div class="fig rv d3"><div class="v"><span data-count="-18">−18</span><small>°C</small></div><div class="k">Ciclo de descontaminación de cada ejemplar nuevo</div></div>
+    <article class="blk rv">
+      <span class="n">05</span>
+      <h3>Lo que pide la colección</h3>
+      <div class="tx">
+        <p>Una sala aislada del exterior, sin aberturas salvo el acceso y la salida de emergencia, a 20 °C constantes y con humedad por debajo del 60 %. Se entra por una doble puerta con burletes, para que no pasen plagas.</p>
+        <p>Con estanterías móviles, 150 m² alcanzan para 250.000 ejemplares, más del triple de la capacidad actual. Ese número contempla que la colección se duplique antes de 2050, al ritmo actual de colecta y con las colecciones que se sumen.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="ciclo">
+  <div class="wrap g">
+    <div class="shead g full" style="padding:0">
+      <span class="folio rv">El recorrido de un ejemplar</span>
+      <h2 class="rv d1">De la colecta a la colección</h2>
+      <p class="rv d2">Cada planta que entra pasa por salas que tienen que estar pegadas a la colección pero separadas de ella por una trampa de aire con doble puerta.</p>
     </div>
+    <ol class="steps">
+      <li class="rv"><span class="n">01</span><h4>Colecta</h4><p>La planta llega del campo prensada entre papeles.</p></li>
+      <li class="rv d1"><span class="n">02</span><h4>Secado</h4><p>Calor y aire forzado para secarla rápido, conservar el color y evitar hongos. Unos 9 m².</p></li>
+      <li class="rv d2"><span class="n">03</span><h4>Descontaminación</h4><p>Freezers a −18 °C: 3 días de frío, 1 a temperatura ambiente y 1 más de frío. Así no entra ningún insecto. Unos 12 m².</p></li>
+      <li class="rv d3"><span class="n">04</span><h4>Montaje</h4><p>Se monta en cartulina con sus datos y se carga en la base de datos. Unos 12 m².</p></li>
+      <li class="rv d4"><span class="n">05</span><h4>Colección</h4><p>Entra a la sala cerrada, a las estanterías móviles, donde se estudia con lupa en mesas dentro de la misma sala.</p></li>
+    </ol>
+    <div class="big">
+      <div class="fig rv"><div class="v"><span data-count="70">70</span><small>m²</small></div><div class="k">Superficie actual del herbario</div></div>
+      <div class="fig rv d1"><div class="v"><span data-count="150">150</span><small>m²</small></div><div class="k">Sala de colección necesaria</div></div>
+      <div class="fig rv d2"><div class="v"><span data-count="20000">20.000</span></div><div class="k">Ejemplares hoy fuera de la colección</div></div>
+      <div class="fig rv d3"><div class="v"><span data-count="250000">250.000</span></div><div class="k">Capacidad del nuevo herbario</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap g story">
+    <article class="blk rv">
+      <span class="n">06</span>
+      <h3>Abrir la colección</h3>
+      <div class="tx">
+        <p>El edificio no es solo un depósito. Suma una sala de exhibición para contar la historia de las colecciones de la Facultad y las investigaciones que las usan, laboratorios, oficinas para investigadores y espacio para estudiantes.</p>
+        <p>El campus de Agronomía en Sayago tiene lugar para el edificio y un Jardín Botánico al lado, que completa la difusión hacia liceos, universitarios y todo el que se interese por la flora nativa.</p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -123,11 +184,11 @@ HERBARIO = '''
 IDX = '''
 <section class="idx">
   <div class="wrap g">
-    <div class="shead g full" style="padding:0">
-      <span class="folio rv">.02</span>
-      <h2 class="rv d1">Recorrer</h2>
-      <p class="rv d2">El proyecto completo, en páginas aparte.</p>
+    <div class="ihead">
+      <span class="folio rv">.02 · Índice</span>
+      <p class="rv d1">El proyecto completo, en páginas aparte.</p>
     </div>
+    <a class="row rv" href="herbario.html"><span class="n">00</span><span class="t">Herbario</span><span class="d">Qué es un herbario y por qué la colección necesita un edificio.</span><svg class="ar" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg><img class="th" src="img/r/INT_03_m.jpg" alt="" loading="lazy"></a>
     <a class="row rv" href="proyecto.html"><span class="n">01</span><span class="t">Proyecto</span><span class="d">Sitio, implantación, programa por nivel y números.</span><svg class="ar" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg><img class="th" src="img/r/EXT_01_m.jpg" alt="" loading="lazy"></a>
     <a class="row rv" href="imagenes.html"><span class="n">02</span><span class="t">Imágenes</span><span class="d">De la exposición en planta baja a la azotea.</span><svg class="ar" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg><img class="th" src="img/r/INT_03_m.jpg" alt="" loading="lazy"></a>
     <a class="row rv" href="laminas.html"><span class="n">03</span><span class="t">Láminas</span><span class="d">Las seis láminas A3 de la entrega, para ver de cerca.</span><svg class="ar" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg><img class="th" src="img/l/A3_1_m.jpg" alt="" loading="lazy"></a>
@@ -137,13 +198,19 @@ IDX = '''
 '''
 
 folder = P['folder'].replace('<span class="folio rv">.06</span>', '<span class="folio rv">.03</span>') \
-    .replace('href="#referencias">VER REFERENCIAS', 'href="referencias.html">VER REFERENCIAS') \
+    .replace('<a class="big-cta rv d3" href="#referencias">VER REFERENCIAS', '<a class="big-cta rv d3" href="#carpeta" data-carpeta>ABRIR LA CARPETA') \
     .replace('<a href="#proyecto"><b>01</b>Proyecto</a><a href="#imagenes"><b>02</b>Imágenes</a><a href="#laminas"><b>03</b>Láminas</a><a href="#programa"><b>04</b>Programa</a><a href="#referencias"><b>05</b>Referencias</a>',
-             '<a href="proyecto.html"><b>01</b>Proyecto</a><a href="imagenes.html"><b>02</b>Imágenes</a><a href="laminas.html"><b>03</b>Láminas</a><a href="proyecto.html#programa"><b>04</b>Programa</a><a href="referencias.html"><b>05</b>Referencias</a>')
+             '<a href="herbario.html"><b>00</b>Herbario</a><a href="proyecto.html"><b>01</b>Proyecto</a><a href="imagenes.html"><b>02</b>Imágenes</a><a href="laminas.html"><b>03</b>Láminas</a><a href="proyecto.html#programa"><b>04</b>Programa</a><a href="referencias.html"><b>05</b>Referencias</a>')
 
 home = head('Herbario Bernardo Rosengurtt · TFC 2026 · Taller SUR', 'Herbario Bernardo Rosengurtt, Facultad de Agronomía, Sayago. Trabajo Final de Carrera, Taller SUR, FADU – Udelar. Joaquín Bonifacino · Matías Corbo.', home=True) \
-    + '<body data-page="home">\n' + header() + P['hero'] + '\n' + HERBARIO + P['geo'] + '\n' + P['axo'] + '\n' + IDX + folder + '\n' + tail()
+    + '<body data-page="home">\n' + header() + P['hero'].replace('FADU · Universidad de la República\n    </div>', 'FADU · Universidad de la República\n      <a class="big-cta hero-cta" href="#carpeta">VER LA CARPETA<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>\n    </div>') + '\n' + HERBARIO + P['geo'] + '\n' + P['axo'] + '\n' + IDX + folder + '\n' + tail()
 open('index.html', 'w').write(home)
+
+# ---------------- HERBARIO ----------------
+pg = head('Herbario · Herbario Bernardo Rosengurtt', 'Qué es un herbario y por qué la colección del Herbario Bernardo Rosengurtt necesita un edificio propio.') + '<body data-page="herbario">\n' + header() \
+    + phead('Herbario', 'El herbario', 'Por qué la colección de la Facultad de Agronomía necesita un edificio propio.') \
+    + HERB_PAGE + nextp('proyecto.html', 'Proyecto') + tail()
+open('herbario.html', 'w').write(pg)
 
 # ---------------- PROYECTO ----------------
 proy = P['proyecto'].replace('<span class="folio rv">.01</span>', '<span class="folio rv">.01</span>')

@@ -14,8 +14,6 @@
     fitGrid(); addEventListener('resize', fitGrid);
     addEventListener('keydown', e => { if((e.key === 'g' || e.key === 'G') && !e.target.closest('input,textarea')) grid.classList.toggle('on'); }); }
 
-  /* tira LED */
-  const led = $('#ledTrack'); if(led){ const one = '<span>HBR — 26<sup>TFC</sup></span>'; led.innerHTML = one.repeat(14) + one.repeat(14); }
   /* link activo */
   $$('.nav a[data-p]').forEach(a => a.classList.toggle('on', a.dataset.p === page));
 
@@ -104,6 +102,8 @@
   $$('.ph').forEach(f => f.addEventListener('click', () => open(RENDERS, +f.dataset.i)));
   $$('.lam').forEach(f => f.addEventListener('click', () => open(A3SET, +f.dataset.n)));
   $$('[data-lam]').forEach(f => f.addEventListener('click', () => open(A3SET, +f.dataset.lam)));
+  // la carpeta: el libro y su botón abren la entrega para hojear
+  $$('#book, [data-carpeta]').forEach(f => f.addEventListener('click', e => { e.preventDefault(); open(A3SET, 0); }));
   const DETS = $$('.det .fl img').map(i => [i.dataset.full || i.src, i.alt]);
   $$('.det .fl img').forEach((f,i) => f.addEventListener('click', () => open(DETS, i)));
 
@@ -138,13 +138,13 @@
     [0.42, -56.1, -34.0, 6.4, 20, -6],
     [0.62, -56.19, -34.86, 11.2, 40, -18],
     [0.82, -56.2208, -34.8360, 15.4, 55, 30],
-    [1.00, -56.22085, -34.83530, 18.2, 60, 68]];
+    [1.00, -56.2194, -34.8369, 16.5, 42, 28]];
   const STEPS = [0, .2, .4, .6, .8];
   const ease = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2;
   function cam(p){ let i = 0; while(i < K.length - 2 && p > K[i+1][0]) i++; const a = K[i], b = K[i+1]; const u = ease(Math.min(1, Math.max(0, (p - a[0])/(b[0] - a[0]))));
     const L = j => a[j] + (b[j] - a[j])*u; return {center:[L(1), L(2)], zoom:L(3), pitch:L(4), bearing:L(5)}; }
   const dms = (v, pos, neg) => { const s = v < 0 ? neg : pos; v = Math.abs(v); const d = Math.floor(v), m = Math.floor((v - d)*60), se = Math.round(((v - d)*60 - m)*60); return `${d}°${String(m).padStart(2,'0')}′${String(se).padStart(2,'0')}″ ${s}`; };
-  let map = null, mapLoading = false, lastStep = -1;
+  let map = null, mapLoading = false, lastStep = -1, hbDot = null;
   function geoP(){ const r = geo.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top/(r.height - innerHeight))); }
   function geoUpdate(){ const r = geo.getBoundingClientRect(); if(r.bottom < -100 || r.top > innerHeight*1.5) return;
     if(!map && !mapLoading) loadMap();
@@ -152,6 +152,7 @@
     if(st !== lastStep){ lastStep = st; $$('#geoT h3').forEach((h,i) => h.classList.toggle('on', i === st)); $$('#geoP i').forEach((h,i) => h.classList.toggle('on', i <= st)); $('#geoStep').textContent = `0${st+1} / 05`; }
     const c = cam(p); $('#geoLat').textContent = dms(c.center[1], 'N', 'S'); $('#geoLon').textContent = dms(c.center[0], 'E', 'W');
     const alt = 40075016*Math.cos(c.center[1]*Math.PI/180)/Math.pow(2, c.zoom)*1.2; $('#geoAlt').textContent = alt > 2000 ? `${Math.round(alt/1000).toLocaleString('es-UY')} km` : `${Math.round(alt)} m`;
+    if(hbDot) hbDot.getElement().classList.toggle('on', p > .7);
     if(map) map.jumpTo(c); }
   function addCss(h){ const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); }
   function loadMap(){ mapLoading = true; addCss('https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css');
@@ -195,13 +196,12 @@
             {id:'roads', type:'line', source:'omt', 'source-layer':'transportation', minzoom:9, filter:['in',['get','class'],['literal',['motorway','trunk','primary','secondary','tertiary']]], paint:{'line-color':'#fff','line-opacity':['interpolate',['linear'],['zoom'],9,.15,14,.35,17,.15],'line-width':['interpolate',['linear'],['zoom'],9,.4,16,1.2]}},
             {id:'bounds', type:'line', source:'omt', 'source-layer':'boundary', filter:['==',['get','admin_level'],2], paint:{'line-color':'#fff','line-opacity':.45,'line-width':.8}},
             {id:'bld', type:'fill-extrusion', source:'omt', 'source-layer':'building', minzoom:14, paint:{'fill-extrusion-color':'#e8e8e8','fill-extrusion-opacity':.55,'fill-extrusion-height':['coalesce',['get','render_height'],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0]}},
-            {id:'predio-line', type:'line', source:'predio', minzoom:12, paint:{'line-color':'#fff','line-opacity':.7,'line-width':1.2,'line-dasharray':[3,2]}},
-            {id:'hb-ext', type:'fill-extrusion', source:'hb', minzoom:12, paint:{'fill-extrusion-color':'#ffffff','fill-extrusion-opacity':.95,'fill-extrusion-height':17.3,'fill-extrusion-base':0}},
-            {id:'hb-line', type:'line', source:'hb', paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],10,1,17,2.5]}}]},
+            {id:'predio-line', type:'line', source:'predio', minzoom:12, paint:{'line-color':'#fff','line-opacity':.7,'line-width':1.2,'line-dasharray':[3,2]}}]},
         ...cam(geoP())});
       map.on('error', () => {}); 
       let ready = false; const onReady = () => { if(ready || !map.style || !map.style._loaded) return; ready = true; geoUpdate(); predioColor();
-        import('./axo.js').then(m => m.loadModel('model/herbario.glb').then(sc => { map.addLayer(m.modelLayer(map, sc, HB0), 'hb-line'); map.setLayoutProperty('hb-ext', 'visibility', 'none'); map.setLayoutProperty('hb-line', 'visibility', 'none'); map.triggerRepaint(); })).catch(e => console.warn('modelo', e)); };
+        const el = document.createElement('div'); el.className = 'hbdot'; el.innerHTML = '<i></i><span>Herbario</span>';
+        hbDot = new maplibregl.Marker({element:el, anchor:'center'}).setLngLat(HB).addTo(map); geoUpdate(); };
       map.on('style.load', onReady); map.on('load', onReady); map.on('styledata', onReady); map.on('idle', onReady);
     } catch(err){ $('#map').innerHTML = '<div class="nomap">Tu navegador no puede mostrar el mapa 3D.</div>'; }
   }
@@ -210,7 +210,7 @@
   geoUpdate();
 
   /* axonometría que se arma con el scroll */
-  const axS = $("#axo"), AXS = [0, .12, .21, .3, .46, .74];
+  const axS = $("#axo"), AXS = [0, .09, .2, .3, .45, .72];
   let axo = null, axoLoading = false, axStep = -1;
   function axP(){ const r = axS.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top/(r.height - innerHeight))); }
   function axUpdate(){ const r = axS.getBoundingClientRect(); if(r.bottom < -100 || r.top > innerHeight*2) return;
