@@ -454,3 +454,4 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
 /* detalles 2D: recortados limpios con un punteado propio */
 .det.d2 .fl img{background:#fff;padding:clamp(10px,1.2vw,18px);border:1.5px dashed #4a4a48;border-radius:22px;box-sizing:border-box;filter:drop-shadow(0 30px 34px rgba(0,0,0,.10))}
 #corte_integral .fl img{max-height:86vh}
+.det.d2 .fl img{width:auto;height:auto;max-width:100%;max-height:72vh;padding:0;border-radius:18px}
