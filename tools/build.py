@@ -17,7 +17,7 @@ def head(title, desc, home=False):
 <meta property="og:image" content="img/r/EXT_01_m.jpg">
 <link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hn-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=10">
+<link rel="stylesheet" href="site.css?v=11">
 {imp}</head>
 '''
 
@@ -38,7 +38,7 @@ def header():
 '''
 
 def tail(extra=''):
-    return P['foot'].replace('href="#inicio"', 'href="#top"') + '\n' + P['lb'] + '\n' + extra + '<script src="site.js?v=9"></script>\n</body>\n</html>\n'
+    return P['foot'].replace('href="#inicio"', 'href="#top"') + '\n' + P['lb'] + '\n' + extra + '<script src="site.js?v=11"></script>\n</body>\n</html>\n'
 
 def phead(crumb, title, sub):
     return f'''<section class="phead g">
@@ -73,8 +73,8 @@ HERBARIO = '''
     <span class="folio rv">.01</span>
     <p class="lead rv d1">Hoy la colección vive en armarios en los pasillos de la Facultad: <b>70 m² sin control de humedad ni de plagas</b>, y 20.000 ejemplares que ya no entran. El proyecto le da, por primera vez, un edificio propio.</p>
     <div class="peek-figs">
-      <div class="fig rv"><div class="v">70<small>m²</small><i>→</i>150<small>m²</small></div><div class="k">De superficie para la colección</div></div>
-      <div class="fig rv d1"><div class="v">80.000<i>→</i>250.000</div><div class="k">Ejemplares de capacidad</div></div>
+      <div class="fig rv"><div class="v">70<small>m²</small><i>→</i>195<small>m²</small></div><div class="k">De superficie para la colección</div></div>
+      <div class="fig rv d1"><div class="v">80.000<i>→</i>936.000</div><div class="k">Ejemplares de capacidad</div></div>
     </div>
     <div class="peek-cta rv d2">
       <a class="big-cta dark" href="herbario.html">POR QUÉ UN HERBARIO<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
@@ -131,7 +131,7 @@ HERB_PAGE = '''
       <h3>Lo que pide la colección</h3>
       <div class="tx">
         <p>Una sala aislada del exterior, sin aberturas salvo el acceso y la salida de emergencia, a 20 °C constantes y con humedad por debajo del 60 %. Se entra por una doble puerta con burletes, para que no pasen plagas.</p>
-        <p>Con estanterías móviles, 150 m² alcanzan para 250.000 ejemplares, más del triple de la capacidad actual. Ese número contempla que la colección se duplique antes de 2050, al ritmo actual de colecta y con las colecciones que se sumen.</p>
+        <p>Con estanterías móviles, la sala de 195 m² del proyecto guarda 936.000 ejemplares, más de diez veces la capacidad actual. Hay lugar de sobra para que la colección siga creciendo al ritmo actual de colecta y con las colecciones que se sumen.</p>
       </div>
     </article>
   </div>
@@ -153,9 +153,9 @@ HERB_PAGE = '''
     </ol>
     <div class="big">
       <div class="fig rv"><div class="v"><span data-count="70">70</span><small>m²</small></div><div class="k">Superficie actual del herbario</div></div>
-      <div class="fig rv d1"><div class="v"><span data-count="150">150</span><small>m²</small></div><div class="k">Sala de colección necesaria</div></div>
+      <div class="fig rv d1"><div class="v"><span data-count="195">195</span><small>m²</small></div><div class="k">Sala de colección del proyecto</div></div>
       <div class="fig rv d2"><div class="v"><span data-count="20000">20.000</span></div><div class="k">Ejemplares hoy fuera de la colección</div></div>
-      <div class="fig rv d3"><div class="v"><span data-count="250000">250.000</span></div><div class="k">Capacidad del nuevo herbario</div></div>
+      <div class="fig rv d3"><div class="v"><span data-count="936000">936.000</span></div><div class="k">Ejemplares de capacidad en el proyecto</div></div>
     </div>
   </div>
 </section>
@@ -203,7 +203,7 @@ folder = P['folder'].replace('<span class="folio rv">.06</span>', '<span class="
              '<a href="herbario.html"><b>00</b>Herbario</a><a href="proyecto.html"><b>01</b>Proyecto</a><a href="imagenes.html"><b>02</b>Imágenes</a><a href="laminas.html"><b>03</b>Láminas</a><a href="proyecto.html#programa"><b>04</b>Programa</a><a href="referencias.html"><b>05</b>Referencias</a>')
 
 home = head('Herbario Bernardo Rosengurtt · TFC 2026 · Taller SUR', 'Herbario Bernardo Rosengurtt, Facultad de Agronomía, Sayago. Trabajo Final de Carrera, Taller SUR, FADU – Udelar. Joaquín Bonifacino · Matías Corbo.', home=True) \
-    + '<body data-page="home">\n' + header() + P['hero'].replace('FADU · Universidad de la República\n    </div>', 'FADU · Universidad de la República\n      <a class="big-cta hero-cta" href="#carpeta">VER LA CARPETA<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>\n    </div>') + '\n' + HERBARIO + P['geo'] + '\n' + P['axo'] + '\n' + IDX + folder + '\n' + tail()
+    + '<body data-page="home">\n' + header() + P['hero'] + '\n' + HERBARIO + P['geo'] + '\n' + P['axo'] + '\n' + IDX + folder + '\n' + tail()
 open('index.html', 'w').write(home)
 
 # ---------------- HERBARIO ----------------

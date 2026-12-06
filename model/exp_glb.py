@@ -8,7 +8,7 @@ CAT={'ESTRUCTURA':'est','FACHADA':'fac','ESCALERA_88WS':'esc','ABERTURAS':'abe',
 # decimar por objeto (las cajas simples quedan intactas)
 RATIO=float(sys.argv[-1]) if len(sys.argv)>1 and sys.argv[-1][0].isdigit() else 0.3
 for o in bpy.data.objects:
-    if o.type=='MESH' and len(o.data.polygons)>3000:
+    if o.type=='MESH' and len(o.data.polygons)>3000 and 'oseta' not in o.name:
         md=o.modifiers.new('dec','DECIMATE'); md.ratio=RATIO
 dg=bpy.context.evaluated_depsgraph_get(); dg.update()
 groups={}
@@ -27,7 +27,7 @@ for o in bpy.data.objects:
     if (mx-mn).length<0.15: continue
     if mx.z<-0.02: continue
     if root=='INSTALACIONES' and (mx-mn).length<0.6: continue
-    if any(k in o.name for k in ('TE_ARQ_cerco','platea','Platea','loseta','TE_ARQ_T','TE_ARQ_F')): continue
+    if sub=='INSTALACIONES-Chiller_azotea' and any(k in o.name for k in ('TE_ARQ_cerco','platea','Platea','loseta','TE_ARQ_T','TE_ARQ_F')): continue
     cen=(mn+mx)/2
     cat=CAT[root]
     glass=any(g in sub or g in o.name for g in GLASS) or 'ladrillo_vidrio' in sub

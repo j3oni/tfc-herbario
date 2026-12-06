@@ -200,7 +200,7 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
 .foot .wrap{padding-top:72px;padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
 .credits>div{grid-column:span 3;font-size:13px;line-height:1.7;color:rgba(255,255,255,.72)}
 .credits h4{margin:0 0 10px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:#fff}
-.wordmark{grid-column:1/-1;margin:clamp(56px,8vw,120px) 0 0;font-weight:500;letter-spacing:.03em;font-kerning:none;font-feature-settings:"kern" 0,"liga" 0;line-height:.8;font-size:calc((100vw - 2*var(--mar))/5.3);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35);white-space:nowrap;padding-bottom:.18em}
+.wordmark{grid-column:1/-1;margin:clamp(56px,8vw,120px) 0 0;font-weight:500;letter-spacing:-.06em;line-height:.8;font-size:calc((100vw - 2*var(--mar))/4.46);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35);white-space:nowrap;padding-bottom:.18em}
 .legal{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;margin-top:20px;font-size:12px;color:rgba(255,255,255,.45)}
 @media(max-width:760px){.credits>div{grid-column:span 2;margin-bottom:24px}}
 
@@ -420,3 +420,4 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
 #book{cursor:pointer}
 .peek-figs .fig{grid-column:auto}
 @media(max-width:1100px) and (min-width:761px){.brand{grid-column:1/span 3}.nav{grid-column:4/-1}}
+.wordmark .sp{letter-spacing:.03em;font-kerning:none}

@@ -139,6 +139,8 @@
     [0.62, -56.19, -34.86, 11.2, 40, -18],
     [0.82, -56.2208, -34.8360, 15.4, 55, 30],
     [1.00, -56.2194, -34.8369, 16.5, 42, 28]];
+  // en pantallas verticales el final se corre hacia el herbario para que la pelotita no quede afuera
+  if(innerWidth < innerHeight) K[K.length - 1] = [1.00, -56.2206, -34.8360, 15.9, 40, 28];
   const STEPS = [0, .2, .4, .6, .8];
   const ease = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2;
   function cam(p){ let i = 0; while(i < K.length - 2 && p > K[i+1][0]) i++; const a = K[i], b = K[i+1]; const u = ease(Math.min(1, Math.max(0, (p - a[0])/(b[0] - a[0]))));
