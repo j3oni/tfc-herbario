@@ -219,7 +219,7 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
 .geo .hud .tl{grid-column:1/span 4;font-size:12px;letter-spacing:.16em;text-transform:uppercase;line-height:1.7;color:rgba(255,255,255,.8)}
 .geo .hud .tr{grid-column:9/-1;text-align:right;font-size:12px;line-height:1.7;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.8)}
 .geo .stepT{grid-column:1/span 9;align-self:end;position:relative;height:clamp(110px,16vw,260px)}
-.geo .stepT h3{position:absolute;left:0;bottom:0;margin:0;font-weight:500;letter-spacing:-.05em;line-height:.88;font-size:clamp(44px,8vw,150px);opacity:0;transform:translateY(30px);transition:opacity .6s var(--ease),transform .8s var(--ease);white-space:nowrap}
+.geo .stepT h3{position:absolute;left:0;bottom:0;margin:0;font-weight:500;letter-spacing:-.05em;line-height:.88;font-size:clamp(40px,6.4vw,128px);opacity:0;transform:translateY(30px);transition:opacity .6s var(--ease),transform .8s var(--ease);white-space:nowrap}
 .geo .stepT h3 small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;margin-bottom:16px;opacity:.8}
 .geo .stepT h3.on{opacity:1;transform:none}
 .geo .prog{grid-column:10/-1;align-self:end;justify-self:end;display:flex;gap:6px}
@@ -573,8 +573,8 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
     [0.22, -58, -30, 3.2, 0, 0],
     [0.42, -56.1, -34.0, 6.4, 20, -6],
     [0.62, -56.19, -34.86, 11.2, 40, -18],
-    [0.82, -56.2205, -34.8358, 15.4, 58, -38],
-    [1.00, HB[0], HB[1], 17.6, 64, -62]];
+    [0.82, -56.2208, -34.8360, 15.4, 55, 30],
+    [1.00, -56.22080, -34.83540, 17.7, 62, 68]];
   const STEPS = [0, .2, .4, .6, .8];
   const ease = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2;
   function cam(p){ let i = 0; while(i < K.length - 2 && p > K[i+1][0]) i++; const a = K[i], b = K[i+1]; const u = ease(Math.min(1, Math.max(0, (p - a[0])/(b[0] - a[0]))));
@@ -612,7 +612,7 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
             {id:'hb-ext', type:'fill-extrusion', source:'hb', minzoom:12, paint:{'fill-extrusion-color':'#ffffff','fill-extrusion-opacity':.95,'fill-extrusion-height':17.3,'fill-extrusion-base':0}},
             {id:'hb-line', type:'line', source:'hb', paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],10,1,17,2.5]}}]},
         ...cam(geoP())});
-      map.on('error', () => {}); window.__map = map;
+      map.on('error', () => {}); 
       map.once('load', geoUpdate);
     } catch(err){ $('#map').innerHTML = '<div class="nomap">Tu navegador no puede mostrar el mapa 3D.</div>'; }
   }
