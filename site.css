@@ -451,3 +451,6 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
 .spine .u{width:auto;height:calc(var(--h)*.046)}
 /* láminas: el corte de lado a lado, con la línea de tierra sobre el texto */
 .ph-hero .dw{top:auto;height:auto;bottom:calc(clamp(28px,4.4vw,64px) + clamp(70px,7vw,96px));object-fit:fill}
+/* detalles 2D: recortados limpios con un punteado propio */
+.det.d2 .fl img{background:#fff;padding:clamp(10px,1.2vw,18px);border:1.5px dashed #4a4a48;border-radius:22px;box-sizing:border-box;filter:drop-shadow(0 30px 34px rgba(0,0,0,.10))}
+#corte_integral .fl img{max-height:86vh}
