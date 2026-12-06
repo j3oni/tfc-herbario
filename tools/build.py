@@ -21,31 +21,29 @@ def head(title, desc, home=False):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hn-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=18">
+<link rel="stylesheet" href="site.css?v=19">
 {imp}</head>
 '''
 
 def header():
     return '''<div class="readbar" id="readbar"></div>
 <div id="grid" class="g" aria-hidden="true"></div>
-<a class="minibook" id="minibook" href="./#carpeta" aria-label="Ir a la carpeta" title="La carpeta"><div class="book mini"><div class="back"></div><div class="pages"></div><div class="head"></div><div class="bfoot"></div><div class="spine"><img class="u" src="img/udelar.svg" alt=""></div><div class="front"></div></div></a>
 
 <header class="top g" id="top">
   <a class="brand" href="./"><span class="tfc">TFC</span><span>Herbario Bernardo Rosengurtt</span></a>
-  <div class="tick" aria-hidden="true"><div class="tick-in"><b>HBR—26<sup>TFC</sup></b><span>Herbario Bernardo Rosengurtt · MVFA</span><i>Paspalum notatum</i><i>Bromus auleticus</i><i>Nassella neesiana</i><i>Paspalum dilatatum</i><i>Axonopus affinis</i><i>Piptochaetium montevidense</i><i>Andropogon lateralis</i><i>Coelorachis selloana</i><i>Briza subaristata</i><i>Schizachyrium spicatum</i><i>Bothriochloa laguroides</i><i>Sorghastrum pellitum</i><i>Eragrostis lugens</i><i>Setaria vaginata</i><b>HBR—26<sup>TFC</sup></b><span>Herbario Bernardo Rosengurtt · MVFA</span><i>Paspalum notatum</i><i>Bromus auleticus</i><i>Nassella neesiana</i><i>Paspalum dilatatum</i><i>Axonopus affinis</i><i>Piptochaetium montevidense</i><i>Andropogon lateralis</i><i>Coelorachis selloana</i><i>Briza subaristata</i><i>Schizachyrium spicatum</i><i>Bothriochloa laguroides</i><i>Sorghastrum pellitum</i><i>Eragrostis lugens</i><i>Setaria vaginata</i></div></div>
   <nav class="nav">
     <a href="herbario.html" data-p="herbario">Herbario</a>
     <a href="proyecto.html" data-p="proyecto">Proyecto</a>
     <a href="imagenes.html" data-p="imagenes">Imágenes</a>
     <a href="laminas.html" data-p="laminas">Láminas</a>
     <a href="referencias.html" data-p="referencias">Referencias</a>
-    <a class="cta" href="./#carpeta">CARPETA<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="cta" href="carpeta.html">CARPETA<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </nav>
 </header>
 '''
 
 def tail(extra=''):
-    return P['foot'].replace('href="#inicio"', 'href="#top"').replace('<span>Herbario Bernardo Rosengurtt</span>', '<span>Herbario Bernardo Rosengurtt · HBR—26</span>') + '\n' + P['lb'] + '\n' + extra + '<script src="site.js?v=14"></script>\n</body>\n</html>\n'
+    return P['foot'].replace('href="#inicio"', 'href="#top"').replace('<span>Herbario Bernardo Rosengurtt</span>', '<span>Herbario Bernardo Rosengurtt · HBR—26</span>') + '\n' + P['lb'] + '\n' + extra + '<script src="site.js?v=15"></script>\n</body>\n</html>\n'
 
 HIMG = {'Herbario':'H_INT03','Proyecto':'H_AZ','Imágenes':'H_PB'}
 def phead(crumb, title, sub):
@@ -232,10 +230,11 @@ IDX = '''
 </section>
 '''
 
-folder = P['folder'].replace('</section>', MAG, 1).replace('<span class="folio rv">.06</span>', '<span class="folio rv">.03</span>') \
-    .replace('<a class="big-cta rv d3" href="#referencias">VER REFERENCIAS', '<a class="big-cta rv d3" href="#carpeta" data-carpeta>ABRIR LA CARPETA') \
-    .replace('<a href="#proyecto"><b>01</b>Proyecto</a><a href="#imagenes"><b>02</b>Imágenes</a><a href="#laminas"><b>03</b>Láminas</a><a href="#programa"><b>04</b>Programa</a><a href="#referencias"><b>05</b>Referencias</a>',
-             '<a href="herbario.html"><b>00</b>Herbario</a><a href="proyecto.html"><b>01</b>Proyecto</a><a href="imagenes.html"><b>02</b>Imágenes</a><a href="laminas.html"><b>03</b>Láminas</a><a href="proyecto.html#programa"><b>04</b>Programa</a><a href="referencias.html"><b>05</b>Referencias</a>')
+folder = P['folder'].replace('<span class="folio rv">.06</span>', '<span class="folio rv">.03</span>') \
+    .replace('<a class="big-cta rv d3" href="#referencias">VER REFERENCIAS', '<a class="big-cta rv d3" href="carpeta.html">ABRIR LA CARPETA') \
+    .replace('<div class="front"></div>', '<div class="first"></div><div class="cover"><div class="front"></div><div class="inside"></div></div>') \
+    .replace('<div class="shadow"></div>', '<div class="shadow"></div><p class="bk-hint">Tocá el libro para abrirlo</p>') \
+    .replace('<a href="#proyecto"><b>01</b>Proyecto</a><a href="#imagenes"><b>02</b>Imágenes</a><a href="#laminas"><b>03</b>Láminas</a><a href="#programa"><b>04</b>Programa</a><a href="#referencias"><b>05</b>Referencias</a>', '<a href="carpeta.html?ir=2"><b>01</b>Presentación</a><a href="carpeta.html?ir=10"><b>02</b>Introducción</a><a href="carpeta.html?ir=18"><b>03</b>Proyecto</a><a href="carpeta.html?ir=42"><b>04</b>Construcción</a><a href="carpeta.html?ir=62"><b>05</b>Estructura</a><a href="carpeta.html?ir=78"><b>06</b>Térmico</a><a href="carpeta.html?ir=86"><b>07</b>Natural</a><a href="carpeta.html?ir=94"><b>08</b>Sanitaria</a><a href="carpeta.html?ir=108"><b>09</b>Lumínico</a><a href="carpeta.html?ir=112"><b>10</b>Eléctrica</a>')
 
 home = head('Herbario Bernardo Rosengurtt · TFC 2026 · Taller SUR', 'Herbario Bernardo Rosengurtt, Facultad de Agronomía, Sayago. Trabajo Final de Carrera, Taller SUR, FADU – Udelar. Joaquín Bonifacino · Matías Corbo.', home=True) \
     + '<body data-page="home">\n' + header() + P['hero'] + '\n' + HERBARIO + P['geo'] + '\n' + P['axo'] + '\n' + IDX + folder + '\n' + tail()
@@ -323,3 +322,71 @@ pg = head('Referencias · Herbario Bernardo Rosengurtt', 'Referencias del corte 
     + REF + nextp('./', 'Inicio', 'Volver') + tail(refs_js)
 open('referencias.html', 'w').write(pg)
 print('ok')
+
+# ---------- carpeta digital (flipbook) ----------
+BOOK3D = '''<div class="book" aria-label="Carpeta"><div class="back"></div><div class="pages"></div><div class="head"></div><div class="bfoot"></div>
+        <div class="spine"><span class="t">herbario bernardo rosengurtt</span><span class="a">joaquín bonifacino<br>matías corbo</span><img class="u" src="img/udelar.svg" alt="Udelar"></div>
+        <div class="first"></div><div class="cover"><div class="front"></div><div class="inside"></div></div></div>'''
+SVG = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
+carp = f'''<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<title>Carpeta · Herbario Bernardo Rosengurtt · TFC 2026</title>
+<meta name="description" content="Versión digital de la carpeta del Herbario Bernardo Rosengurtt. Taller SUR, FADU – Udelar. Joaquín Bonifacino · Matías Corbo · TFC 2026.">
+<meta name="theme-color" content="#151514">
+<meta property="og:title" content="Carpeta · Herbario Bernardo Rosengurtt">
+<meta property="og:description" content="La carpeta del Trabajo Final de Carrera, página por página.">
+<meta property="og:image" content="https://j3oni.github.io/tfc-herbario/img/carpeta.jpg">
+<link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="carpeta.css?v=1">
+</head>
+<body>
+<main class="viewer" aria-label="Carpeta digital Herbario Bernardo Rosengurtt">
+  <div class="stage" id="stage">
+    <div class="zoom" id="zoom">
+      <div class="fbook" id="book">
+        <div class="pg pg-l" id="pgL"><i class="sh"></i></div>
+        <div class="pg pg-r" id="pgR"><i class="sh"></i></div>
+        <div class="leaf" id="leaf"></div>
+        <div class="fspine" aria-hidden="true"></div>
+      </div>
+    </div>
+    <button class="tap-zone tap-prev" id="tapPrev" aria-label="Página anterior" tabindex="-1"></button>
+    <button class="tap-zone tap-next" id="tapNext" aria-label="Página siguiente" tabindex="-1"></button>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <nav class="controls" aria-label="Navegación">
+    <a class="btn btn-sm" href="./#carpeta" aria-label="Volver al inicio">{SVG("M4 11l8-6 8 6M6 10v9h12v-9")}</a>
+    <span class="ctl-sep" aria-hidden="true"></span>
+    <button class="btn btn-sm" id="btnFirst" aria-label="Ir al inicio">{SVG("M17 6l-6 6 6 6M7 6v12")}</button>
+    <button class="btn" id="btnPrev" aria-label="Página anterior">{SVG("M15 5l-7 7 7 7")}</button>
+    <button class="meta" id="btnMeta" aria-label="Ver secciones"><span class="counter"><b id="counter">001</b><span class="sep">/</span><span>131</span></span><span class="label" id="label">Tapa</span></button>
+    <button class="btn" id="btnNext" aria-label="Página siguiente">{SVG("M9 5l7 7-7 7")}</button>
+    <button class="btn btn-sm" id="btnLast" aria-label="Ir al final">{SVG("M7 6l6 6-6 6M17 6v12")}</button>
+    <span class="ctl-sep" aria-hidden="true"></span>
+    <button class="btn btn-sm" id="btnSections" aria-label="Secciones" aria-expanded="false">{SVG("M9 7h11M9 12h11M9 17h11M4 7h.01M4 12h.01M4 17h.01")}</button>
+    <button class="btn btn-sm btn-zoom" id="btnZoom" aria-label="Acercar / alejar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 11h6"/><path class="plus" d="M11 8v6"/></svg></button>
+  </nav>
+  <div class="sections" id="sections" role="dialog" aria-modal="true" hidden>
+    <div class="sec-panel"><header class="sec-head"><span>Secciones</span><button class="sec-close" id="secClose" aria-label="Cerrar">{SVG("M6 6l12 12M18 6L6 18")}</button></header><ol class="sec-list" id="secList"></ol></div>
+  </div>
+  <div class="hint" id="hint">Agarrá la página y pasala · doble toque para acercar</div>
+</main>
+<button class="lb-btn go close-book" id="btnClose">CERRAR LA CARPETA</button>
+<section class="libro in" id="libro" aria-label="Carpeta">
+  <div class="libro-top"><a href="./">← Inicio</a><b>HBR—26<sup>TFC</sup></b><span>131 páginas</span></div>
+  <div class="libro-mid">{BOOK3D}</div>
+  <div class="libro-bot">
+    <p data-m="in">Tocá el libro para abrirlo</p>
+    <p data-m="out">Fin de la carpeta</p>
+    <div class="row" data-m="in"><button class="lb-btn go" id="btnEnter">ENTRAR A LA CARPETA{SVG("M5 12h14M13 6l6 6-6 6")}</button></div>
+    <div class="row" data-m="out"><button class="lb-btn go" id="btnAgain">VOLVER A ABRIR</button><a class="lb-btn" href="./">VOLVER AL INICIO</a></div>
+  </div>
+</section>
+<script src="carpeta.js?v=1"></script>
+</body>
+</html>
+'''
+open('carpeta.html', 'w').write(carp)

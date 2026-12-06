@@ -103,7 +103,12 @@
   $$('.lam').forEach(f => f.addEventListener('click', () => open(A3SET, +f.dataset.n)));
   $$('[data-lam]').forEach(f => f.addEventListener('click', () => open(A3SET, +f.dataset.lam)));
   // la carpeta: el libro y su botón abren la entrega para hojear
-  $$('#book, [data-carpeta]').forEach(f => f.addEventListener('click', e => { e.preventDefault(); open(A3SET, 0); }));
+  const bookEl = $('#book');
+  if(bookEl) $('.stage').addEventListener('click', e => {
+    e.preventDefault();
+    if(!bookEl.classList.contains('open')){ bookEl.classList.add('open'); const h = $('.bk-hint'); if(h) h.textContent = 'Tocá de nuevo para entrar'; }
+    else location.href = 'carpeta.html?ir=2';
+  });
   const DETS = $$('.det .fl img').map(i => [i.dataset.full || i.src, i.alt]);
   $$('.det .fl img').forEach((f,i) => f.addEventListener('click', () => open(DETS, i)));
 
@@ -241,35 +246,6 @@
 
   }
 
-  /* libro chiquito: lleva a la carpeta y se esconde cuando la carpeta (o el pie) está en pantalla */
-  const mini = $('#minibook');
-  if(mini){
-    const carp = $('#carpeta');
-    if(carp){ mini.addEventListener('click', e => { e.preventDefault(); carp.scrollIntoView({behavior:'smooth'}); }); }
-    const hideOn = [carp, $('.foot')].filter(Boolean);
-    const vis = new Set();
-    const mio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); mini.classList.toggle('away', vis.size > 0); }, {threshold:.2});
-    hideOn.forEach(el => mio.observe(el));
-  }
-
-  /* carpeta que pasa hojas sola: cada lámina A3 es un pliego */
-  const mag = $('#mag');
-  if(mag){
-    const SP = A3.map((t,n) => `img/l/A3_${n+1}_g.jpg`);
-    SP.forEach(u => { const im = new Image(); im.src = u; });
-    let s = 0;
-    const bg = (el, u, side) => { el.style.backgroundImage = `url("${u}")`; el.style.backgroundPosition = side === 'l' ? '0 0' : '100% 0'; };
-    const at = n => SP[n % SP.length];
-    const lf = $('#magLf'), num = $('#magN');
-    const label = () => { if(num) num.textContent = String(s % SP.length + 1).padStart(2,'0') + ' / ' + String(SP.length).padStart(2,'0'); };
-    function rest(){ lf.classList.remove('go'); void lf.offsetWidth;
-      bg($('#magL'), at(s), 'l'); bg($('#magR'), at(s), 'r'); bg($('#magF'), at(s), 'r'); bg($('#magB'), at(s+1), 'l'); label(); }
-    function turn(){ bg($('#magR'), at(s+1), 'r'); lf.classList.add('go'); setTimeout(() => { s++; rest(); }, 1560); }
-    rest();
-    let tm;
-    new IntersectionObserver(es => es.forEach(e => { clearInterval(tm); if(e.isIntersecting && !matchMedia('(prefers-reduced-motion:reduce)').matches) tm = setInterval(turn, 3400); }), {threshold:.3}).observe(mag);
-    $('[data-mag]').addEventListener('click', e => { e.preventDefault(); open(A3SET, s % SP.length); });
-  }
 
   onScroll();
 })();

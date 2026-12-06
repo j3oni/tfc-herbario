@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<title>Carpeta · Herbario Bernardo Rosengurtt · TFC 2026</title>
+<meta name="description" content="Versión digital de la carpeta del Herbario Bernardo Rosengurtt. Taller SUR, FADU – Udelar. Joaquín Bonifacino · Matías Corbo · TFC 2026.">
+<meta name="theme-color" content="#151514">
+<meta property="og:title" content="Carpeta · Herbario Bernardo Rosengurtt">
+<meta property="og:description" content="La carpeta del Trabajo Final de Carrera, página por página.">
+<meta property="og:image" content="https://j3oni.github.io/tfc-herbario/img/carpeta.jpg">
+<link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="carpeta.css?v=1">
+</head>
+<body>
+<main class="viewer" aria-label="Carpeta digital Herbario Bernardo Rosengurtt">
+  <div class="stage" id="stage">
+    <div class="zoom" id="zoom">
+      <div class="fbook" id="book">
+        <div class="pg pg-l" id="pgL"><i class="sh"></i></div>
+        <div class="pg pg-r" id="pgR"><i class="sh"></i></div>
+        <div class="leaf" id="leaf"></div>
+        <div class="fspine" aria-hidden="true"></div>
+      </div>
+    </div>
+    <button class="tap-zone tap-prev" id="tapPrev" aria-label="Página anterior" tabindex="-1"></button>
+    <button class="tap-zone tap-next" id="tapNext" aria-label="Página siguiente" tabindex="-1"></button>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <nav class="controls" aria-label="Navegación">
+    <a class="btn btn-sm" href="./#carpeta" aria-label="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6M6 10v9h12v-9"/></svg></a>
+    <span class="ctl-sep" aria-hidden="true"></span>
+    <button class="btn btn-sm" id="btnFirst" aria-label="Ir al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6l-6 6 6 6M7 6v12"/></svg></button>
+    <button class="btn" id="btnPrev" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="meta" id="btnMeta" aria-label="Ver secciones"><span class="counter"><b id="counter">001</b><span class="sep">/</span><span>131</span></span><span class="label" id="label">Tapa</span></button>
+    <button class="btn" id="btnNext" aria-label="Página siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="btn btn-sm" id="btnLast" aria-label="Ir al final"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l6 6-6 6M17 6v12"/></svg></button>
+    <span class="ctl-sep" aria-hidden="true"></span>
+    <button class="btn btn-sm" id="btnSections" aria-label="Secciones" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11M4 7h.01M4 12h.01M4 17h.01"/></svg></button>
+    <button class="btn btn-sm btn-zoom" id="btnZoom" aria-label="Acercar / alejar" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M8 11h6"/><path class="plus" d="M11 8v6"/></svg></button>
+  </nav>
+  <div class="sections" id="sections" role="dialog" aria-modal="true" hidden>
+    <div class="sec-panel"><header class="sec-head"><span>Secciones</span><button class="sec-close" id="secClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><ol class="sec-list" id="secList"></ol></div>
+  </div>
+  <div class="hint" id="hint">Agarrá la página y pasala · doble toque para acercar</div>
+</main>
+<button class="lb-btn go close-book" id="btnClose">CERRAR LA CARPETA</button>
+<section class="libro in" id="libro" aria-label="Carpeta">
+  <div class="libro-top"><a href="./">← Inicio</a><b>HBR—26<sup>TFC</sup></b><span>131 páginas</span></div>
+  <div class="libro-mid"><div class="book" aria-label="Carpeta"><div class="back"></div><div class="pages"></div><div class="head"></div><div class="bfoot"></div>
+        <div class="spine"><span class="t">herbario bernardo rosengurtt</span><span class="a">joaquín bonifacino<br>matías corbo</span><img class="u" src="img/udelar.svg" alt="Udelar"></div>
+        <div class="first"></div><div class="cover"><div class="front"></div><div class="inside"></div></div></div></div>
+  <div class="libro-bot">
+    <p data-m="in">Tocá el libro para abrirlo</p>
+    <p data-m="out">Fin de la carpeta</p>
+    <div class="row" data-m="in"><button class="lb-btn go" id="btnEnter">ENTRAR A LA CARPETA<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    <div class="row" data-m="out"><button class="lb-btn go" id="btnAgain">VOLVER A ABRIR</button><a class="lb-btn" href="./">VOLVER AL INICIO</a></div>
+  </div>
+</section>
+<script src="carpeta.js?v=1"></script>
+</body>
+</html>
