@@ -14,14 +14,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hn-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=17">
+<link rel="stylesheet" href="site.css?v=18">
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body data-page="home">
 <div class="readbar" id="readbar"></div>
 <div id="grid" class="g" aria-hidden="true"></div>
+<a class="minibook" id="minibook" href="./#carpeta" aria-label="Ir a la carpeta" title="La carpeta"><div class="book mini"><div class="back"></div><div class="pages"></div><div class="head"></div><div class="bfoot"></div><div class="spine"><img class="u" src="img/udelar.svg" alt=""></div><div class="front"></div></div></a>
+
 <header class="top g" id="top">
   <a class="brand" href="./"><span class="tfc">TFC</span><span>Herbario Bernardo Rosengurtt</span></a>
+  <div class="tick" aria-hidden="true"><div class="tick-in"><b>HBR—26<sup>TFC</sup></b><span>Herbario Bernardo Rosengurtt · MVFA</span><i>Paspalum notatum</i><i>Bromus auleticus</i><i>Nassella neesiana</i><i>Paspalum dilatatum</i><i>Axonopus affinis</i><i>Piptochaetium montevidense</i><i>Andropogon lateralis</i><i>Coelorachis selloana</i><i>Briza subaristata</i><i>Schizachyrium spicatum</i><i>Bothriochloa laguroides</i><i>Sorghastrum pellitum</i><i>Eragrostis lugens</i><i>Setaria vaginata</i><b>HBR—26<sup>TFC</sup></b><span>Herbario Bernardo Rosengurtt · MVFA</span><i>Paspalum notatum</i><i>Bromus auleticus</i><i>Nassella neesiana</i><i>Paspalum dilatatum</i><i>Axonopus affinis</i><i>Piptochaetium montevidense</i><i>Andropogon lateralis</i><i>Coelorachis selloana</i><i>Briza subaristata</i><i>Schizachyrium spicatum</i><i>Bothriochloa laguroides</i><i>Sorghastrum pellitum</i><i>Eragrostis lugens</i><i>Setaria vaginata</i></div></div>
   <nav class="nav">
     <a href="herbario.html" data-p="herbario">Herbario</a>
     <a href="proyecto.html" data-p="proyecto">Proyecto</a>
@@ -39,7 +42,7 @@
       <h1 class="title"><span class="ln"><span>Herbario</span></span><span class="ln"><span>Bernardo Rosengurtt</span></span></h1>
     </div>
     <div class="hero-meta">
-      <b>SUR</b>
+      <b>HBR—26<sup class="tm">TFC</sup></b>
       Joaquín Bonifacino · Matías Corbo<br>
       FADU · Universidad de la República
     </div>
@@ -141,6 +144,14 @@
       <div class="shadow"></div>
     </div>
   </div>
+
+  <div class="wrap g magrow">
+    <div class="magtx rv"><span class="folio">Hojeá</span><p>Las seis láminas de la entrega, una por pliego. Tocá para abrirla entera.</p></div>
+    <a class="magst rv d1" href="#carpeta" data-mag aria-label="Abrir la carpeta">
+      <div class="mag" id="mag"><div class="pg l" id="magL"></div><div class="pg r" id="magR"></div><div class="lf" id="magLf"><div class="f" id="magF"></div><div class="b" id="magB"></div></div><div class="sp"></div></div>
+      <span class="magn" id="magN">01 / 06</span>
+    </a>
+  </div>
 </section>
 <footer class="foot">
   <div class="wrap g">
@@ -151,7 +162,7 @@
       <div><h4>Taller SUR</h4>Trabajo Final de Carrera<br>Facultad de Arquitectura, Diseño y Urbanismo<br>Universidad de la República<br>Montevideo · 2026</div>
     </div>
     <div class="wordmark" aria-hidden="true">rosengu<span class="sp">rt</span>t</div>
-    <div class="legal"><span>Herbario Bernardo Rosengurtt</span><a href="#top">Volver arriba ↑</a></div>
+    <div class="legal"><span>Herbario Bernardo Rosengurtt · HBR—26</span><a href="#top">Volver arriba ↑</a></div>
   </div>
 </footer>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visor">
@@ -163,6 +174,6 @@
       <button id="lbNx" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 </div>
 <div id="cur"></div>
-<script src="site.js?v=13"></script>
+<script src="site.js?v=14"></script>
 </body>
 </html>

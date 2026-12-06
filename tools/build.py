@@ -21,15 +21,18 @@ def head(title, desc, home=False):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hn-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=17">
+<link rel="stylesheet" href="site.css?v=18">
 {imp}</head>
 '''
 
 def header():
     return '''<div class="readbar" id="readbar"></div>
 <div id="grid" class="g" aria-hidden="true"></div>
+<a class="minibook" id="minibook" href="./#carpeta" aria-label="Ir a la carpeta" title="La carpeta"><div class="book mini"><div class="back"></div><div class="pages"></div><div class="head"></div><div class="bfoot"></div><div class="spine"><img class="u" src="img/udelar.svg" alt=""></div><div class="front"></div></div></a>
+
 <header class="top g" id="top">
   <a class="brand" href="./"><span class="tfc">TFC</span><span>Herbario Bernardo Rosengurtt</span></a>
+  <div class="tick" aria-hidden="true"><div class="tick-in"><b>HBR—26<sup>TFC</sup></b><span>Herbario Bernardo Rosengurtt · MVFA</span><i>Paspalum notatum</i><i>Bromus auleticus</i><i>Nassella neesiana</i><i>Paspalum dilatatum</i><i>Axonopus affinis</i><i>Piptochaetium montevidense</i><i>Andropogon lateralis</i><i>Coelorachis selloana</i><i>Briza subaristata</i><i>Schizachyrium spicatum</i><i>Bothriochloa laguroides</i><i>Sorghastrum pellitum</i><i>Eragrostis lugens</i><i>Setaria vaginata</i><b>HBR—26<sup>TFC</sup></b><span>Herbario Bernardo Rosengurtt · MVFA</span><i>Paspalum notatum</i><i>Bromus auleticus</i><i>Nassella neesiana</i><i>Paspalum dilatatum</i><i>Axonopus affinis</i><i>Piptochaetium montevidense</i><i>Andropogon lateralis</i><i>Coelorachis selloana</i><i>Briza subaristata</i><i>Schizachyrium spicatum</i><i>Bothriochloa laguroides</i><i>Sorghastrum pellitum</i><i>Eragrostis lugens</i><i>Setaria vaginata</i></div></div>
   <nav class="nav">
     <a href="herbario.html" data-p="herbario">Herbario</a>
     <a href="proyecto.html" data-p="proyecto">Proyecto</a>
@@ -42,7 +45,7 @@ def header():
 '''
 
 def tail(extra=''):
-    return P['foot'].replace('href="#inicio"', 'href="#top"') + '\n' + P['lb'] + '\n' + extra + '<script src="site.js?v=13"></script>\n</body>\n</html>\n'
+    return P['foot'].replace('href="#inicio"', 'href="#top"').replace('<span>Herbario Bernardo Rosengurtt</span>', '<span>Herbario Bernardo Rosengurtt · HBR—26</span>') + '\n' + P['lb'] + '\n' + extra + '<script src="site.js?v=14"></script>\n</body>\n</html>\n'
 
 HIMG = {'Herbario':'H_INT03','Proyecto':'H_AZ','Imágenes':'H_PB'}
 def phead(crumb, title, sub):
@@ -203,6 +206,16 @@ HERB_PAGE = '''
 </section>
 '''
 
+MAG = '''
+  <div class="wrap g magrow">
+    <div class="magtx rv"><span class="folio">Hojeá</span><p>Las seis láminas de la entrega, una por pliego. Tocá para abrirla entera.</p></div>
+    <a class="magst rv d1" href="#carpeta" data-mag aria-label="Abrir la carpeta">
+      <div class="mag" id="mag"><div class="pg l" id="magL"></div><div class="pg r" id="magR"></div><div class="lf" id="magLf"><div class="f" id="magF"></div><div class="b" id="magB"></div></div><div class="sp"></div></div>
+      <span class="magn" id="magN">01 / 06</span>
+    </a>
+  </div>
+</section>'''
+
 IDX = '''
 <section class="idx">
   <div class="wrap g">
@@ -219,7 +232,7 @@ IDX = '''
 </section>
 '''
 
-folder = P['folder'].replace('<span class="folio rv">.06</span>', '<span class="folio rv">.03</span>') \
+folder = P['folder'].replace('</section>', MAG, 1).replace('<span class="folio rv">.06</span>', '<span class="folio rv">.03</span>') \
     .replace('<a class="big-cta rv d3" href="#referencias">VER REFERENCIAS', '<a class="big-cta rv d3" href="#carpeta" data-carpeta>ABRIR LA CARPETA') \
     .replace('<a href="#proyecto"><b>01</b>Proyecto</a><a href="#imagenes"><b>02</b>Imágenes</a><a href="#laminas"><b>03</b>Láminas</a><a href="#programa"><b>04</b>Programa</a><a href="#referencias"><b>05</b>Referencias</a>',
              '<a href="herbario.html"><b>00</b>Herbario</a><a href="proyecto.html"><b>01</b>Proyecto</a><a href="imagenes.html"><b>02</b>Imágenes</a><a href="laminas.html"><b>03</b>Láminas</a><a href="proyecto.html#programa"><b>04</b>Programa</a><a href="referencias.html"><b>05</b>Referencias</a>')

@@ -455,3 +455,52 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
 .det.d2 .fl img{background:#fff;padding:clamp(10px,1.2vw,18px);border:1.5px dashed #4a4a48;border-radius:22px;box-sizing:border-box;filter:drop-shadow(0 30px 34px rgba(0,0,0,.10))}
 #corte_integral .fl img{max-height:86vh}
 .det.d2 .fl img{width:auto;height:auto;max-width:100%;max-height:72vh;padding:0;border-radius:18px}
+
+/* ---------- firma HBR—26 ---------- */
+sup.tm{font-size:.3em;position:relative;top:-1.75em;vertical-align:baseline;margin-left:.14em;letter-spacing:.02em;font-weight:500}
+/* cinta con especies en el header */
+.brand{grid-column:1/span 3}
+.tick{grid-column:4/span 4;min-width:0;overflow:hidden;align-self:center;font-size:12.5px;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.tick-in{display:inline-flex;align-items:baseline;animation:tick 70s linear infinite;will-change:transform}
+.tick b,.tick span,.tick i{flex:none;padding-right:1.6em}
+.tick b{font-weight:600;letter-spacing:-.02em}
+.tick b sup{font-size:.6em;margin-left:.15em;font-weight:500;letter-spacing:.02em}
+.tick span{text-transform:uppercase;letter-spacing:.14em;font-size:.86em;opacity:.7}
+.tick i{font-style:italic;font-weight:300}
+.tick i::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:1.6em;vertical-align:.18em;opacity:.55}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(max-width:1100px){.tick{grid-column:1/-1;grid-row:2;margin-top:10px;font-size:11.5px}}
+@media(max-width:760px){.brand{grid-column:1/span 1}}
+
+/* ---------- libro chiquito flotante: gira solo y lleva a la carpeta ---------- */
+.minibook{position:fixed;z-index:45;top:92px;right:calc(1.7vw + 6px);width:84px;height:112px;display:grid;place-items:center;perspective:700px;transition:opacity .45s,transform .45s var(--ease)}
+.minibook.away{opacity:0;transform:translateY(-10px) scale(.9);pointer-events:none}
+.book.mini{--w:56px;--d:9px;animation:minispin 12s linear infinite, minifloat 3.6s ease-in-out infinite alternate;filter:drop-shadow(0 14px 14px rgba(0,0,0,.22))}
+.book.mini .spine{display:grid;place-items:center}
+.book.mini .front::before,.book.mini .front::after{display:none}
+@keyframes minispin{from{transform:rotateX(8deg) rotateY(0)}to{transform:rotateX(8deg) rotateY(360deg)}}
+@keyframes minifloat{from{translate:0 -3px}to{translate:0 4px}}
+.minibook:hover .book.mini{animation-duration:4s,3.6s}
+@media(max-width:1100px){.minibook{top:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:12px;width:64px;height:86px}.book.mini{--w:44px;--d:7px}}
+
+/* ---------- la carpeta pasa hojas sola ---------- */
+.magrow{min-height:0!important;padding-top:0!important;align-items:end}
+.magtx{grid-column:1/span 3;align-self:end;padding-bottom:20px}
+.magtx .folio{display:block;margin-bottom:14px;color:rgba(255,255,255,.55)}
+.magtx p{margin:0!important;font-size:14px!important}
+.magst{grid-column:4/span 8;display:block;perspective:2600px;position:relative;padding:20px 0 56px}
+.mag{position:relative;width:min(100%,96vh);margin:0 auto;aspect-ratio:420/297;transform:rotateX(16deg) rotateZ(-3deg) rotateY(-5deg);transform-style:preserve-3d;transition:transform 1.2s var(--ease)}
+.magst:hover .mag{transform:rotateX(6deg) rotateZ(-1deg) rotateY(-2deg)}
+.mag .pg{position:absolute;top:0;width:50%;height:100%;background:#fff 0 0/200% 100% no-repeat;box-shadow:0 50px 80px -34px rgba(0,0,0,.85)}
+.mag .l{left:0}.mag .r{left:50%}
+.mag .lf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:0 50%;transform-style:preserve-3d}
+.mag .lf div{position:absolute;inset:0;background:#fff 0 0/200% 100% no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mag .lf .b{transform:rotateY(180deg)}
+.mag .lf.go{animation:turn 1.5s cubic-bezier(.45,.05,.25,1) forwards}
+@keyframes turn{to{transform:rotateY(-180deg)}}
+.mag .lf div::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 60%);opacity:0}
+.mag .lf.go div::after{animation:sh 1.5s ease forwards}
+@keyframes sh{50%{opacity:1}100%{opacity:0}}
+.mag .sp{position:absolute;top:0;bottom:0;left:50%;width:7%;transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,transparent,rgba(0,0,0,.16) 48%,rgba(0,0,0,.16) 52%,transparent);z-index:3}
+.magn{position:absolute;right:0;bottom:12px;font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.55)}
+@media(max-width:760px){.magtx,.magst{grid-column:1/-1}.magst{padding-bottom:40px}.magtx{padding-bottom:28px}}
