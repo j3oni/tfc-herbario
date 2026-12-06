@@ -540,3 +540,9 @@ body.menu-on .burger i:nth-child(3){top:16.2px;transform:rotate(-45deg)}
  /* despiece: los datos de la derecha pisaban el modelo */
  .axo .hud .tr{display:none}
 }
+
+.hd-sala{grid-column:1/-1;display:grid;grid-template-columns:subgrid;margin-top:clamp(64px,8vw,130px);margin-bottom:clamp(20px,2.4vw,34px);align-items:end}
+.hd-sala .k{grid-column:1/span 4;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.hd-sala .hd-cap{grid-column:7/-1;margin:0;font-size:15px;line-height:1.55;color:#3a3a38;max-width:46ch}
+.hd-figs b small{font-size:.32em;font-weight:400;letter-spacing:-.01em;margin-left:6px}
+@media(max-width:760px){.hd-sala{display:block}.hd-sala .hd-cap{margin-top:12px}}
