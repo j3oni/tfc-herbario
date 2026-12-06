@@ -612,7 +612,7 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
             {id:'hb-ext', type:'fill-extrusion', source:'hb', minzoom:12, paint:{'fill-extrusion-color':'#ffffff','fill-extrusion-opacity':.95,'fill-extrusion-height':17.3,'fill-extrusion-base':0}},
             {id:'hb-line', type:'line', source:'hb', paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],10,1,17,2.5]}}]},
         ...cam(geoP())});
-      map.on('error', () => {});
+      map.on('error', () => {}); window.__map = map;
       map.once('load', geoUpdate);
     } catch(err){ $('#map').innerHTML = '<div class="nomap">Tu navegador no puede mostrar el mapa 3D.</div>'; }
   }
