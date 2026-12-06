@@ -17,7 +17,7 @@ def head(title, desc, home=False):
 <meta property="og:image" content="img/r/EXT_01_m.jpg">
 <link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hn-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=11">
+<link rel="stylesheet" href="site.css?v=12">
 {imp}</head>
 '''
 
@@ -38,13 +38,18 @@ def header():
 '''
 
 def tail(extra=''):
-    return P['foot'].replace('href="#inicio"', 'href="#top"') + '\n' + P['lb'] + '\n' + extra + '<script src="site.js?v=11"></script>\n</body>\n</html>\n'
+    return P['foot'].replace('href="#inicio"', 'href="#top"') + '\n' + P['lb'] + '\n' + extra + '<script src="site.js?v=12"></script>\n</body>\n</html>\n'
 
+HIMG = {'Herbario':'INT_03','Proyecto':'AZ_01','Imágenes':'INT_01','Láminas':'PB_02','Referencias':'INT_02'}
 def phead(crumb, title, sub):
-    return f'''<section class="phead g">
-  <div class="crumb"><a href="./">Inicio</a> / {crumb}</div>
-  <h1>{title}</h1>
-  <p class="rv">{sub}</p>
+    im = HIMG[crumb]
+    return f'''<section class="phead ph-hero">
+  <img class="bg" src="img/r/{im}.jpg" srcset="img/r/{im}_m.jpg 1200w, img/r/{im}.jpg 2200w, img/r/{im}_xl.jpg 4000w" sizes="100vw" alt="">
+  <div class="ph-in g">
+    <div class="crumb"><a href="./">Inicio</a> / {crumb}</div>
+    <h1>{title}</h1>
+    <p>{sub}</p>
+  </div>
 </section>
 '''
 
