@@ -511,3 +511,32 @@ body.menu-on .burger i:nth-child(3){top:16.2px;transform:rotate(-45deg)}
  .manif{height:150vh}
  .geo{height:290vh}
 }
+
+/* herbario.html: datos de la colección en vez de repetir el manifiesto */
+.hdata .wrap{padding-top:clamp(80px,10vw,150px);padding-bottom:clamp(40px,6vw,90px)}
+.hdata .folio{grid-column:1/-1;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:clamp(20px,2.4vw,34px)}
+.hd-lead{grid-column:1/span 10;margin:0 0 clamp(48px,6vw,96px);font-size:clamp(28px,3.8vw,64px);line-height:1.04;letter-spacing:-.04em;font-weight:500;color:#b9b9b5}
+.hd-lead b{font-weight:500;color:var(--ink)}
+.hd-figs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.hd-figs .f{padding:22px 20px 26px 0;border-right:1px solid var(--line)}
+.hd-figs .f:not(:first-child){padding-left:20px}
+.hd-figs .f:last-child{border-right:0}
+.hd-figs b{display:block;font-size:clamp(40px,5vw,88px);font-weight:500;letter-spacing:-.055em;line-height:.9}
+.hd-figs span{display:block;margin-top:12px;font-size:13px;line-height:1.4;color:var(--mute)}
+.hd-cap{grid-column:1/span 4;align-self:start;margin:clamp(48px,6vw,96px) 0 0;font-size:15px;line-height:1.55;color:#3a3a38}
+.hd-label{grid-column:7/-1;margin-top:clamp(48px,6vw,96px);border:1px solid var(--ink);font-size:13px}
+.hl-h{display:flex;justify-content:space-between;padding:12px 16px;background:var(--ink);color:#fff;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.hl-r{display:flex;justify-content:space-between;gap:16px;padding:11px 16px;border-top:1px solid var(--line)}
+.hl-r span{color:var(--mute)}
+.hl-r b{font-weight:500;text-align:right}
+@media(max-width:760px){
+ .hd-lead{grid-column:1/-1}
+ .hd-figs{grid-template-columns:1fr 1fr}
+ .hd-figs .f{padding:18px 12px 22px 0;border-bottom:1px solid var(--line)}
+ .hd-figs .f:nth-child(2n){border-right:0;padding-left:14px}
+ .hd-figs .f:nth-child(2n+1){padding-left:0}
+ .hd-cap{grid-column:1/-1;margin-bottom:0} .hd-label{grid-column:1/-1;margin-top:20px}
+ .hl-r{flex-direction:column;gap:2px}.hl-r b{text-align:left}
+ /* despiece: los datos de la derecha pisaban el modelo */
+ .axo .hud .tr{display:none}
+}

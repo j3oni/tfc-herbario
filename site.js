@@ -231,7 +231,7 @@
   function axP(){ const r = axS.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top/(r.height - innerHeight))); }
   function axUpdate(){ const r = axS.getBoundingClientRect(); if(r.bottom < -100 || r.top > innerHeight*2) return;
     if(!axo && !axoLoading){ axoLoading = true;
-      import('./axo.js?v=2').then(m => m.loadModel('model/herbario.glb').then(sc => { axo = m.initAxo($('#axoC'), sc); $('#axoL').style.opacity = 0; axUpdate(); }))
+      import('./axo.js?v=3').then(m => m.loadModel('model/herbario.glb').then(sc => { axo = m.initAxo($('#axoC'), sc); $('#axoL').style.opacity = 0; axUpdate(); }))
         .catch(() => { $('#axoL').textContent = 'No se pudo cargar el modelo'; }); }
     const p = axP(); let st = 0; AXS.forEach((v,i) => { if(p >= v - .001) st = i; });
     if(st !== axStep){ axStep = st; $$('#axoT h3').forEach((h,i) => h.classList.toggle('on', i === st)); $$('#axoP i').forEach((h,i) => h.classList.toggle('on', i <= st)); $('#axoStep').textContent = `0${st+1} / 06`; }

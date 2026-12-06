@@ -21,7 +21,7 @@ def head(title, desc, home=False):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hn-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=22">
+<link rel="stylesheet" href="site.css?v=23">
 {imp}</head>
 '''
 
@@ -53,7 +53,7 @@ def header():
 '''
 
 def tail(extra=''):
-    return P['foot'].replace('href="#inicio"', 'href="#top"').replace('<span>Herbario Bernardo Rosengurtt</span>', '<span>Herbario Bernardo Rosengurtt · HBR—26</span>') + '\n' + P['lb'] + '\n' + extra + '<script src="site.js?v=16"></script>\n</body>\n</html>\n'
+    return P['foot'].replace('href="#inicio"', 'href="#top"').replace('<span>Herbario Bernardo Rosengurtt</span>', '<span>Herbario Bernardo Rosengurtt · HBR—26</span>') + '\n' + P['lb'] + '\n' + extra + '<script src="site.js?v=17"></script>\n</body>\n</html>\n'
 
 HIMG = {'Herbario':'H_INT03','Proyecto':'H_AZ','Imágenes':'H_PB'}
 def phead(crumb, title, sub):
@@ -118,10 +118,26 @@ HERBARIO = '''
 '''
 
 HERB_PAGE = '''
-<section class="manif">
-  <div class="mpin g">
-    <p>Un herbario es el archivo de la flora de un país: cada ejemplar prensado guarda dónde, cuándo y cómo crecía una planta. Este edificio existe para que ese archivo no se pierda.</p>
-    <span class="src">Flora del Uruguay 2025 · Herbario Bernardo Rosengurtt</span>
+<section class="hdata">
+  <div class="wrap g">
+    <span class="folio rv">MVFA · Facultad de Agronomía, Udelar</span>
+    <p class="hd-lead rv d1">Hoy la colección tiene <b>80.000 ejemplares</b> en <b>70 m²</b>. Guarda una parte de la flora de un país donde viven cerca de <b>3.000 especies</b> de plantas vasculares, casi todas en el campo natural.</p>
+    <div class="hd-figs">
+      <div class="f rv"><b>80.000</b><span>Ejemplares en la colección hoy</span></div>
+      <div class="f rv d1"><b>20.000</b><span>Ejemplares esperando fuera de la colección</span></div>
+      <div class="f rv d2"><b>≈250.000</b><span>Ejemplares en todos los herbarios nacionales</span></div>
+      <div class="f rv d3"><b>≈3.000</b><span>Especies de plantas vasculares en Uruguay</span></div>
+    </div>
+    <p class="hd-cap rv">La sala que pide la colección, en una etiqueta como la de cada ejemplar: cerrada, a temperatura y humedad fijas, y con un filtro de frío para que no entre ningún insecto.</p>
+    <div class="hd-label rv d1">
+      <div class="hl-h"><span>Herbario Bernardo Rosengurtt</span><span>MVFA</span></div>
+      <div class="hl-r"><span>Sala de colección</span><b>195 m², cerrada, sin ventanas</b></div>
+      <div class="hl-r"><span>Temperatura</span><b>20 °C constantes</b></div>
+      <div class="hl-r"><span>Humedad</span><b>por debajo del 60 %</b></div>
+      <div class="hl-r"><span>Descontaminación</span><b>−18 °C · 3 días frío, 1 ambiente, 1 frío</b></div>
+      <div class="hl-r"><span>Acceso</span><b>doble puerta con burletes</b></div>
+      <div class="hl-r"><span>Capacidad</span><b>936.000 ejemplares</b></div>
+    </div>
   </div>
 </section>
 

@@ -20,7 +20,7 @@ export function initAxo(canvas, scene0, opts = {}){
   // celus: menos píxeles y sombra más chica (el modelo es el mismo)
   const LITE = matchMedia('(max-width:760px), (pointer:coarse)').matches || (navigator.deviceMemory || 8) <= 4;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference: LITE ? 'default' : 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, LITE ? 1.5 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = LITE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
