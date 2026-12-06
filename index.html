@@ -183,7 +183,7 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
 .stage{grid-column:7/-1;display:grid;place-items:center;perspective:1800px;padding:60px 0 90px;position:relative}
 .book{--w:min(30vw,400px);--h:calc(var(--w)*1.4142);--d:calc(var(--w)*.15);--rx:11deg;--ry:32deg;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:translateY(var(--fy,0px)) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s cubic-bezier(.2,.7,.2,1);will-change:transform}
 .book.live{transition:transform .12s linear}
-.book>*{position:absolute;backface-visibility:hidden}
+.book>*{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;outline:1px solid transparent;-webkit-font-smoothing:antialiased}
 .book .front{inset:0;transform:translateZ(calc(var(--d)/2));background:#fff url(img/carpeta.jpg) center/100% 100% no-repeat;border-radius:0 3px 3px 0;overflow:hidden}
 .book .front::before{content:"";position:absolute;top:0;bottom:0;left:3.2%;width:1.4%;background:linear-gradient(90deg,rgba(0,0,0,.10),rgba(255,255,255,.6) 45%,rgba(0,0,0,.08));opacity:.9}
 .book .front::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,0) 6%),radial-gradient(circle at var(--gx,70%) var(--gy,20%),rgba(255,255,255,.55),rgba(255,255,255,0) 42%),linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(170,200,255,.10) 45%,rgba(255,190,240,.10) 52%,rgba(190,255,220,.10) 58%,rgba(255,255,255,0) 68%);background-size:100% 100%,100% 100%,250% 250%;background-position:0 0,0 0,var(--hx,50%) var(--hy,50%);mix-blend-mode:soft-light;pointer-events:none}
@@ -233,9 +233,27 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
 .geo .nomap{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.6);font-size:14px}
 @media(max-width:760px){.geo .hud .tl{grid-column:1/-1}.geo .hud .tr{grid-column:1/-1;text-align:left}.geo .stepT{grid-column:1/-1}.geo .prog{display:none}.geo .stepT h3{white-space:normal}}
 
+/* axonometría que se arma con el scroll */
+.axo{position:relative;height:560vh;background:var(--bone)}
+.axo .pin-wrap{position:sticky;top:0;height:100svh;overflow:hidden}
+#axoC{position:absolute;inset:0;width:100%;height:100%;display:block}
+.axo .hud{position:absolute;inset:0;pointer-events:none;padding-top:calc(90px + env(safe-area-inset-top,0px));padding-bottom:calc(28px + env(safe-area-inset-bottom,0px));align-content:space-between}
+.axo .hud .tl{grid-column:1/span 4;font-size:12px;letter-spacing:.16em;text-transform:uppercase;line-height:1.7;color:var(--mute)}
+.axo .hud .tr{grid-column:9/-1;text-align:right;font-size:12px;line-height:1.7;color:var(--mute);font-variant-numeric:tabular-nums}
+.axo .stepT{grid-column:1/span 9;align-self:end;position:relative;height:clamp(110px,14vw,230px)}
+.axo .stepT h3{position:absolute;left:0;bottom:0;margin:0;font-weight:500;letter-spacing:-.05em;line-height:.88;font-size:clamp(40px,6vw,116px);opacity:0;transform:translateY(30px);transition:opacity .6s var(--ease),transform .8s var(--ease);white-space:nowrap}
+.axo .stepT h3 small{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;margin-bottom:16px;color:var(--mute)}
+.axo .stepT h3.on{opacity:1;transform:none}
+.axo .prog{grid-column:10/-1;align-self:end;justify-self:end;display:flex;gap:6px}
+.axo .prog i{width:22px;height:2px;background:var(--line);transition:background .3s}
+.axo .prog i.on{background:var(--ink)}
+.axo .load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);transition:opacity .4s}
+@media(max-width:760px){.axo .hud .tl,.axo .hud .tr,.axo .stepT{grid-column:1/-1}.axo .hud .tr{text-align:left}.axo .prog{display:none}.axo .stepT h3{white-space:normal}}
+
 /* banda de texto con scroll */
 .mq{background:var(--paper);overflow:hidden;padding:clamp(24px,4vw,64px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .mq-in{display:flex;gap:.5em;white-space:nowrap;font-weight:500;letter-spacing:-.05em;line-height:1;font-size:clamp(56px,10vw,190px);will-change:transform}
+.mq-in span{flex:none;padding-right:.25em}
 .mq-in span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--ink)}
 
 /* títulos letra por letra */
@@ -280,6 +298,7 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
  .rv{opacity:1;transform:none}.title .ln span{transform:none}.hero-meta{opacity:1}.hero .bg{transform:none}
 }
 </style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
 <div class="readbar" id="readbar"></div>
@@ -369,6 +388,26 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
       <div class="fig rv"><div class="v"><span data-count="3" data-dec="2">3,00</span><small>m</small></div><div class="k">Módulo de fachada</div></div>
       <div class="fig rv d1"><div class="v"><span data-count="17.3" data-dec="2">17,30</span><small>m</small></div><div class="k">Nivel de azotea</div></div>
       <div class="fig rv d2"><div class="v"><span data-count="810">810</span><small>m²</small></div><div class="k">Superficie por planta</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="axo" id="axo">
+  <div class="pin-wrap">
+    <canvas id="axoC"></canvas>
+    <div class="load" id="axoL">Cargando modelo</div>
+    <div class="hud g">
+      <div class="tl">Despiece<br><span id="axoStep">01 / 06</span></div>
+      <div class="tr">Axonometría · 54 × 15 × 17,30 m<br>Módulo de fachada 3,00 m</div>
+      <div class="stepT" id="axoT">
+        <h3 data-i="0"><small>IPN 600 · pilares · núcleos de H.A.</small>Estructura</h3>
+        <h3 data-i="1"><small>Steel deck · orsogrill · ladrillo de vidrio</small>Entrepisos</h3>
+        <h3 data-i="2"><small>Aulas · oficinas · laboratorios</small>Aberturas</h3>
+        <h3 data-i="3"><small>Bastidor de acero · vidrio · aluminio</small>Fachada</h3>
+        <h3 data-i="4"><small>Tramos colgados de tensores</small>Escalera</h3>
+        <h3 data-i="5"><small>54 × 15 m · 4 niveles · azotea</small>Herbario Bernardo Rosengurtt</h3>
+      </div>
+      <div class="prog" id="axoP"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
   </div>
 </section>
@@ -574,7 +613,7 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
     [0.42, -56.1, -34.0, 6.4, 20, -6],
     [0.62, -56.19, -34.86, 11.2, 40, -18],
     [0.82, -56.2208, -34.8360, 15.4, 55, 30],
-    [1.00, -56.22080, -34.83540, 17.7, 62, 68]];
+    [1.00, -56.22085, -34.83530, 18.2, 60, 68]];
   const STEPS = [0, .2, .4, .6, .8];
   const ease = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2;
   function cam(p){ let i = 0; while(i < K.length - 2 && p > K[i+1][0]) i++; const a = K[i], b = K[i+1]; const u = ease(Math.min(1, Math.max(0, (p - a[0])/(b[0] - a[0]))));
@@ -593,7 +632,29 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
   function loadMap(){ mapLoading = true; addCss('https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css');
     const sc = document.createElement('script'); sc.src = 'https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js';
     sc.onload = initMap; sc.onerror = () => { $('#map').innerHTML = '<div class="nomap">No se pudo cargar el mapa.</div>'; }; document.head.appendChild(sc); }
+  // predio de la Facultad de Agronomía (OSM, way 37709730): se ve a color, el resto en grises
+  const PREDIO = [[-56.22154,-34.838482],[-56.221471,-34.837348],[-56.221442,-34.836857],[-56.221415,-34.836413],[-56.221322,-34.834873],[-56.22126,-34.834851],[-56.220025,-34.835543],[-56.219682,-34.83583],[-56.218805,-34.836385],[-56.21787,-34.83697],[-56.217504,-34.840823],[-56.22154,-34.838482]];
+  const HB0 = [-56.221089, -34.835016]; // esquina 0,0 del modelo (georreferencia de la axo)
+  function predioColor(){
+    const z = 18, n = 2**z, T = 256;
+    const lx = lo => (lo + 180)/360*n, ly = la => { const r = la*Math.PI/180; return (1 - Math.log(Math.tan(r) + 1/Math.cos(r))/Math.PI)/2*n; };
+    const ilo = x => x/n*360 - 180, ila = y => 180/Math.PI*Math.atan(Math.sinh(Math.PI - 2*Math.PI*y/n));
+    const xs = PREDIO.map(p => lx(p[0])), ys = PREDIO.map(p => ly(p[1]));
+    const x0 = Math.floor(Math.min(...xs)), x1 = Math.floor(Math.max(...xs)), y0 = Math.floor(Math.min(...ys)), y1 = Math.floor(Math.max(...ys));
+    const cv = document.createElement('canvas'); cv.width = (x1 - x0 + 1)*T; cv.height = (y1 - y0 + 1)*T; const ctx = cv.getContext('2d');
+    const jobs = [];
+    for(let x = x0; x <= x1; x++) for(let y = y0; y <= y1; y++) jobs.push(new Promise(res => { const im = new Image(); im.crossOrigin = 'anonymous';
+      im.onload = () => { ctx.drawImage(im, (x - x0)*T, (y - y0)*T); res(); }; im.onerror = res;
+      im.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`; }));
+    Promise.all(jobs).then(() => {
+      ctx.globalCompositeOperation = 'destination-in'; ctx.beginPath();
+      PREDIO.forEach((p, i) => { const X = (lx(p[0]) - x0)*T, Y = (ly(p[1]) - y0)*T; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.closePath(); ctx.fill();
+      map.addSource('predio-img', {type:'canvas', canvas:cv, animate:false, coordinates:[[ilo(x0), ila(y0)], [ilo(x1 + 1), ila(y0)], [ilo(x1 + 1), ila(y1 + 1)], [ilo(x0), ila(y1 + 1)]]});
+      map.addLayer({id:'predio-img', type:'raster', source:'predio-img', paint:{'raster-fade-duration':0, 'raster-saturation':-.1, 'raster-opacity':['interpolate',['linear'],['zoom'],11,0,13.5,1]}}, 'roads');
+    });
+  }
   function initMap(){
+    const pr = {type:'Feature', properties:{}, geometry:{type:'Polygon', coordinates:[PREDIO]}};
     const hb = {type:'FeatureCollection', features:[{type:'Feature', properties:{}, geometry:{type:'Polygon', coordinates:[[[-56.22106,-34.83502],[-56.22109,-34.83551],[-56.22096,-34.83552],[-56.22092,-34.83502],[-56.22106,-34.83502]]]}}]};
     try{
       map = new maplibregl.Map({container:'map', interactive:false, attributionControl:false, fadeDuration:0, maxPitch:75,
@@ -602,23 +663,39 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
           sources:{
             sat:{type:'raster', tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize:256, maxzoom:19},
             omt:{type:'vector', url:'https://tiles.openfreemap.org/planet'},
-            hb:{type:'geojson', data:hb}},
+            hb:{type:'geojson', data:hb}, predio:{type:'geojson', data:pr}},
           layers:[
             {id:'bg', type:'background', paint:{'background-color':'#000'}},
-            {id:'sat', type:'raster', source:'sat', paint:{'raster-saturation':-.15, 'raster-contrast':.08, 'raster-brightness-max':.92}},
+            {id:'sat', type:'raster', source:'sat', paint:{'raster-saturation':-1, 'raster-contrast':.1, 'raster-brightness-max':.9}},
             {id:'roads', type:'line', source:'omt', 'source-layer':'transportation', minzoom:9, filter:['in',['get','class'],['literal',['motorway','trunk','primary','secondary','tertiary']]], paint:{'line-color':'#fff','line-opacity':['interpolate',['linear'],['zoom'],9,.15,14,.35,17,.15],'line-width':['interpolate',['linear'],['zoom'],9,.4,16,1.2]}},
             {id:'bounds', type:'line', source:'omt', 'source-layer':'boundary', filter:['==',['get','admin_level'],2], paint:{'line-color':'#fff','line-opacity':.45,'line-width':.8}},
             {id:'bld', type:'fill-extrusion', source:'omt', 'source-layer':'building', minzoom:14, paint:{'fill-extrusion-color':'#e8e8e8','fill-extrusion-opacity':.55,'fill-extrusion-height':['coalesce',['get','render_height'],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0]}},
+            {id:'predio-line', type:'line', source:'predio', minzoom:12, paint:{'line-color':'#fff','line-opacity':.7,'line-width':1.2,'line-dasharray':[3,2]}},
             {id:'hb-ext', type:'fill-extrusion', source:'hb', minzoom:12, paint:{'fill-extrusion-color':'#ffffff','fill-extrusion-opacity':.95,'fill-extrusion-height':17.3,'fill-extrusion-base':0}},
             {id:'hb-line', type:'line', source:'hb', paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],10,1,17,2.5]}}]},
         ...cam(geoP())});
       map.on('error', () => {}); 
-      map.once('load', geoUpdate);
+      let ready = false; const onReady = () => { if(ready || !map.style || !map.style._loaded) return; ready = true; geoUpdate(); predioColor();
+        import('./axo.js').then(m => m.loadModel('model/herbario.glb').then(sc => { map.addLayer(m.modelLayer(map, sc, HB0), 'hb-line'); map.setLayoutProperty('hb-ext', 'visibility', 'none'); map.setLayoutProperty('hb-line', 'visibility', 'none'); map.triggerRepaint(); })).catch(e => console.warn('modelo', e)); };
+      map.on('style.load', onReady); map.on('load', onReady); map.on('styledata', onReady); map.on('idle', onReady);
     } catch(err){ $('#map').innerHTML = '<div class="nomap">Tu navegador no puede mostrar el mapa 3D.</div>'; }
   }
   addEventListener('scroll', () => { geoUpdate(); marquee(); }, {passive:true});
   addEventListener('resize', geoUpdate);
   geoUpdate(); marquee();
+
+  /* axonometría que se arma con el scroll */
+  const axS = $("#axo"), AXS = [0, .12, .21, .3, .46, .74];
+  let axo = null, axoLoading = false, axStep = -1;
+  function axP(){ const r = axS.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top/(r.height - innerHeight))); }
+  function axUpdate(){ const r = axS.getBoundingClientRect(); if(r.bottom < -100 || r.top > innerHeight*2) return;
+    if(!axo && !axoLoading){ axoLoading = true;
+      import('./axo.js').then(m => m.loadModel('model/herbario.glb').then(sc => { axo = m.initAxo($('#axoC'), sc); $('#axoL').style.opacity = 0; axUpdate(); }))
+        .catch(() => { $('#axoL').textContent = 'No se pudo cargar el modelo'; }); }
+    const p = axP(); let st = 0; AXS.forEach((v,i) => { if(p >= v - .001) st = i; });
+    if(st !== axStep){ axStep = st; $$('#axoT h3').forEach((h,i) => h.classList.toggle('on', i === st)); $$('#axoP i').forEach((h,i) => h.classList.toggle('on', i <= st)); $('#axoStep').textContent = `0${st+1} / 06`; }
+    if(axo) axo.set(Math.min(1, p/.9)); }
+  addEventListener('scroll', axUpdate, {passive:true}); axUpdate();
 
   /* libro: se inclina hacia el mouse como una carta */
   const stage = $('.stage'), book = $('#book');
