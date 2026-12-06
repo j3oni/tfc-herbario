@@ -14,7 +14,11 @@ def head(title, desc, home=False):
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#141414">
 <meta property="og:title" content="{title}">
-<meta property="og:image" content="img/r/EXT_01_m.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Herbario Bernardo Rosengurtt">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="https://j3oni.github.io/tfc-herbario/img/r/EXT_01_m.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hn-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=17">
