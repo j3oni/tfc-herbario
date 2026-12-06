@@ -128,3 +128,7 @@ body.libro-on .close-book{opacity:0;pointer-events:none}
 .libro.back .book{transform:rotateX(9deg) rotateY(200deg)}
 @media(max-width:600px){.book{--w:min(52vw,30vh)}.libro.opening .book{transform:translateX(calc(var(--w)/2)) rotateX(4deg) scale(.82)}}
 @media(prefers-reduced-motion:reduce){.book{animation:none;transform:rotateX(9deg) rotateY(28deg)}}
+/* lomo: título arriba, escudo abajo y los nombres centrados entre los dos */
+.book .spine{display:flex;flex-direction:column;align-items:center;padding:calc(var(--h)*.045) 0 calc(var(--h)*.095)}
+.book .spine .t,.book .spine .a,.book .spine .u{position:static;transform:none;flex:none}
+.book .spine .a{margin:auto 0}

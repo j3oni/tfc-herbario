@@ -21,7 +21,7 @@ def head(title, desc, home=False):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hn-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=20">
+<link rel="stylesheet" href="site.css?v=21">
 {imp}</head>
 '''
 
@@ -340,7 +340,7 @@ carp = f'''<!doctype html>
 <meta property="og:description" content="La carpeta del Trabajo Final de Carrera, página por página.">
 <meta property="og:image" content="https://j3oni.github.io/tfc-herbario/img/carpeta.jpg">
 <link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="carpeta.css?v=1">
+<link rel="stylesheet" href="carpeta.css?v=2">
 </head>
 <body>
 <main class="viewer" aria-label="Carpeta digital Herbario Bernardo Rosengurtt">

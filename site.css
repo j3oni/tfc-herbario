@@ -479,3 +479,7 @@ sup.tm{font-size:.3em;position:relative;top:-1.75em;vertical-align:baseline;marg
  .ph-hero.cut .dw{position:relative;inset:auto;display:block;transform:none;width:128%;max-width:none;height:auto;margin:0}
  .ph-hero.cut .ph-in{position:relative;inset:auto;padding-top:26px;padding-bottom:40px}
 }
+/* lomo: título arriba, escudo abajo y los nombres centrados entre los dos */
+.book .spine{display:flex;flex-direction:column;align-items:center;padding:calc(var(--h)*.045) 0 calc(var(--h)*.095)}
+.book .spine .t,.book .spine .a,.book .spine .u{position:static;transform:none;flex:none}
+.book .spine .a{margin:auto 0}
