@@ -21,7 +21,7 @@ def head(title, desc, home=False):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hn-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=21">
+<link rel="stylesheet" href="site.css?v=22">
 {imp}</head>
 '''
 
@@ -39,11 +39,21 @@ def header():
     <a href="referencias.html" data-p="referencias">Referencias</a>
     <a class="cta" href="carpeta.html">CARPETA<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </nav>
+  <button class="burger" id="burger" aria-label="Menú" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
 </header>
+<nav class="mnav" id="mnav" aria-label="Páginas">
+  <a href="./" data-p="home"><b>00</b>Inicio</a>
+  <a href="herbario.html" data-p="herbario"><b>01</b>Herbario</a>
+  <a href="proyecto.html" data-p="proyecto"><b>02</b>Proyecto</a>
+  <a href="imagenes.html" data-p="imagenes"><b>03</b>Imágenes</a>
+  <a href="laminas.html" data-p="laminas"><b>04</b>Láminas</a>
+  <a href="referencias.html" data-p="referencias"><b>05</b>Referencias</a>
+  <a class="mcta" href="carpeta.html">CARPETA<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</nav>
 '''
 
 def tail(extra=''):
-    return P['foot'].replace('href="#inicio"', 'href="#top"').replace('<span>Herbario Bernardo Rosengurtt</span>', '<span>Herbario Bernardo Rosengurtt · HBR—26</span>') + '\n' + P['lb'] + '\n' + extra + '<script src="site.js?v=15"></script>\n</body>\n</html>\n'
+    return P['foot'].replace('href="#inicio"', 'href="#top"').replace('<span>Herbario Bernardo Rosengurtt</span>', '<span>Herbario Bernardo Rosengurtt · HBR—26</span>') + '\n' + P['lb'] + '\n' + extra + '<script src="site.js?v=16"></script>\n</body>\n</html>\n'
 
 HIMG = {'Herbario':'H_INT03','Proyecto':'H_AZ','Imágenes':'H_PB'}
 def phead(crumb, title, sub):

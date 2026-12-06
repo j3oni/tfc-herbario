@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hn-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=21">
+<link rel="stylesheet" href="site.css?v=22">
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body data-page="home">
@@ -31,7 +31,17 @@
     <a href="referencias.html" data-p="referencias">Referencias</a>
     <a class="cta" href="carpeta.html">CARPETA<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </nav>
+  <button class="burger" id="burger" aria-label="Menú" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
 </header>
+<nav class="mnav" id="mnav" aria-label="Páginas">
+  <a href="./" data-p="home"><b>00</b>Inicio</a>
+  <a href="herbario.html" data-p="herbario"><b>01</b>Herbario</a>
+  <a href="proyecto.html" data-p="proyecto"><b>02</b>Proyecto</a>
+  <a href="imagenes.html" data-p="imagenes"><b>03</b>Imágenes</a>
+  <a href="laminas.html" data-p="laminas"><b>04</b>Láminas</a>
+  <a href="referencias.html" data-p="referencias"><b>05</b>Referencias</a>
+  <a class="mcta" href="carpeta.html">CARPETA<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</nav>
 <section class="hero" id="inicio">
   <img class="bg" src="img/r/EXT_01.jpg" srcset="img/r/EXT_01_m.jpg 1200w, img/r/EXT_01.jpg 2200w, img/r/EXT_01_xl.jpg 4000w" sizes="100vw" alt="Fachada del Herbario sobre la avenida Garzón, con la escalera exterior y la arboleda del predio">
   <div class="hero-in g">
@@ -164,6 +174,6 @@
       <button id="lbNx" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
 </div>
 <div id="cur"></div>
-<script src="site.js?v=15"></script>
+<script src="site.js?v=16"></script>
 </body>
 </html>

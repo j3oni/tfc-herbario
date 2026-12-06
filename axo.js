@@ -17,9 +17,11 @@ const DUR = 0.2;
 const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a)/(b - a))); return t*t*(3 - 2*t); };
 
 export function initAxo(canvas, scene0, opts = {}){
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  // celus: menos píxeles y sombra más chica (el modelo es el mismo)
+  const LITE = matchMedia('(max-width:760px), (pointer:coarse)').matches || (navigator.deviceMemory || 8) <= 4;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference: LITE ? 'default' : 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, LITE ? 1.5 : 2));
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = LITE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
   const root = new THREE.Group(); scene.add(root);
@@ -30,7 +32,7 @@ export function initAxo(canvas, scene0, opts = {}){
   scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d8d4, 1.9));
   const sun = new THREE.DirectionalLight(0xffffff, 2.2);
   sun.position.set(-30, 55, 40); sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.set(LITE ? 1024 : 2048, LITE ? 1024 : 2048);
   Object.assign(sun.shadow.camera, { left:-60, right:60, top:60, bottom:-60, near:1, far:200 });
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
   scene.add(sun);

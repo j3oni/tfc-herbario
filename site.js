@@ -49,11 +49,18 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if(!e.isIntersecting) return; e.target.classList.add('in'); $$('[data-count]', e.target).forEach(count); io.unobserve(e.target); }), {threshold:.14, rootMargin:'0px 0px -6% 0px'});
   $$('.rv').forEach(el => io.observe(el));
 
+  /* menú de 3 líneas (celu) */
+  const burger = $('#burger');
+  if(burger){ const setM = on => { document.body.classList.toggle('menu-on', on); burger.setAttribute('aria-expanded', on); };
+    burger.addEventListener('click', () => setM(!document.body.classList.contains('menu-on')));
+    $$('#mnav a').forEach(a => { if(a.dataset.p === page) a.classList.add('on'); a.addEventListener('click', () => setM(false)); });
+    addEventListener('keydown', e => { if(e.key === 'Escape') setM(false); }); }
+
   /* manifiesto: las palabras se encienden con el scroll */
   const man = $('.manif');
   if(man){ const p = $('p', man); p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<span class="wd">${w}</span>`).join(' ');
     const wds = $$('.wd', p);
-    const upd = () => { const r = man.getBoundingClientRect(); const t = Math.min(1, Math.max(0, -r.top/(r.height - innerHeight)*1.15)); const n = Math.round(t*wds.length); wds.forEach((w,i) => w.classList.toggle('on', i < n)); };
+    const upd = () => { const r = man.getBoundingClientRect(); const t = Math.min(1, Math.max(0, (innerHeight*.75 - r.top)/(innerHeight*.75 + (r.height - innerHeight)*.7))); const n = Math.round(t*wds.length); wds.forEach((w,i) => w.classList.toggle('on', i < n)); };
     addEventListener('scroll', upd, {passive:true}); upd(); }
 
   /* visor: abre la imagen entera; clic / doble toque acerca en ese punto, rueda o pellizco = zoom gradual, arrastrar = mover */
@@ -137,6 +144,7 @@
   if($('#ubicacion')){
   /* mapa: del globo al herbario */
   const geo = $('#ubicacion'), HB = [-56.22101, -34.83527];
+  const LITE = matchMedia('(max-width:760px), (pointer:coarse)').matches || (navigator.deviceMemory || 8) <= 4;
   const K = [ // t, lon, lat, zoom, pitch, bearing
     [0.00, -62, -18, 1.15, 0, 0],
     [0.22, -58, -30, 3.2, 0, 0],
@@ -151,7 +159,7 @@
   function cam(p){ let i = 0; while(i < K.length - 2 && p > K[i+1][0]) i++; const a = K[i], b = K[i+1]; const u = ease(Math.min(1, Math.max(0, (p - a[0])/(b[0] - a[0]))));
     const L = j => a[j] + (b[j] - a[j])*u; return {center:[L(1), L(2)], zoom:L(3), pitch:L(4), bearing:L(5)}; }
   const dms = (v, pos, neg) => { const s = v < 0 ? neg : pos; v = Math.abs(v); const d = Math.floor(v), m = Math.floor((v - d)*60), se = Math.round(((v - d)*60 - m)*60); return `${d}°${String(m).padStart(2,'0')}′${String(se).padStart(2,'0')}″ ${s}`; };
-  let map = null, mapLoading = false, lastStep = -1, hbDot = null;
+  let map = null, mapLoading = false, lastStep = -1, hbDot = null, pendingCam = null, camRaf = 0;
   function geoP(){ const r = geo.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top/(r.height - innerHeight))); }
   function geoUpdate(){ const r = geo.getBoundingClientRect(); if(r.bottom < -100 || r.top > innerHeight*1.5) return;
     if(!map && !mapLoading) loadMap();
@@ -160,7 +168,7 @@
     const c = cam(p); $('#geoLat').textContent = dms(c.center[1], 'N', 'S'); $('#geoLon').textContent = dms(c.center[0], 'E', 'W');
     const alt = 40075016*Math.cos(c.center[1]*Math.PI/180)/Math.pow(2, c.zoom)*1.2; $('#geoAlt').textContent = alt > 2000 ? `${Math.round(alt/1000).toLocaleString('es-UY')} km` : `${Math.round(alt)} m`;
     if(hbDot) hbDot.getElement().classList.toggle('on', p > .7);
-    if(map) map.jumpTo(c); }
+    if(map){ pendingCam = c; if(!camRaf) camRaf = requestAnimationFrame(() => { camRaf = 0; map.jumpTo(pendingCam); }); } }
   function addCss(h){ const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); }
   function loadMap(){ mapLoading = true; addCss('https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css');
     const sc = document.createElement('script'); sc.src = 'https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js';
@@ -169,7 +177,7 @@
   const PREDIO = [[-56.22154,-34.838482],[-56.221471,-34.837348],[-56.221442,-34.836857],[-56.221415,-34.836413],[-56.221322,-34.834873],[-56.22126,-34.834851],[-56.220025,-34.835543],[-56.219682,-34.83583],[-56.218805,-34.836385],[-56.21787,-34.83697],[-56.217504,-34.840823],[-56.22154,-34.838482]];
   const HB0 = [-56.221089, -34.835016]; // esquina 0,0 del modelo (georreferencia de la axo)
   function predioColor(){
-    const z = 18, n = 2**z, T = 256;
+    const z = LITE ? 17 : 18, n = 2**z, T = 256;
     const lx = lo => (lo + 180)/360*n, ly = la => { const r = la*Math.PI/180; return (1 - Math.log(Math.tan(r) + 1/Math.cos(r))/Math.PI)/2*n; };
     const ilo = x => x/n*360 - 180, ila = y => 180/Math.PI*Math.atan(Math.sinh(Math.PI - 2*Math.PI*y/n));
     const xs = PREDIO.map(p => lx(p[0])), ys = PREDIO.map(p => ly(p[1]));
@@ -191,10 +199,11 @@
     const hb = {type:'FeatureCollection', features:[{type:'Feature', properties:{}, geometry:{type:'Polygon', coordinates:[[[-56.22106,-34.83502],[-56.22109,-34.83551],[-56.22096,-34.83552],[-56.22092,-34.83502],[-56.22106,-34.83502]]]}}]};
     try{
       map = new maplibregl.Map({container:'map', interactive:false, attributionControl:false, fadeDuration:0, maxPitch:75,
+        pixelRatio: Math.min(devicePixelRatio, LITE ? 1.25 : 1.75), maxTileCacheSize: LITE ? 60 : 200, antialias:false,
         style:{version:8, projection:{type:'globe'},
           sky:{'sky-color':'#000000','horizon-color':'#1a1a1a','fog-color':'#0b0b0b','sky-horizon-blend':.6,'horizon-fog-blend':.6,'fog-ground-blend':.4,'atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,8,.6,12,0]},
           sources:{
-            sat:{type:'raster', tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize:256, maxzoom:19},
+            sat:{type:'raster', tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize:256, maxzoom: LITE ? 17 : 19},
             omt:{type:'vector', url:'https://tiles.openfreemap.org/planet'},
             hb:{type:'geojson', data:hb}, predio:{type:'geojson', data:pr}},
           layers:[
@@ -202,7 +211,7 @@
             {id:'sat', type:'raster', source:'sat', paint:{'raster-saturation':-1, 'raster-contrast':.1, 'raster-brightness-max':.9}},
             {id:'roads', type:'line', source:'omt', 'source-layer':'transportation', minzoom:9, filter:['in',['get','class'],['literal',['motorway','trunk','primary','secondary','tertiary']]], paint:{'line-color':'#fff','line-opacity':['interpolate',['linear'],['zoom'],9,.15,14,.35,17,.15],'line-width':['interpolate',['linear'],['zoom'],9,.4,16,1.2]}},
             {id:'bounds', type:'line', source:'omt', 'source-layer':'boundary', filter:['==',['get','admin_level'],2], paint:{'line-color':'#fff','line-opacity':.45,'line-width':.8}},
-            {id:'bld', type:'fill-extrusion', source:'omt', 'source-layer':'building', minzoom:14, paint:{'fill-extrusion-color':'#e8e8e8','fill-extrusion-opacity':.55,'fill-extrusion-height':['coalesce',['get','render_height'],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0]}},
+            ...(LITE ? [] : [{id:'bld', type:'fill-extrusion', source:'omt', 'source-layer':'building', minzoom:14, paint:{'fill-extrusion-color':'#e8e8e8','fill-extrusion-opacity':.55,'fill-extrusion-height':['coalesce',['get','render_height'],6],'fill-extrusion-base':['coalesce',['get','render_min_height'],0]}}]),
             {id:'predio-line', type:'line', source:'predio', minzoom:12, paint:{'line-color':'#fff','line-opacity':.7,'line-width':1.2,'line-dasharray':[3,2]}}]},
         ...cam(geoP())});
       map.on('error', () => {}); 
@@ -222,7 +231,7 @@
   function axP(){ const r = axS.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top/(r.height - innerHeight))); }
   function axUpdate(){ const r = axS.getBoundingClientRect(); if(r.bottom < -100 || r.top > innerHeight*2) return;
     if(!axo && !axoLoading){ axoLoading = true;
-      import('./axo.js').then(m => m.loadModel('model/herbario.glb').then(sc => { axo = m.initAxo($('#axoC'), sc); $('#axoL').style.opacity = 0; axUpdate(); }))
+      import('./axo.js?v=2').then(m => m.loadModel('model/herbario.glb').then(sc => { axo = m.initAxo($('#axoC'), sc); $('#axoL').style.opacity = 0; axUpdate(); }))
         .catch(() => { $('#axoL').textContent = 'No se pudo cargar el modelo'; }); }
     const p = axP(); let st = 0; AXS.forEach((v,i) => { if(p >= v - .001) st = i; });
     if(st !== axStep){ axStep = st; $$('#axoT h3').forEach((h,i) => h.classList.toggle('on', i === st)); $$('#axoP i').forEach((h,i) => h.classList.toggle('on', i <= st)); $('#axoStep').textContent = `0${st+1} / 06`; }

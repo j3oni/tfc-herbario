@@ -206,7 +206,7 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
 
 
 /* mapa: del globo al herbario */
-.geo{position:relative;height:520vh;background:#050505;color:#fff}
+.geo{position:relative;height:330vh;background:#050505;color:#fff}
 .geo .pin-wrap{position:sticky;top:0;height:100svh;overflow:hidden}
 #map{position:absolute;inset:0}
 #map canvas{outline:none}
@@ -309,7 +309,7 @@ ol.r .n{flex:none;width:24px;height:24px;border:1px solid var(--ink);border-radi
 /* ---------- el herbario (home) ---------- */
 .why{background:var(--paper)}
 .why .lead{grid-column:3/span 9}
-.manif{position:relative;height:260vh}
+.manif{position:relative;height:170vh}
 .manif .mpin{position:sticky;top:0;height:100svh;display:grid;align-content:center}
 .manif p{grid-column:2/span 10;margin:0;font-weight:500;letter-spacing:-.045em;line-height:.98;font-size:clamp(38px,5.6vw,104px)}
 .manif p .wd{color:#d9d9d6;transition:color .35s}
@@ -483,3 +483,31 @@ sup.tm{font-size:.3em;position:relative;top:-1.75em;vertical-align:baseline;marg
 .book .spine{display:flex;flex-direction:column;align-items:center;padding:calc(var(--h)*.045) 0 calc(var(--h)*.095)}
 .book .spine .t,.book .spine .a,.book .spine .u{position:static;transform:none;flex:none}
 .book .spine .a{margin:auto 0}
+
+/* menú de 3 líneas en el celu */
+.burger{display:none;appearance:none;background:none;border:0;padding:0;width:34px;height:34px;color:inherit;cursor:pointer;position:relative;z-index:2}
+.burger i{position:absolute;left:6px;right:6px;height:1.6px;background:currentColor;border-radius:2px;transition:transform .35s var(--ease),opacity .25s,top .35s var(--ease)}
+.burger i:nth-child(1){top:11px}.burger i:nth-child(2){top:16.2px}.burger i:nth-child(3){top:21.4px}
+body.menu-on .burger i:nth-child(1){top:16.2px;transform:rotate(45deg)}
+body.menu-on .burger i:nth-child(2){opacity:0}
+body.menu-on .burger i:nth-child(3){top:16.2px;transform:rotate(-45deg)}
+.mnav{display:none}
+@media(max-width:760px){
+ .top .nav{display:none}
+ .burger{display:block;grid-column:4;justify-self:end;align-self:center}
+ .mnav{display:flex;flex-direction:column;position:fixed;inset:0;z-index:49;background:var(--ink);color:#fff;padding:calc(96px + env(safe-area-inset-top,0px)) var(--mar) calc(28px + env(safe-area-inset-bottom,0px));opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+ .mnav a{display:flex;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid var(--lined);font-size:clamp(30px,9vw,44px);font-weight:500;letter-spacing:-.04em;line-height:1;transform:translateY(14px);opacity:0;transition:transform .5s var(--ease),opacity .5s var(--ease)}
+ .mnav a b{font-size:11px;font-weight:500;letter-spacing:.06em;color:rgba(255,255,255,.45);width:20px}
+ .mnav a.on{color:#fff}.mnav a:not(.on):not(.mcta){color:rgba(255,255,255,.82)}
+ .mnav .mcta{margin-top:auto;align-self:flex-start;border:0;background:#fff;color:var(--ink);border-radius:999px;padding:16px 22px;font-size:13px;letter-spacing:.14em;gap:12px}
+ .mnav .mcta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+ body.menu-on .mnav{opacity:1;pointer-events:auto}
+ body.menu-on .mnav a{transform:none;opacity:1}
+ body.menu-on .mnav a:nth-child(2){transition-delay:.03s}body.menu-on .mnav a:nth-child(3){transition-delay:.06s}body.menu-on .mnav a:nth-child(4){transition-delay:.09s}body.menu-on .mnav a:nth-child(5){transition-delay:.12s}body.menu-on .mnav a:nth-child(6){transition-delay:.15s}body.menu-on .mnav a:nth-child(7){transition-delay:.18s}
+ body.menu-on{overflow:hidden}
+ body.menu-on .top{color:#fff}
+ body.menu-on .top::before{opacity:0!important}
+ body.menu-on .top .tfc{background:#fff;color:var(--ink)}
+ .manif{height:150vh}
+ .geo{height:290vh}
+}
