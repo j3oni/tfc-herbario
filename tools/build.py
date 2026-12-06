@@ -1,0 +1,207 @@
+# Arma las páginas del sitio a partir de las piezas de tools/parts.json y del texto de acá.
+# Uso: python3 tools/build.py  (desde la raíz del repo)
+import json, re
+P = json.load(open('tools/parts.json'))
+
+def head(title, desc, home=False):
+    imp = '<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>\n' if home else ''
+    return f'''<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="theme-color" content="#141414">
+<meta property="og:title" content="{title}">
+<meta property="og:image" content="img/r/EXT_01_m.jpg">
+<link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hn-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=8">
+{imp}</head>
+'''
+
+def header():
+    return '''<div class="readbar" id="readbar"></div>
+<div id="grid" class="g" aria-hidden="true"></div>
+<header class="top g" id="top">
+  <a class="brand" href="./"><span class="tfc">TFC</span><span>Herbario Bernardo Rosengurtt</span></a>
+  <div class="led" aria-hidden="true"><div class="led-track" id="ledTrack"></div></div>
+  <nav class="nav">
+    <a href="proyecto.html" data-p="proyecto">Proyecto</a>
+    <a href="imagenes.html" data-p="imagenes">Imágenes</a>
+    <a href="laminas.html" data-p="laminas">Láminas</a>
+    <a href="referencias.html" data-p="referencias">Referencias</a>
+    <a class="cta" href="./#carpeta">CARPETA<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </nav>
+</header>
+'''
+
+def tail(extra=''):
+    return P['foot'].replace('href="#inicio"', 'href="#top"') + '\n' + P['lb'] + '\n' + extra + '<script src="site.js?v=8"></script>\n</body>\n</html>\n'
+
+def phead(crumb, title, sub):
+    return f'''<section class="phead g">
+  <div class="crumb"><a href="./">Inicio</a> / {crumb}</div>
+  <h1>{title}</h1>
+  <p class="rv">{sub}</p>
+</section>
+'''
+
+ARROW = '<svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'
+def nextp(href, label, k='Siguiente'):
+    return f'<a class="next g" href="{href}"><span class="k">{k}</span><span class="t">{label}{ARROW}</span></a>\n'
+
+def strip_folio(html):  # en las páginas interiores no hace falta el encabezado de sección repetido
+    return re.sub(r'\s*<div class="shead g full"[^>]*>.*?</div>', '', html, count=1, flags=re.S)
+
+# ---------------- HOME ----------------
+HERBARIO = '''
+<section class="manif" id="herbario">
+  <div class="mpin g">
+    <p>Un herbario es el archivo de la flora de un país: cada ejemplar prensado guarda dónde, cuándo y cómo crecía una planta. Este edificio existe para que ese archivo no se pierda.</p>
+    <span class="src">El herbario · Facultad de Agronomía · MVFA</span>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap g story">
+    <div class="shead g full" style="padding:0">
+      <span class="folio rv">.01</span>
+      <h2 class="rv d1">El herbario</h2>
+      <p class="rv d2">Por qué un edificio nuevo para la colección del Herbario Bernardo Rosengurtt.</p>
+    </div>
+    <article class="blk rv">
+      <span class="n">01</span>
+      <h3>El archivo de la biodiversidad</h3>
+      <div class="tx">
+        <p>Los herbarios permiten reconocer qué especies existen, describirlas, mapear su distribución y entender sus parentescos. Sobre ellos se apoyan la agronomía, la genética, la ecología, la química, la arqueología y la conservación.</p>
+        <p>Son también una herramienta de todos los días: identificar plantas tóxicas para el ganado, controlar malezas, evaluar impactos ambientales o certificar bosques.</p>
+      </div>
+    </article>
+    <article class="blk rv">
+      <span class="n">02</span>
+      <h3>Una flora poco contada</h3>
+      <div class="tx">
+        <p>Uruguay tiene cerca de 3.000 especies de plantas vasculares, y el 80 % vive en los pastizales que cubren la mayor parte del territorio. Gran parte de esa diversidad todavía no está documentada en detalle.</p>
+        <p>El país está en la transición entre las regiones cálidas y húmedas del norte y las frías y secas del sur: muchas especies llegan acá al límite de su distribución, y por eso su información genética es especialmente valiosa.</p>
+      </div>
+    </article>
+    <article class="blk rv">
+      <span class="n">03</span>
+      <h3>Un patrimonio en riesgo</h3>
+      <div class="tx">
+        <p>La colección de la Facultad de Agronomía es una de las dos más importantes del Uruguay, y hoy vive en armarios en los pasillos: unos 70 m², sin control de humedad ni de plagas, con miles de ejemplares que ya no entran en la colección.</p>
+        <p>Ninguno de los herbarios nacionales está en condiciones óptimas de conservación, y todos se están quedando sin lugar para crecer.</p>
+      </div>
+    </article>
+    <article class="blk rv">
+      <span class="n">04</span>
+      <h3>Lo que pide la colección</h3>
+      <div class="tx">
+        <p>Una sala cerrada, sin aberturas al exterior, a temperatura constante y con humedad por debajo del 60 %. Se entra por una doble puerta con burletes; los ejemplares nuevos pasan antes por freezers a −18 °C para eliminar insectos.</p>
+        <p>Estanterías móviles para multiplicar la capacidad, y alrededor el secado, el montaje, los laboratorios, el banco de germoplasma y una sala abierta al público.</p>
+      </div>
+    </article>
+    <div class="big">
+      <div class="fig rv"><div class="v"><span data-count="3000">3.000</span></div><div class="k">Especies de plantas vasculares en Uruguay</div></div>
+      <div class="fig rv d1"><div class="v"><span data-count="80">80</span><small>%</small></div><div class="k">De la flora vive en los pastizales</div></div>
+      <div class="fig rv d2"><div class="v"><span data-count="250000">250.000</span></div><div class="k">Ejemplares en los herbarios nacionales</div></div>
+      <div class="fig rv d3"><div class="v"><span data-count="-18">−18</span><small>°C</small></div><div class="k">Ciclo de descontaminación de cada ejemplar nuevo</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="rose">
+  <div class="wrap g">
+    <p class="q rv">El herbario lleva el nombre de <b>Bernardo Rosengurtt</b>, ingeniero agrónomo y botánico que dedicó su vida a las gramíneas y a los campos naturales del Uruguay. El proyecto le da a su colección, por primera vez, un edificio propio.</p>
+    <span class="by rv d1">Herbario Bernardo Rosengurtt · MVFA · Facultad de Agronomía, Udelar</span>
+  </div>
+</section>
+'''
+
+IDX = '''
+<section class="idx">
+  <div class="wrap g">
+    <div class="shead g full" style="padding:0">
+      <span class="folio rv">.02</span>
+      <h2 class="rv d1">Recorrer</h2>
+      <p class="rv d2">El proyecto completo, en páginas aparte.</p>
+    </div>
+    <a class="row rv" href="proyecto.html"><span class="n">01</span><span class="t">Proyecto</span><span class="d">Sitio, implantación, programa por nivel y números.</span><svg class="ar" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg><img class="th" src="img/r/EXT_01_m.jpg" alt="" loading="lazy"></a>
+    <a class="row rv" href="imagenes.html"><span class="n">02</span><span class="t">Imágenes</span><span class="d">De la exposición en planta baja a la azotea.</span><svg class="ar" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg><img class="th" src="img/r/INT_03_m.jpg" alt="" loading="lazy"></a>
+    <a class="row rv" href="laminas.html"><span class="n">03</span><span class="t">Láminas</span><span class="d">Las seis láminas A3 de la entrega, para ver de cerca.</span><svg class="ar" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg><img class="th" src="img/l/A3_1_m.jpg" alt="" loading="lazy"></a>
+    <a class="row rv" href="referencias.html"><span class="n">04</span><span class="t">Referencias</span><span class="d">Corte integral y detalles, con cada número explicado.</span><svg class="ar" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg><img class="th" src="img/det/fachada_int.webp" alt="" loading="lazy" style="object-fit:contain;background:#f2f2f0"></a>
+  </div>
+</section>
+'''
+
+folder = P['folder'].replace('<span class="folio rv">.06</span>', '<span class="folio rv">.03</span>') \
+    .replace('href="#referencias">VER REFERENCIAS', 'href="referencias.html">VER REFERENCIAS') \
+    .replace('<a href="#proyecto"><b>01</b>Proyecto</a><a href="#imagenes"><b>02</b>Imágenes</a><a href="#laminas"><b>03</b>Láminas</a><a href="#programa"><b>04</b>Programa</a><a href="#referencias"><b>05</b>Referencias</a>',
+             '<a href="proyecto.html"><b>01</b>Proyecto</a><a href="imagenes.html"><b>02</b>Imágenes</a><a href="laminas.html"><b>03</b>Láminas</a><a href="proyecto.html#programa"><b>04</b>Programa</a><a href="referencias.html"><b>05</b>Referencias</a>')
+
+home = head('Herbario Bernardo Rosengurtt · TFC 2026 · Taller SUR', 'Herbario Bernardo Rosengurtt, Facultad de Agronomía, Sayago. Trabajo Final de Carrera, Taller SUR, FADU – Udelar. Joaquín Bonifacino · Matías Corbo.', home=True) \
+    + '<body data-page="home">\n' + header() + P['hero'] + '\n' + HERBARIO + P['geo'] + '\n' + P['axo'] + '\n' + IDX + folder + '\n' + tail()
+open('index.html', 'w').write(home)
+
+# ---------------- PROYECTO ----------------
+proy = P['proyecto'].replace('<span class="folio rv">.01</span>', '<span class="folio rv">.01</span>')
+proy = strip_folio(proy)
+prog = P['prog'].replace('<span class="folio rv">.04</span>', '<span class="folio rv">.02</span>')
+pg = head('Proyecto · Herbario Bernardo Rosengurtt', 'Sitio, implantación y programa del Herbario Bernardo Rosengurtt.') + '<body data-page="proyecto">\n' + header() \
+    + phead('Proyecto', 'Proyecto', 'Un prisma de vidrio en la Facultad de Agronomía, entre la arboleda de Sayago y la avenida Garzón.') \
+    + proy + '\n' + prog + '\n' + nextp('imagenes.html', 'Imágenes') + tail()
+open('proyecto.html', 'w').write(pg)
+
+# ---------------- IMÁGENES ----------------
+imgs = strip_folio(P['imgs'])
+pg = head('Imágenes · Herbario Bernardo Rosengurtt', 'Renders del Herbario Bernardo Rosengurtt.') + '<body data-page="imagenes">\n' + header() \
+    + phead('Imágenes', 'Imágenes', 'De la exposición en planta baja a la azotea, pasando por las pasarelas de fachada y la colección.') \
+    + imgs + '\n' + P['mq'] + '\n' + nextp('laminas.html', 'Láminas') + tail()
+open('imagenes.html', 'w').write(pg)
+
+# ---------------- LÁMINAS ----------------
+lams = P['lams'].replace(re.search(r'\s*<div class="shead g full".*?</div>', P['lams'], re.S).group(0), '')
+pg = head('Láminas · Herbario Bernardo Rosengurtt', 'Las seis láminas A3 de la entrega final.') + '<body data-page="laminas">\n' + header() \
+    + phead('Láminas', 'Láminas', 'Las seis láminas A3 de la entrega final. Tocá una para verla entera; con la rueda o pellizcando te acercás.') \
+    + lams + '\n' + nextp('referencias.html', 'Referencias') + tail()
+open('laminas.html', 'w').write(pg)
+
+# ---------------- REFERENCIAS ----------------
+DET = [
+ ('fachada_int', 'Módulo de fachada', 'Vista interior', 'Un módulo de 3,00 m de la fachada sobre las pasarelas: bastidor de acero colgado de la viga de borde, carpintería de aluminio con rotura de puente térmico y roller blackout.', 'fachada'),
+ ('fachada_ext', 'Módulo de fachada', 'Vista exterior', 'El mismo módulo desde la avenida: paños fijos y proyectantes en la banda central, montantes cada 6,00 m y la pasarela calada entre ellos.', 'fachada'),
+ ('n01', 'N01', 'Unión viga principal–secundaria', 'Viga secundaria IPN 600 apoyada en el alma de la viga principal con un par de ángulos; chapa colaborante y losa sobre las alas superiores. Eje 5C, nivel +8,00.', 'n01'),
+ ('n02', 'N02', 'Nudo pilar–vigas', 'Pilar IPN 600 continuo con cuatro vigas: dos longitudinales con ángulos al alma y dos transversales con placa extrema soldada al ala. Eje 6B, nivel +12,00.', 'n02'),
+ ('esc_nudo', 'Escalera', 'Nudo de descanso visto desde abajo', 'Columna CHS 273 con collares soldados en taller; brazos radiales, tornapuntas y tensores Macalloy sostienen cada descanso.', 'esc'),
+ ('esc_expl', 'Escalera', 'Axonometría explotada del módulo de descanso', 'El módulo de descanso desarmado: estructura, chapa con caucho, zancas y peldaños, barandas de cable y el cerramiento de vidrio curvo sobre anillos de aluminio.', 'esc'),
+]
+dets = ''
+for i, (f, k, t, sub, ref) in enumerate(DET):
+    dets += f'''    <article class="det{' rev' if i % 2 else ''}" id="{f}">
+      <div class="fl"><img src="img/det/{f}.webp" alt="{k} · {t}" loading="lazy"></div>
+      <div class="tx rv"><p class="k">{k}</p><h3>{t}</h3><p class="sub">{sub}</p><ol class="r" data-refs="{ref}"></ol></div>
+    </article>
+'''
+REFS = {
+ 'fachada': [[1,'Viga de borde IPN 600, acero S275JR, antióxido y esmalte gris grafito.'],[2,'Cajón de dos UPN 100 (S275JR) soldados ala contra ala, 100 × 100 mm.'],[3,'RPT estructural Armatherm FRR e = 20 mm, bulones inoxidables y arandelas aislantes.'],[4,'UPN 100 de apoyo de pasarela soldado en taller al IPN 600 (la viga no se perfora).'],[5,'Faja de EPDM e = 5 mm entre cajón de acero y perfilería de aluminio.'],[6,'Ángulo L 50 × 5 c/800 mm, inferior fijo y superior colisado 9 × 25; perno M8 soldado al cajón, tuerca inoxidable, EPDM e = 3 mm.'],[7,'Montante escalera c/6,00 m: dos tubos 100 × 40 × 3 y peldaños ø18 c/300; cartelas soldadas a las vigas y bulones pasantes M12.'],[8,'Montante intermedio en la junta de módulos: tubo 100 × 50 × 4 mm.'],[9,'Ménsula de acero con EPDM a 0,63 / 1,85 / 2,60 m.'],[10,'Paño fijo Aluminios del Uruguay, Gala Comfort RPT: marco 93200, contravidrio 93210, anodizado natural.'],[11,'Proyectante de apertura exterior a medida sobre Gala Comfort RPT (hoja 93201); maniobra y cierre Giesse apertura externa.'],[12,'Compases Giesse GS HD tipo P Super, AISI 304.'],[13,'DVH 3 + 3 (PVB 0,38) / 12 / 4 mm; sellado DOWSIL 335 y DOWSIL 3362.'],[14,'Pasarela MEISER electrosoldada galvanizada, portante 40/3 dentada, malla 15,08 × 50,8, grampas MEISER; calada en montantes.'],[15,'UPN 100 de apoyo interior de la pasarela.'],[16,'Cajón de roller en chapa plegada e = 3 mm a filo del ala del IPN, colgado de pernos M8 soldados en taller al ala.'],[17,'Roller blackout: motor Somfy Sonesse 50 RS485 con interfaz MoCo 485 KNX, tubo ø53, tela Mermet Karellis 11301.'],[18,'Guía lateral U de aluminio fijada al montante.']],
+ 'n01': [[1,'Contrapiso e = 135 (ref.).'],[2,'Losa de hormigón h = 130 sobre la viga.'],[3,'Malla electrosoldada Ø6 c/15 (ref.).'],[4,'Chapa colaborante nervio 60.'],[5,'Bulón al alma principal M20 (ref.), agujero Ø22.'],[6,'Conector de corte perno Ø19 × 100 (ref.).'],[7,'Bulón al alma secundaria M20 (ref.), agujero Ø22.'],[8,'Ángulo de unión L 100 × 100 × 10, L = 360 (ref.).'],[9,'Viga principal IPN 600.'],[10,'Tuerca y arandela M20 (ref.).'],[11,'Viga secundaria IPN 600, despunte de alas 111,5.']],
+ 'n02': [[1,'Pilar IPN 600, continuo.'],[2,'Bulón pasante M20 (ref.), agujero Ø22.'],[3,'Ángulo de unión L 100 × 100 × 10, L = 360 (ref.).'],[4,'Bulón de placa extrema M20 (ref.), agujero Ø22.'],[5,'Viga longitudinal IPN 600.'],[6,'Viga transversal IPN 600.'],[7,'Cordón de soldadura filete, cateto 8 (ref.).'],[8,'Placa extrema 250 × 625 × 20 (ref.).'],[9,'Tuerca y arandela M20 (ref.).']],
+ 'esc': [[1,'Columna CHS 273,0 × 10, acero S355J2H, granallado Sa 2½ + esmalte PU RAL 1003. H = 21,23 m; tapa superior chapa 20 mm.'],[7,'Collar (camisa) Ø333 × 25 con transiciones y 2 anillos rigidizadores, soldado a la columna; recibe brazos, tornapuntas y espina.'],[8,'Oreja (placa de nudo): chapa 20 mm con ojo redondeado, soldada a tope con penetración completa.'],[9,'Horquilla fundida G20Mn5 + perno Ø44 (brazo) / Ø36 (tornapunta); perno, tuerca y capuchón AISI 316.'],[10,'Brazo radial CHS 114,3 × 8, tres por descanso (−45° / 0° / +45°).'],[11,'Tornapunta CHS 76,1 × 6,3, del collar inferior a la oreja bajo el brazo.'],[12,'Espina entre columnas CHS 114,3 × 8, una por descanso, horquillas en ambos extremos.'],[13,'Canal de borde del descanso PFC 180 × 75 rolado, R 1,38 m; recibe chapa, ménsulas y tensores.'],[14,'Grampa de borde: chapa plegada 15 mm + 4 bulones M12 inox; une el brazo con el canal.'],[15,'Rigidizadores radiales: pletina 80 × 10 c/15° bajo la chapa.'],[16,'Chapa de descanso 6 mm + caucho estriado 5 mm pegado.'],[17,'Tensor bajo descanso Macalloy 460, barra M36 + fork ends + manguito, 2 por descanso.'],[18,'Nudo de tensores: disco Ø250 × 20 + oreja colgada del brazo a 0°.'],[19,'Tensor bajo tramo Macalloy 460, barra M30, diagonal bajo cada tramo.'],[20,'Zanca: par de pletinas 125 × 12, luz 58 mm; apoyo con horquillas en los descansos.'],[21,'Peldaño: bandeja plegada 8 mm + caucho 5 mm + nariz de aluminio 25 × 52; huella 255 + 25, alzada 174–179 mm.'],[23,'Pasamanos tubo Ø42,4 × 2,0 curvado continuo, AISI 316 satinado; h = 0,90 m.'],[24,'Parante macizo Ø20 + brida Ø90 × 8, AISI 316; brida a piso.'],[25,'Cables de baranda Ø4 7×7 con terminales roscados, 4 líneas a 0,15 / 0,33 / 0,51 / 0,69 m.'],[26,'Anillo del cerramiento SUPREMA Clásica (PN2389 + PN2392 + PN2342), aluminio anodizado rolado.'],[28,'Vidrio curvo laminado 6 + 6 extra claro, PVB 1,52, mordida 12 mm.'],[30,'Ménsula de anillo: aleta 10 mm soldada bajo la chapa + bulón inox al travesaño, 9 por descanso.']],
+}
+refs_js = '<script>window.REFS = ' + json.dumps(REFS, ensure_ascii=False) + ';</script>\n'
+REF = f'''<section class="refs" id="referencias">
+  <div class="wrap g">
+    <div class="pendbox rv" id="corte">
+      <div class="fr" data-lam="5"><img loading="lazy" src="img/l/A3_6_m.jpg" alt="Lámina de corte integral y detalles"></div>
+      <div class="tx"><p class="k" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 12px">Lámina 06</p><h3>Corte integral y detalles constructivos</h3><p>Corte integral 1:50 (referencias 1–20) y tres detalles de borde de losa (A–M). Las referencias de esta parte de la lámina se suman en breve.</p></div>
+    </div>
+{dets}  </div>
+</section>
+'''
+pg = head('Referencias · Herbario Bernardo Rosengurtt', 'Referencias del corte integral y los detalles del Herbario Bernardo Rosengurtt.') + '<body data-page="referencias">\n' + header() \
+    + phead('Referencias', 'Referencias', 'Corte integral y detalles de la lámina 06. Cada número de la lámina impresa está explicado acá.') \
+    + REF + nextp('./', 'Inicio', 'Volver') + tail(refs_js)
+open('referencias.html', 'w').write(pg)
+print('ok')

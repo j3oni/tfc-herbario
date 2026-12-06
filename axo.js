@@ -33,14 +33,16 @@ export function initAxo(canvas, scene0, opts = {}){
   Object.assign(sun.shadow.camera, { left:-60, right:60, top:60, bottom:-60, near:1, far:200 });
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
   scene.add(sun);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity:.16 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity:.2 }));
   ground.rotation.x = -Math.PI/2; ground.position.y = -0.02; ground.receiveShadow = true; scene.add(ground);
 
   const mats = {
-    white: new THREE.MeshStandardMaterial({ color:0xf4f4f2, roughness:.9, metalness:0 }),
-    steel: new THREE.MeshStandardMaterial({ color:0x6b6b6b, roughness:.7, metalness:.1 }),
-    glass: new THREE.MeshStandardMaterial({ color:0xb9c2c6, roughness:.15, metalness:0, transparent:true, opacity:.32, depthWrite:false })
+    white: new THREE.MeshStandardMaterial({ color:0xffffff, roughness:.9, metalness:0 }),
+    steel: new THREE.MeshStandardMaterial({ color:0xffffff, roughness:.9, metalness:0 }),
+    glass: new THREE.MeshStandardMaterial({ color:0xffffff, roughness:.1, metalness:0, transparent:true, opacity:.14, depthWrite:false })
   };
+  const lineM = new THREE.LineBasicMaterial({ color:0x8c8c8a, transparent:true, opacity:.55 });
+  const lineG = new THREE.LineBasicMaterial({ color:0x8c8c8a, transparent:true, opacity:.3 });
   const parts = [];
   scene0.traverse(o => {
     if(!o.isMesh) return;
@@ -50,6 +52,9 @@ export function initAxo(canvas, scene0, opts = {}){
     const base = mats[mat] || mats.white;
     o.material = base;
     o.castShadow = mat !== 'glass'; o.receiveShadow = mat !== 'glass';
+    // aristas finas para leer el blanco sobre blanco, como en la axo
+    const ed = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 28), mat === 'glass' ? lineG : lineM);
+    o.add(ed);
     const lv = +L || 0;
     // dirección del despiece (en coords. del GLB: x, y altura, z = -planta)
     const d = new THREE.Vector3(0, 0, 0);
@@ -93,9 +98,9 @@ export function modelLayer(map, model, origin){
   scene.add(new THREE.HemisphereLight(0xffffff, 0x9a9a9a, 2.2));
   const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-40, 60, 30); scene.add(sun);
   const mats = {
-    white: new THREE.MeshStandardMaterial({ color:0xf6f6f4, roughness:.9 }),
-    steel: new THREE.MeshStandardMaterial({ color:0x5c5c5c, roughness:.7 }),
-    glass: new THREE.MeshStandardMaterial({ color:0xc9d0d3, roughness:.2, transparent:true, opacity:.45, depthWrite:false })
+    white: new THREE.MeshStandardMaterial({ color:0xffffff, roughness:.9 }),
+    steel: new THREE.MeshStandardMaterial({ color:0xffffff, roughness:.9 }),
+    glass: new THREE.MeshStandardMaterial({ color:0xffffff, roughness:.1, transparent:true, opacity:.18, depthWrite:false })
   };
   const drop = [];
   model.traverse(o => { if(!o.isMesh) return;
