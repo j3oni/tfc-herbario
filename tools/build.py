@@ -17,7 +17,7 @@ def head(title, desc, home=False):
 <meta property="og:image" content="img/r/EXT_01_m.jpg">
 <link rel="preload" href="fonts/hn-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/hn-300.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=12">
+<link rel="stylesheet" href="site.css?v=14">
 {imp}</head>
 '''
 
@@ -38,18 +38,31 @@ def header():
 '''
 
 def tail(extra=''):
-    return P['foot'].replace('href="#inicio"', 'href="#top"') + '\n' + P['lb'] + '\n' + extra + '<script src="site.js?v=12"></script>\n</body>\n</html>\n'
+    return P['foot'].replace('href="#inicio"', 'href="#top"') + '\n' + P['lb'] + '\n' + extra + '<script src="site.js?v=13"></script>\n</body>\n</html>\n'
 
-HIMG = {'Herbario':'INT_03','Proyecto':'AZ_01','Imágenes':'INT_01','Láminas':'PB_02','Referencias':'INT_02'}
+HIMG = {'Herbario':'H_INT03','Proyecto':'H_AZ','Imágenes':'H_PB'}
 def phead(crumb, title, sub):
-    im = HIMG[crumb]
-    return f'''<section class="phead ph-hero">
-  <img class="bg" src="img/r/{im}.jpg" srcset="img/r/{im}_m.jpg 1200w, img/r/{im}.jpg 2200w, img/r/{im}_xl.jpg 4000w" sizes="100vw" alt="">
-  <div class="ph-in g">
+    txt = f'''  <div class="ph-in g">
     <div class="crumb"><a href="./">Inicio</a> / {crumb}</div>
     <h1>{title}</h1>
     <p>{sub}</p>
-  </div>
+  </div>'''
+    if crumb == 'Láminas':   # algo vectorial: el corte longitudinal
+        return f'''<section class="phead ph-hero light">
+  <img class="dw" src="img/r/H_CORTE.jpg" srcset="img/r/H_CORTE_m.jpg 1500w, img/r/H_CORTE.jpg 3000w" sizes="100vw" alt="Corte longitudinal 1:300">
+{txt}
+</section>
+'''
+    if crumb == 'Referencias':   # grilla y una unión flotando
+        return f'''<section class="phead ph-hero light gridbg">
+  <div class="flo"><img src="img/det/n02_solo.webp" alt="Nudo pilar–vigas, despiece"></div>
+{txt}
+</section>
+'''
+    im = HIMG[crumb]
+    return f'''<section class="phead ph-hero">
+  <img class="bg" src="img/r/{im}.jpg" srcset="img/r/{im}_m.jpg 1200w, img/r/{im}.jpg 2200w, img/r/{im}_xl.jpg 3600w" sizes="100vw" alt="">
+{txt}
 </section>
 '''
 

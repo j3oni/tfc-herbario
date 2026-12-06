@@ -37,7 +37,7 @@
   /* cabecera, barra de lectura, secciones oscuras */
   const top = $('#top'), bar = $('#readbar'), darks = $$('.dark,.imgs,.folder,.foot,.rose,.geo');
   function onScroll(){ const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
-    top.classList.toggle('solid', (page !== 'home' && !document.querySelector('.ph-hero')) || y > innerHeight - 80);
+    top.classList.toggle('solid', (page !== 'home' && !document.querySelector('.ph-hero:not(.light)')) || y > innerHeight - 80);
     const hy = top.offsetHeight*.6; top.classList.toggle('ondark', darks.some(d => { const r = d.getBoundingClientRect(); return r.top < hy && r.bottom > hy; }));
     bar.style.transform = `scaleX(${h > 0 ? y/h : 0})`; }
   addEventListener('scroll', onScroll, {passive:true});
