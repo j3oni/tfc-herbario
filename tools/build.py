@@ -260,7 +260,7 @@ folder = P['folder'].replace('<span class="folio rv">.06</span>', '<span class="
     .replace('<a class="big-cta rv d3" href="#referencias">VER REFERENCIAS', '<a class="big-cta rv d3" href="carpeta.html">ABRIR LA CARPETA') \
     .replace('<div class="front"></div>', '<div class="first"></div><div class="cover"><div class="front"></div><div class="inside"></div></div>') \
     .replace('<div class="shadow"></div>', '<div class="shadow"></div><p class="bk-hint">Tocá el libro para abrirlo</p>') \
-    .replace('<a href="#proyecto"><b>01</b>Proyecto</a><a href="#imagenes"><b>02</b>Imágenes</a><a href="#laminas"><b>03</b>Láminas</a><a href="#programa"><b>04</b>Programa</a><a href="#referencias"><b>05</b>Referencias</a>', '<a href="carpeta.html?ir=2"><b>01</b>Presentación</a><a href="carpeta.html?ir=10"><b>02</b>Introducción</a><a href="carpeta.html?ir=18"><b>03</b>Proyecto</a><a href="carpeta.html?ir=42"><b>04</b>Construcción</a><a href="carpeta.html?ir=62"><b>05</b>Estructura</a><a href="carpeta.html?ir=78"><b>06</b>Térmico</a><a href="carpeta.html?ir=86"><b>07</b>Natural</a><a href="carpeta.html?ir=94"><b>08</b>Sanitaria</a><a href="carpeta.html?ir=108"><b>09</b>Lumínico</a><a href="carpeta.html?ir=112"><b>10</b>Eléctrica</a>')
+    .replace('<a href="#proyecto"><b>01</b>Proyecto</a><a href="#imagenes"><b>02</b>Imágenes</a><a href="#laminas"><b>03</b>Láminas</a><a href="#programa"><b>04</b>Programa</a><a href="#referencias"><b>05</b>Referencias</a>', '<a href="carpeta.html?ir=2"><b>01</b>Presentación</a><a href="carpeta.html?ir=10"><b>02</b>Introducción</a><a href="carpeta.html?ir=28"><b>03</b>Proyecto</a><a href="carpeta.html?ir=50"><b>04</b>Construcción</a><a href="carpeta.html?ir=136"><b>05</b>Estructura</a><a href="carpeta.html?ir=172"><b>06</b>Sanitaria</a><a href="carpeta.html?ir=206"><b>07</b>Eléctrica</a><a href="carpeta.html?ir=242"><b>08</b>Lumínico</a><a href="carpeta.html?ir=274"><b>09</b>Termomecánica</a><a href="carpeta.html?ir=300"><b>10</b>Natural</a><a href="carpeta.html?ir=322"><b>11</b>Acústica e incendio</a>')
 
 home = head('Herbario Bernardo Rosengurtt · TFC 2026 · Taller SUR', 'Herbario Bernardo Rosengurtt, Facultad de Agronomía, Sayago. Trabajo Final de Carrera, Taller SUR, FADU – Udelar. Joaquín Bonifacino · Matías Corbo.', home=True) \
     + '<body data-page="home">\n' + header() + P['hero'] + '\n' + HERBARIO + P['geo'] + '\n' + P['axo'] + '\n' + IDX + folder + '\n' + tail()
@@ -388,7 +388,7 @@ carp = f'''<!doctype html>
     <span class="ctl-sep" aria-hidden="true"></span>
     <button class="btn btn-sm" id="btnFirst" aria-label="Ir al inicio">{SVG("M17 6l-6 6 6 6M7 6v12")}</button>
     <button class="btn" id="btnPrev" aria-label="Página anterior">{SVG("M15 5l-7 7 7 7")}</button>
-    <button class="meta" id="btnMeta" aria-label="Ver secciones"><span class="counter"><b id="counter">001</b><span class="sep">/</span><span>131</span></span><span class="label" id="label">Tapa</span></button>
+    <button class="meta" id="btnMeta" aria-label="Ver secciones"><span class="counter"><b id="counter">002</b><span class="sep">/</span><span>331</span></span><span class="label" id="label">Tapa</span></button>
     <button class="btn" id="btnNext" aria-label="Página siguiente">{SVG("M9 5l7 7-7 7")}</button>
     <button class="btn btn-sm" id="btnLast" aria-label="Ir al final">{SVG("M7 6l6 6-6 6M17 6v12")}</button>
     <span class="ctl-sep" aria-hidden="true"></span>
@@ -402,7 +402,7 @@ carp = f'''<!doctype html>
 </main>
 <button class="lb-btn go close-book" id="btnClose">CERRAR LA CARPETA</button>
 <section class="libro in" id="libro" aria-label="Carpeta">
-  <div class="libro-top"><a href="./">← Inicio</a><b>HBR—26<sup>TFC</sup></b><span>131 páginas</span></div>
+  <div class="libro-top"><a href="./">← Inicio</a><b>HBR—26<sup>TFC</sup></b><span>330 páginas</span></div>
   <div class="libro-mid">{BOOK3D}</div>
   <div class="libro-bot">
     <p data-m="in">Tocá el libro para abrirlo</p>
@@ -411,7 +411,7 @@ carp = f'''<!doctype html>
     <div class="row" data-m="out"><button class="lb-btn go" id="btnAgain">VOLVER A ABRIR</button><a class="lb-btn" href="./">VOLVER AL INICIO</a></div>
   </div>
 </section>
-<script src="carpeta.js?v=1"></script>
+<script src="carpeta.js?v=2"></script>
 </body>
 </html>
 '''

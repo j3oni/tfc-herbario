@@ -1,15 +1,15 @@
 /* Carpeta digital: la carpeta abierta como revista (dos A3 por pliego).
-   Vista 0 = tapa sola; vista v (1…N-1) = pliego v+1 del PDF (páginas 2v y 2v+1).
+   Vista v (0…N-1) = pliego v del INDD (páginas 2v+2 y 2v+3).
    Se pasa de hoja arrastrándola, con las flechas, o tocando los costados. */
 (() => {
   const $ = (s, r=document) => r.querySelector(s);
-  const N = 66;                                   // imágenes: 001 = tapa, 002…066 = pliegos
-  const PAGES = 1 + (N-1)*2;                      // 131 páginas
-  const SECS = [['Presentación',2,5],['Índice',6,9],['Introducción',10,17],['Proyecto',18,41],['Construcción',42,61],
-    ['Estructura',62,77],['Térmico',78,85],['Natural',86,93],['Sanitaria',94,107],['Lumínico',108,111],['Eléctrica',112,131]];
+  const N = 165;                                  // imágenes 001…165 = pliegos
+  const PAGES = 2*N + 1;                          // páginas 2…331
+  const SECS = [['Presentación',2,5],['Índice',6,9],['Introducción',10,27],['Proyecto',28,49],['Construcción',50,135],
+    ['Estructura',136,171],['Sanitaria',172,205],['Eléctrica',206,241],['Lumínico',242,273],['Termomecánica',274,299],['Natural',300,321],['Acústica, incendio y coordinación',322,329],['Agradecimientos',330,331]];
   const img = (n, q='hi') => `carpeta/${q}/${String(n).padStart(3,'0')}.webp`;
-  const pageOf = v => v === 0 ? 1 : 2*v;          // página izquierda de la vista
-  const viewOf = p => p <= 1 ? 0 : Math.min(N-1, Math.floor(p/2));
+  const pageOf = v => 2*v + 2;                     // página izquierda de la vista
+  const viewOf = p => Math.max(0, Math.min(N-1, Math.floor((p-2)/2)));
   const secOf = p => { let s = null; SECS.forEach(x => { if(p >= x[1]) s = x; }); return s; };
 
   const book = $('#book'), zoomEl = $('#zoom'), stage = $('#stage');
@@ -20,12 +20,11 @@
 
   // fondo de cada media página
   function side(el, view, s){
-    if(view < 0 || view > N-1 || (view === 0 && s === 'l')){ el.style.backgroundImage = 'none'; el.classList.add('blank'); return; }
+    if(view < 0 || view > N-1){ el.style.backgroundImage = 'none'; el.classList.add('blank'); return; }
     el.classList.remove('blank');
     const n = view + 1;
     el.style.backgroundImage = `url("${img(n)}")`;
-    if(view === 0){ el.style.backgroundSize = '100% 100%'; el.style.backgroundPosition = '0 0'; }
-    else { el.style.backgroundSize = '200% 100%'; el.style.backgroundPosition = s === 'l' ? '0 0' : '100% 0'; }
+    el.style.backgroundSize = '200% 100%'; el.style.backgroundPosition = s === 'l' ? '0 0' : '100% 0';
   }
   function preload(view){ [view-1, view+1, view+2].forEach(x => { if(x >= 0 && x < N){ const im = new Image(); im.src = img(x+1); } }); }
 
@@ -36,7 +35,7 @@
     book.style.width = w + 'px'; book.style.height = h + 'px';
     book.style.perspective = (w*1.9) + 'px';
   }
-  function place(){ book.classList.toggle('single', v === 0); book.style.setProperty('--bx', v === 0 ? (-book.offsetWidth/4).toFixed(1)+'px' : '0px'); }
+  function place(){ book.classList.remove('single'); book.style.setProperty('--bx', '0px'); }
 
   function render(){
     side(pgL, v, 'l'); side(pgR, v, 'r'); place(); preload(v);
@@ -127,7 +126,7 @@
   $('#btnZoom').onclick = () => toggleZoom();
   $('#tapPrev').onclick = () => go(-1); $('#tapNext').onclick = () => go(1);
   const secs = $('#sections'), list = $('#secList');
-  list.innerHTML = [['Tapa',1,1]].concat(SECS).map(([t,a,b],i) => `<li><button data-p="${a}"><span class="n">${String(i).padStart(2,'0')}</span><span class="t">${t}</span><span class="r">${a===b?a:a+'–'+b}</span></button></li>`).join('');
+  list.innerHTML = [['Tapa',2,3]].concat(SECS).map(([t,a,b],i) => `<li><button data-p="${a}"><span class="n">${String(i).padStart(2,'0')}</span><span class="t">${t}</span><span class="r">${a===b?a:a+'–'+b}</span></button></li>`).join('');
   list.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; closeSecs(); jump(viewOf(+b.dataset.p)); });
   function openSecs(){ secs.hidden = false; $('#btnSections').setAttribute('aria-expanded', 'true'); }
   function closeSecs(){ secs.hidden = true; $('#btnSections').setAttribute('aria-expanded', 'false'); }
