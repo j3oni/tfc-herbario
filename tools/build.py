@@ -260,7 +260,7 @@ folder = P['folder'].replace('<span class="folio rv">.06</span>', '<span class="
     .replace('<a class="big-cta rv d3" href="#referencias">VER REFERENCIAS', '<a class="big-cta rv d3" href="carpeta.html">ABRIR LA CARPETA') \
     .replace('<div class="front"></div>', '<div class="first"></div><div class="cover"><div class="front"></div><div class="inside"></div></div>') \
     .replace('<div class="shadow"></div>', '<div class="shadow"></div><p class="bk-hint">Tocá el libro para abrirlo</p>') \
-    .replace('<a href="#proyecto"><b>01</b>Proyecto</a><a href="#imagenes"><b>02</b>Imágenes</a><a href="#laminas"><b>03</b>Láminas</a><a href="#programa"><b>04</b>Programa</a><a href="#referencias"><b>05</b>Referencias</a>', '<a href="carpeta.html?ir=2"><b>01</b>Presentación</a><a href="carpeta.html?ir=10"><b>02</b>Introducción</a><a href="carpeta.html?ir=28"><b>03</b>Proyecto</a><a href="carpeta.html?ir=50"><b>04</b>Construcción</a><a href="carpeta.html?ir=136"><b>05</b>Estructura</a><a href="carpeta.html?ir=172"><b>06</b>Sanitaria</a><a href="carpeta.html?ir=206"><b>07</b>Eléctrica</a><a href="carpeta.html?ir=242"><b>08</b>Lumínico</a><a href="carpeta.html?ir=274"><b>09</b>Termomecánica</a><a href="carpeta.html?ir=300"><b>10</b>Natural</a><a href="carpeta.html?ir=322"><b>11</b>Acústica e incendio</a>')
+    .replace('<a href="#proyecto"><b>01</b>Proyecto</a><a href="#imagenes"><b>02</b>Imágenes</a><a href="#laminas"><b>03</b>Láminas</a><a href="#programa"><b>04</b>Programa</a><a href="#referencias"><b>05</b>Referencias</a>', '<a href="carpeta.html?ir=2"><b>01</b>Presentación</a><a href="carpeta.html?ir=10"><b>02</b>Introducción</a><a href="carpeta.html?ir=28"><b>03</b>Proyecto</a><a href="carpeta.html?ir=52"><b>04</b>Construcción</a><a href="carpeta.html?ir=138"><b>05</b>Estructura</a><a href="carpeta.html?ir=174"><b>06</b>Sanitaria</a><a href="carpeta.html?ir=208"><b>07</b>Eléctrica</a><a href="carpeta.html?ir=244"><b>08</b>Lumínico</a><a href="carpeta.html?ir=276"><b>09</b>Termomecánica</a><a href="carpeta.html?ir=302"><b>10</b>Natural</a><a href="carpeta.html?ir=324"><b>11</b>Acústica e incendio</a>')
 
 home = head('Herbario Bernardo Rosengurtt · TFC 2026 · Taller SUR', 'Herbario Bernardo Rosengurtt, Facultad de Agronomía, Sayago. Trabajo Final de Carrera, Taller SUR, FADU – Udelar. Joaquín Bonifacino · Matías Corbo.', home=True) \
     + '<body data-page="home">\n' + header() + P['hero'] + '\n' + HERBARIO + P['geo'] + '\n' + P['axo'] + '\n' + IDX + folder + '\n' + tail()
@@ -411,7 +411,7 @@ carp = f'''<!doctype html>
     <div class="row" data-m="out"><button class="lb-btn go" id="btnAgain">VOLVER A ABRIR</button><a class="lb-btn" href="./">VOLVER AL INICIO</a></div>
   </div>
 </section>
-<script src="carpeta.js?v=3"></script>
+<script src="carpeta.js?v=4"></script>
 </body>
 </html>
 '''

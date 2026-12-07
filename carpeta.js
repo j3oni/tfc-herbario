@@ -3,11 +3,11 @@
    Se pasa de hoja arrastrándola, con las flechas, o tocando los costados. */
 (() => {
   const $ = (s, r=document) => r.querySelector(s);
-  const N = 165;                                  // imágenes 001…165 = pliegos
-  const PAGES = 2*N + 1;                          // páginas 2…331
-  const SECS = [['Presentación',2,5],['Índice',6,9],['Introducción',10,27],['Proyecto',28,49],['Construcción',50,135],
-    ['Estructura',136,171],['Sanitaria',172,205],['Eléctrica',206,241],['Lumínico',242,273],['Termomecánica',274,299],['Natural',300,321],['Acústica, incendio y coordinación',322,329],['Agradecimientos',330,331]];
-  const img = (n, q='hi') => `carpeta/${q}/${String(n).padStart(3,'0')}.webp?v=3`;
+  const N = 166;                                  // imágenes 001…166 = pliegos
+  const PAGES = 2*N + 1;                          // páginas 2…333
+  const SECS = [['Presentación',2,5],['Índice',6,9],['Introducción',10,27],['Proyecto',28,51],['Construcción',52,137],
+    ['Estructura',138,173],['Sanitaria',174,207],['Eléctrica',208,243],['Lumínico',244,275],['Termomecánica',276,301],['Natural',302,323],['Acústica, incendio y coordinación',324,331],['Agradecimientos',332,333]];
+  const img = (n, q='hi') => `carpeta/${q}/${String(n).padStart(3,'0')}.webp?v=4`;
   const pageOf = v => 2*v + 2;                     // página izquierda de la vista
   const viewOf = p => Math.max(0, Math.min(N-1, Math.floor((p-2)/2)));
   const secOf = p => { let s = null; SECS.forEach(x => { if(p >= x[1]) s = x; }); return s; };
