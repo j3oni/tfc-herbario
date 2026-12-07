@@ -411,7 +411,7 @@ carp = f'''<!doctype html>
     <div class="row" data-m="out"><button class="lb-btn go" id="btnAgain">VOLVER A ABRIR</button><a class="lb-btn" href="./">VOLVER AL INICIO</a></div>
   </div>
 </section>
-<script src="carpeta.js?v=2"></script>
+<script src="carpeta.js?v=3"></script>
 </body>
 </html>
 '''
