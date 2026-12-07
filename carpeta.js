@@ -7,7 +7,7 @@
   const PAGES = 2*N + 1;                          // páginas 2…333
   const SECS = [['Presentación',2,5],['Índice',6,9],['El herbario',10,31],['El lugar',32,39],['Proyecto',40,61],['Construcción',62,147],
     ['Estructura',148,183],['Sanitaria',184,217],['Eléctrica',218,253],['Lumínico',254,285],['Termomecánica',286,311],['Natural',312,333],['Acústica, incendio y coordinación',334,341],['Agradecimientos',342,343]];
-  const img = (n, q='hi') => `carpeta/${q}/${String(n).padStart(3,'0')}.webp?v=5`;
+  const img = (n, q='hi') => `carpeta/${q}/${String(n).padStart(3,'0')}.webp?v=6`;
   const pageOf = v => 2*v + 2;                     // página izquierda de la vista
   const viewOf = p => Math.max(0, Math.min(N-1, Math.floor((p-2)/2)));
   const secOf = p => { let s = null; SECS.forEach(x => { if(p >= x[1]) s = x; }); return s; };
