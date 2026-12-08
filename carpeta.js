@@ -3,11 +3,11 @@
    Se pasa de hoja arrastrándola, con las flechas, o tocando los costados. */
 (() => {
   const $ = (s, r=document) => r.querySelector(s);
-  const N = 169;                                  // imágenes 001…169 = pliegos
-  const PAGES = 2*N + 1;                          // páginas 2…339
-  const SECS = [['Presentación',2,5],['Índice',6,9],['El herbario',10,31],['El lugar',32,39],['Proyecto',40,61],['Construcción',62,137],
-    ['Estructura',138,175],['Sanitaria',176,209],['Eléctrica',210,245],['Lumínico',246,277],['Termomecánica',278,303],['Natural',304,325],['Acústica e incendio',326,335],['Agradecimientos',336,337],['Contratapa',338,339]];
-  const img = (n, q='hi') => `carpeta/${q}/${String(n).padStart(3,'0')}.webp?v=9`;
+  const N = 182;                                  // imágenes 001…182 = pliegos
+  const PAGES = 2*N + 1;                          // páginas 2…365
+  const SECS = [['Presentación',2,5],['Índice',6,9],['El herbario',10,31],['El lugar',32,39],['Proyecto',40,81],['Construcción',82,157],
+    ['Estructura',158,197],['Sanitaria',198,231],['Eléctrica',232,267],['Lumínico',268,301],['Termomecánica',302,329],['Natural',330,351],['Acústica e incendio',352,361],['Agradecimientos',362,363],['Contratapa',364,365]];
+  const img = (n, q='hi') => `carpeta/${q}/${String(n).padStart(3,'0')}.webp?v=10`;
   const pageOf = v => 2*v + 2;                     // página izquierda de la vista
   const viewOf = p => Math.max(0, Math.min(N-1, Math.floor((p-2)/2)));
   const secOf = p => { let s = null; SECS.forEach(x => { if(p >= x[1]) s = x; }); return s; };
